@@ -23,6 +23,9 @@ use Webkul\MagicAI\Providers\MagicAIServiceProvider;
 use Webkul\Marketing\Providers\MarketingServiceProvider;
 use Webkul\Notification\Providers\NotificationServiceProvider;
 use Webkul\Payment\Providers\PaymentServiceProvider;
+use Webkul\Layup\Providers\LayupServiceProvider;
+use Webkul\PayFast\Providers\PayFastServiceProvider;
+use Webkul\PayJustNow\Providers\PayJustNowServiceProvider;
 use Webkul\Paypal\Providers\PaypalServiceProvider;
 use Webkul\Product\Providers\ProductServiceProvider;
 use Webkul\Rule\Providers\RuleServiceProvider;
@@ -32,6 +35,7 @@ use Webkul\Shop\Providers\ShopServiceProvider;
 use Webkul\Sitemap\Providers\SitemapServiceProvider;
 use Webkul\SocialLogin\Providers\SocialLoginServiceProvider;
 use Webkul\SocialShare\Providers\SocialShareServiceProvider;
+use Webkul\Stitch\Providers\StitchServiceProvider;
 use Webkul\Tax\Providers\TaxServiceProvider;
 use Webkul\Theme\Providers\ThemeServiceProvider;
 use Webkul\User\Providers\UserServiceProvider;
@@ -67,6 +71,9 @@ return [
     MarketingServiceProvider::class,
     NotificationServiceProvider::class,
     PaymentServiceProvider::class,
+    LayupServiceProvider::class,
+    PayFastServiceProvider::class,
+    PayJustNowServiceProvider::class,
     PaypalServiceProvider::class,
     ProductServiceProvider::class,
     RuleServiceProvider::class,
@@ -76,6 +83,7 @@ return [
     SitemapServiceProvider::class,
     SocialLoginServiceProvider::class,
     SocialShareServiceProvider::class,
+    StitchServiceProvider::class,
     TaxServiceProvider::class,
     ThemeServiceProvider::class,
     UserServiceProvider::class,

@@ -30,6 +30,26 @@
         <testsuite name="Shop Feature Test">
             <directory suffix="Test.php">packages/Webkul/Shop/tests/Feature</directory>
         </testsuite>
+
+        <!-- PayFast package testsuites. -->
+        <testsuite name="PayFast Feature Test">
+            <directory suffix="Test.php">packages/Webkul/PayFast/tests/Feature</directory>
+        </testsuite>
+
+        <!-- PayJustNow package testsuites. -->
+        <testsuite name="PayJustNow Feature Test">
+            <directory suffix="Test.php">packages/Webkul/PayJustNow/tests/Feature</directory>
+        </testsuite>
+
+        <!-- Layup package testsuites. -->
+        <testsuite name="Layup Feature Test">
+            <directory suffix="Test.php">packages/Webkul/Layup/tests/Feature</directory>
+        </testsuite>
+
+        <!-- Stitch package testsuites. -->
+        <testsuite name="Stitch Feature Test">
+            <directory suffix="Test.php">packages/Webkul/Stitch/tests/Feature</directory>
+        </testsuite>
     </testsuites>
 
     <source>

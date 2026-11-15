@@ -24,6 +24,10 @@ uses(CoreTestCase::class)->in('../packages/Webkul/Core/tests');
 uses(DataGridTestCase::class)->in('../packages/Webkul/DataGrid/tests');
 uses(InstallerTestCase::class)->in('../packages/Webkul/Installer/tests');
 uses(ShopTestCase::class)->in('../packages/Webkul/Shop/tests');
+uses(ShopTestCase::class)->in('../packages/Webkul/PayFast/tests');
+uses(ShopTestCase::class)->in('../packages/Webkul/PayJustNow/tests');
+uses(ShopTestCase::class)->in('../packages/Webkul/Layup/tests');
+uses(ShopTestCase::class)->in('../packages/Webkul/Stitch/tests');
 
 /*
 |--------------------------------------------------------------------------
