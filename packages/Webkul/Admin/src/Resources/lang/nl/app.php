@@ -6,7 +6,7 @@ return [
             'email' => 'E-mailadres',
             'forget-password-link' => 'Wachtwoord Vergeten?',
             'password' => 'Wachtwoord',
-            'powered-by-description' => 'Aangedreven door :bagisto, een open-source project van :webkul.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'Aanmelden',
             'title' => 'Aanmelden',
         ],
@@ -16,7 +16,7 @@ return [
                 'email' => 'Geregistreerd E-mailadres',
                 'email-not-exist' => 'E-mailadres Bestaat Niet',
                 'page-title' => 'Wachtwoord Vergeten',
-                'powered-by-description' => 'Aangedreven door :bagisto, een open-source project van :webkul.',
+                'powered-by-description' => 'Powered by Lumko Technology Partners',
                 'reset-link-sent' => 'Reset Wachtwoordlink Verzonden',
                 'sign-in-link' => 'Terug naar Aanmelden?',
                 'submit-btn' => 'Herstellen',
@@ -29,7 +29,7 @@ return [
             'confirm-password' => 'Bevestig Wachtwoord',
             'email' => 'Geregistreerd E-mailadres',
             'password' => 'Wachtwoord',
-            'powered-by-description' => 'Aangedreven door :bagisto, een open-source project van :webkul.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'Wachtwoord Herstellen',
             'title' => 'Wachtwoord Herstellen',
         ],
@@ -4772,7 +4772,7 @@ return [
             ],
 
             'powered-by' => [
-                'description' => 'Aangedreven door :bagisto, een open-source project van :webkul.',
+                'description' => 'Powered by Lumko Technology Partners',
             ],
         ],
 
@@ -5085,7 +5085,7 @@ return [
     ],
 
     'footer' => [
-        'copy-right' => 'Aangedreven door <a href="https://bagisto.com/" target="_blank">Bagisto</a>, een Community Project van <a href="https://webkul.com/" target="_blank">Webkul</a>',
+        'copy-right' => 'Powered by Lumko Technology Partners',
     ],
 
     'emails' => [

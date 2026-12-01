@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'කරත්තයට එක් කරන්න',
                 'add-to-compare' => 'සාක්ෂි සඳහා එක් කරන්න',
                 'add-to-compare-success' => 'අයිතමය සාමාජිකයකු සඳහා සාක්ෂි ලැබුයේ.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'මෙම ප්‍රභේදයේ කිසිවක් නොපවතී',
             'load-more' => 'අලවන්න',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'නව ලිපිනයක් එක් කරන්න',
                 'add-new-address' => 'නව ලිපිනයක් එක් කරන්න',
                 'back' => 'ආපසු',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'පරියේෂය',
                 'home' => 'මුල් පිටවර',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'කර්තෘ සාර්ථකයි',
                 'delivery-charges' => 'භාණ්ඩ ගෙවීම්',
                 'delivery-charges-excl-tax' => 'භාණ්ඩ ගෙවීම් (බදා නොමැතියි)',

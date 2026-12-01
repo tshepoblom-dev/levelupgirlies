@@ -28,7 +28,7 @@
 
                     <!-- Billing Address Header -->
                     <div class="flex items-center justify-between">
-                        <h2 class="text-xl font-medium max-md:text-lg max-sm:text-base">
+                        <h2 class="text-base font-medium">
                             @lang('shop::app.checkout.onepage.address.billing-address')
                         </h2>
                     </div>
@@ -75,7 +75,7 @@
 
                         <!-- Shipping Address Header -->
                         <div class="flex items-center justify-between">
-                            <h2 class="text-xl font-medium max-md:text-lg max-sm:text-base">
+                            <h2 class="text-base font-medium">
                                 @lang('shop::app.checkout.onepage.address.shipping-address')
                             </h2>
                         </div>
@@ -93,7 +93,7 @@
                 <!-- Proceed Button -->
                 <div class="mt-4 flex justify-end">
                     <x-shop::button
-                        class="primary-button rounded-2xl px-11 py-3 max-md:w-full max-md:max-w-full max-md:rounded-lg"
+                        class="primary-button min-h-[52px] px-11 py-3 max-md:w-full max-md:max-w-full"
                         :title="trans('shop::app.checkout.onepage.address.proceed')"
                         ::loading="isStoring"
                         ::disabled="isStoring"

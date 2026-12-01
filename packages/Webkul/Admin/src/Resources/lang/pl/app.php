@@ -6,7 +6,7 @@ return [
             'email' => 'Adres e-mail',
             'forget-password-link' => 'Zapomniałeś hasła?',
             'password' => 'Hasło',
-            'powered-by-description' => 'Napędzane przez :bagisto, projekt open-source autorstwa :webkul.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'Zaloguj się',
             'title' => 'Zaloguj się',
         ],
@@ -16,7 +16,7 @@ return [
                 'email' => 'Zarejestrowany adres e-mail',
                 'email-not-exist' => 'E-mail nie istnieje',
                 'page-title' => 'Zapomniałem hasła',
-                'powered-by-description' => 'Napędzane przez :bagisto, projekt open-source autorstwa :webkul.',
+                'powered-by-description' => 'Powered by Lumko Technology Partners',
                 'reset-link-sent' => 'Link do resetowania hasła wysłany',
                 'sign-in-link' => 'Powrót do logowania?',
                 'submit-btn' => 'Resetuj',
@@ -29,7 +29,7 @@ return [
             'confirm-password' => 'Potwierdź hasło',
             'email' => 'Zarejestrowany adres e-mail',
             'password' => 'Hasło',
-            'powered-by-description' => 'Napędzane przez :bagisto, projekt open-source autorstwa :webkul.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'Zresetuj hasło',
             'title' => 'Zresetuj hasło',
         ],
@@ -4772,7 +4772,7 @@ return [
             ],
 
             'powered-by' => [
-                'description' => 'Napędzane przez :bagisto, projekt open-source autorstwa :webkul.',
+                'description' => 'Powered by Lumko Technology Partners',
             ],
         ],
 
@@ -5085,7 +5085,7 @@ return [
     ],
 
     'footer' => [
-        'copy-right' => 'Napędzane przez <a href="https://bagisto.com/" target="_blank">Bagisto</a>, Projekt społecznościowy <a href="https://webkul.com/" target="_blank">Webkul</a>',
+        'copy-right' => 'Powered by Lumko Technology Partners',
     ],
 
     'emails' => [

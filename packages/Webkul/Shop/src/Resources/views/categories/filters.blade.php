@@ -1,7 +1,10 @@
 {!! view_render_event('bagisto.shop.categories.view.filters.before') !!}
 
 <!-- Desktop Filters Navigation -->
-<div v-if="! isMobile">
+<div
+    v-if="! isMobile"
+    @class(['hidden' => ! ($hasFilters ?? true)])
+>
     <!-- Filters Vue Component -->
     <v-filters
         @filter-applied="setFilters('filter', $event)"
@@ -14,10 +17,11 @@
 
 <!-- Mobile Filters Navigation -->
 <div
-    class="fixed bottom-0 z-10 grid w-full max-w-full grid-cols-[1fr_auto_1fr] items-center justify-items-center border-t border-zinc-200 bg-white px-5 ltr:left-0 rtl:right-0"
+    class="fixed bottom-0 z-10 grid w-full max-w-full items-center justify-items-center border-t border-zinc-200 bg-white px-5 ltr:left-0 rtl:right-0 {{ ($hasFilters ?? true) ? 'grid-cols-[1fr_auto_1fr]' : 'grid-cols-1' }}"
     v-if="isMobile"
 >
     <!-- Filter Drawer -->
+    <div @class(['hidden' => ! ($hasFilters ?? true)])>
     <x-shop::drawer
         position="left"
         width="100%"
@@ -64,8 +68,10 @@
         </x-slot>
     </x-shop::drawer>
 
+    </div>
+
     <!-- Separator -->
-    <span class="h-5 w-0.5 bg-zinc-200"></span>
+    <span @class(['h-5 w-0.5 bg-zinc-200', 'hidden' => ! ($hasFilters ?? true)])></span>
 
     <!-- Sort Drawer -->
     <x-shop::drawer
@@ -116,7 +122,7 @@
 
         <!-- Filters Container -->
         <template v-else>
-            <div class="panel-side journal-scroll grid max-h-[1320px] min-w-[342px] grid-cols-[1fr] overflow-y-auto overflow-x-hidden max-xl:min-w-[270px] md:max-w-[342px] md:ltr:pr-7 md:rtl:pl-7">
+            <div class="panel-side journal-scroll grid max-h-[1320px] min-w-[260px] grid-cols-[1fr] overflow-y-auto overflow-x-hidden max-xl:min-w-[230px] md:max-w-[260px] md:ltr:pr-5 md:rtl:pl-5">
                 <!-- Filters Header Container -->
                 <div class="flex h-[50px] items-center justify-between border-b border-zinc-200 pb-2.5 max-md:hidden">
                     <p class="text-lg font-semibold max-sm:font-medium">
@@ -150,7 +156,10 @@
         type="text/x-template"
         id="v-filter-item-template"
     >
-        <x-shop::accordion class="last:border-b-0">
+        <x-shop::accordion
+            class="last:border-b-0"
+            v-show="filter.type === 'price' || filter.type === 'boolean' || isLoadingMore || options.length || searchQuery"
+        >
             <!-- Filter Item Header -->
             <x-slot:header class="px-0 py-2.5 max-sm:!pb-1.5">
                 <div class="flex items-center justify-between">
@@ -180,7 +189,7 @@
                     <!-- Search Box For Options -->
                     <div
                         class="flex flex-col gap-1"
-                        v-if="filter.type !== 'boolean'"
+                        v-if="filter.type !== 'boolean' && (meta?.total > 8 || searchQuery)"
                     >
                         <div class="relative">
                             <div class="icon-search pointer-events-none absolute top-3 flex items-center text-2xl max-md:text-xl max-sm:top-2.5 ltr:left-3 rtl:right-3"></div>

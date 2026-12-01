@@ -19,7 +19,7 @@
 
     <!-- Page Header -->
     <div class="flex-wrap">
-        <div class="flex w-full justify-between border border-b border-l-0 border-r-0 border-t-0 px-[60px] py-4 max-lg:px-8 max-sm:px-4">
+        <div class="flex w-full justify-between border border-b border-l-0 border-r-0 border-t-0 px-12 py-3 max-lg:px-8 max-sm:px-4">
             <div class="flex items-center gap-x-14 max-[1180px]:gap-x-9">
                 <a
                     href="{{ route('shop.home.index') }}"
@@ -27,10 +27,9 @@
                     aria-label="@lang('shop::checkout.onepage.index.bagisto')"
                 >
                     <img
-                        src="{{ core()->getCurrentChannel()->logo_url ?? bagisto_asset('images/logo.svg') }}"
+                        src="{{ core()->getShopLogoUrl() }}"
                         alt="{{ config('app.name') }}"
-                        width="131"
-                        height="29"
+                        class="h-8 w-auto max-w-[180px] object-contain"
                     >
                 </a>
             </div>
@@ -44,7 +43,7 @@
     {!! view_render_event('bagisto.shop.checkout.onepage.header.after') !!}
 
     <!-- Page Content -->
-    <div class="container px-[60px] max-lg:px-8 max-sm:px-4">
+    <div class="container pb-10">
 
         {!! view_render_event('bagisto.shop.checkout.onepage.breadcrumbs.before') !!}
 
@@ -73,14 +72,14 @@
             </template>
 
             <template v-else>
-                <div class="grid grid-cols-[1fr_auto] gap-8 max-lg:grid-cols-[1fr] max-md:gap-5">
+                <div class="mt-5 grid grid-cols-[minmax(0,1fr)_400px] items-start gap-10 max-lg:grid-cols-[minmax(0,1fr)] max-lg:gap-6 max-md:mt-3 max-md:gap-4">
                     <!-- Included Checkout Summary Blade File For Mobile view -->
-                    <div class="hidden max-md:block">
+                    <div class="hidden rounded-xl bg-blush-50 p-4 max-md:block">
                         @include('shop::checkout.onepage.summary')
                     </div>
 
                     <div
-                        class="overflow-y-auto max-md:grid max-md:gap-4"
+                        class="grid min-w-0 content-start gap-6 max-md:gap-5"
                         id="steps-container"
                     >
                         <!-- Included Addresses Blade File -->
@@ -100,13 +99,13 @@
                     </div>
 
                     <!-- Included Checkout Summary Blade File For Desktop view -->
-                    <div class="sticky top-8 block h-max w-[442px] max-w-full max-lg:w-auto max-lg:max-w-[442px] ltr:pl-8 max-lg:ltr:pl-0 rtl:pr-8 max-lg:rtl:pr-0">
+                    <div class="block h-max w-full rounded-xl bg-blush-50 p-5 max-md:bg-transparent max-md:p-0 lg:sticky lg:top-6">
                         <div class="block max-md:hidden">
                             @include('shop::checkout.onepage.summary')
                         </div>
 
                         <div
-                            class="flex justify-end"
+                            class="mt-5 max-md:mt-0"
                             v-if="canPlaceOrder"
                         >
                             <template v-if="(selectedPaymentMethod || cart.payment_method) == 'paypal_smart_button'">
@@ -121,7 +120,7 @@
                             <template v-else>
                                 <x-shop::button
                                     type="button"
-                                    class="primary-button w-max rounded-2xl bg-navyBlue px-11 py-3 max-md:mb-4 max-md:w-full max-md:max-w-full max-md:rounded-lg max-sm:py-1.5"
+                                    class="primary-button min-h-[52px] w-full max-w-full py-3"
                                     :title="trans('shop::app.checkout.onepage.summary.place-order')"
                                     ::disabled="isPlacingOrder"
                                     ::loading="isPlacingOrder"
@@ -161,11 +160,26 @@
                         selectedPaymentMethod: null,
 
                         canPlaceOrder: false,
+
+                        showItems: false,
                     }
                 },
 
                 mounted() {
                     this.getCart();
+                },
+
+                computed: {
+                    /**
+                     * Billing address, followed by the shipping address when it is another one.
+                     */
+                    completedAddresses() {
+                        const summary = address => [address.first_name, address.last_name, address.address, address.city, address.postcode].join();
+
+                        return [this.cart.billing_address, this.cart.shipping_address].filter((address, index, addresses) => {
+                            return address && (! index || ! addresses[0] || summary(address) !== summary(addresses[0]));
+                        });
+                    },
                 },
 
                 methods: {

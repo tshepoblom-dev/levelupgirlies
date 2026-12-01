@@ -8,7 +8,7 @@ return [
             'bagisto' => 'Bagisto',
             'email' => 'Email',
             'email-not-exist' => 'Kami tidak dapat menemukan pengguna dengan alamat email tersebut.',
-            'footer' => '© Hak Cipta 2010 - :current_year, Webkul Software (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
+            'footer' => '© Hak Cipta 2010 - :current_year, Lumko Technology Partners (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
             'forgot-password-text' => 'Jika Anda lupa kata sandi, silakan pulihkan dengan memasukkan alamat email Anda.',
             'page-title' => 'Lupa kata sandi?',
             'reset-link-sent' => 'Kami telah mengirimkan tautan untuk mengatur ulang kata sandi ke email Anda.',
@@ -22,7 +22,7 @@ return [
             'bagisto' => 'Bagisto',
             'confirm-password' => 'Konfirmasi Kata Sandi',
             'email' => 'Email Terdaftar',
-            'footer' => '© Hak Cipta 2010 - :current_year, Webkul Software (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
+            'footer' => '© Hak Cipta 2010 - :current_year, Lumko Technology Partners (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
             'password' => 'Kata Sandi',
             'submit-btn-title' => 'Atur Ulang Kata Sandi',
             'title' => 'Atur Ulang Kata Sandi',
@@ -33,7 +33,7 @@ return [
             'button-title' => 'Masuk',
             'create-your-account' => 'Buat akun Anda',
             'email' => 'Email',
-            'footer' => '© Hak Cipta 2010 - :current_year, Webkul Software (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
+            'footer' => '© Hak Cipta 2010 - :current_year, Lumko Technology Partners (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
             'forgot-pass' => 'Lupa Kata Sandi?',
             'form-login-text' => 'Jika Anda sudah memiliki akun, masuk dengan alamat email Anda.',
             'invalid-credentials' => 'Periksa kembali kredensial Anda dan coba lagi.',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => 'Konfirmasi Kata Sandi',
             'email' => 'Email',
             'first-name' => 'Nama Depan',
-            'footer' => '© Hak Cipta 2010 - :current_year, Webkul Software (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
+            'footer' => '© Hak Cipta 2010 - :current_year, Lumko Technology Partners (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
             'form-signup-text' => 'Jika Anda baru di toko kami, kami senang menyambut Anda sebagai anggota.',
             'last-name' => 'Nama Belakang',
             'page-title' => 'Daftar Pengguna',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'Layanan Pelanggan',
                 'email' => 'Email',
                 'footer-content' => 'Konten Footer',
-                'footer-text' => '© Hak Cipta 2010 - :current_year, Webkul Software (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
+                'footer-text' => '© Hak Cipta 2010 - :current_year, Lumko Technology Partners (Terdaftar di India). Seluruh hak cipta dilindungi undang-undang.',
                 'locale' => 'Bahasa',
                 'newsletter-text' => 'Bersiaplah untuk Newsletter Seru Kami!',
                 'order-return' => 'Pesanan dan Pengembalian',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'Tambah ke Keranjang',
                 'add-to-compare' => 'Tambah ke Perbandingan',
                 'add-to-compare-success' => 'Item berhasil ditambahkan ke daftar perbandingan.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'Tidak ada produk dalam kategori ini',
             'load-more' => 'Muat Lebih Banyak',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'Tambah alamat baru',
                 'add-new-address' => 'Tambah alamat baru',
                 'back' => 'Kembali',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'Pembayaran',
                 'home' => 'Beranda',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'Ringkasan Keranjang',
                 'delivery-charges' => 'Biaya Pengiriman',
                 'delivery-charges-excl-tax' => 'Biaya Pengiriman (Tidak Termasuk Pajak)',

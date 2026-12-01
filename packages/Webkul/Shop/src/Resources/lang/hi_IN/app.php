@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'कार्ट में जोड़ें',
                 'add-to-compare' => 'तुलना सूची में जोड़ें',
                 'add-to-compare-success' => 'आइटम सफलतापूर्वक तुलना सूची में जोड़ा गया।',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'इस श्रेणी में कोई उत्पाद उपलब्ध नहीं है',
             'load-more' => 'और लोड करें',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'नया पता जोड़ें',
                 'add-new-address' => 'नया पता जोड़ें',
                 'back' => 'पीछे जाएं',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'चेकआउट',
                 'home' => 'होम',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'कार्ट सारांश',
                 'delivery-charges' => 'वितरण शुल्क',
                 'delivery-charges-excl-tax' => 'वितरण शुल्क (कर से छूट)',

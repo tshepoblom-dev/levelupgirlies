@@ -8,7 +8,7 @@ return [
             'bagisto' => '巴基斯托',
             'email' => '电子邮件',
             'email-not-exist' => '我们找不到使用该电子邮件地址的用户。',
-            'footer' => '© 版权所有 2010 - :current_year，Webkul Software（注册于印度）。保留所有权利。',
+            'footer' => '© 版权所有 2010 - :current_year，Lumko Technology Partners（注册于印度）。保留所有权利。',
             'forgot-password-text' => '如果您忘记了密码，请通过输入您的电子邮件地址来找回密码。',
             'page-title' => '忘记密码？',
             'reset-link-sent' => '我们已将重置密码链接发送到您的电子邮件。',
@@ -22,7 +22,7 @@ return [
             'bagisto' => '巴基斯托',
             'confirm-password' => '确认密码',
             'email' => '注册电子邮件',
-            'footer' => '© 版权 2010 - :current_year，Webkul Software（注册于印度）。保留所有权利。',
+            'footer' => '© 版权 2010 - :current_year，Lumko Technology Partners（注册于印度）。保留所有权利。',
             'password' => '密码',
             'submit-btn-title' => '重设密码',
             'title' => '重设密码',
@@ -33,7 +33,7 @@ return [
             'button-title' => '登录',
             'create-your-account' => '创建您的帐户',
             'email' => '电子邮件',
-            'footer' => '© 版权 2010 - :current_year，Webkul Software（注册于印度）。保留所有权利。',
+            'footer' => '© 版权 2010 - :current_year，Lumko Technology Partners（注册于印度）。保留所有权利。',
             'forgot-pass' => '忘记密码？',
             'form-login-text' => '如果您已经有帐户，请使用您的电子邮件登录。',
             'invalid-credentials' => '请检查您的凭据并重试。',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => '确认密码',
             'email' => '电子邮件',
             'first-name' => '名字',
-            'footer' => '© 版权所有 2010 - :current_year，Webkul Software（注册于印度）。保留所有权利。',
+            'footer' => '© 版权所有 2010 - :current_year，Lumko Technology Partners（注册于印度）。保留所有权利。',
             'form-signup-text' => '如果您是我们商店的新用户，我们很高兴有您作为会员。',
             'last-name' => '姓氏',
             'page-title' => '成为用户',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => '客户服务',
                 'email' => '电子邮件',
                 'footer-content' => '页脚内容',
-                'footer-text' => '© 版权所有 2010 - :current_year，Webkul Software（印度注册）。保留所有权利。',
+                'footer-text' => '© 版权所有 2010 - :current_year，Lumko Technology Partners（印度注册）。保留所有权利。',
                 'locale' => '语言',
                 'newsletter-text' => '准备好我们有趣的新闻通讯！',
                 'order-return' => '订单和退货',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => '添加到购物车',
                 'add-to-compare' => '添加到比较列表',
                 'add-to-compare-success' => '商品已成功添加到比较列表。',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => '此类别中没有可用产品',
             'load-more' => '加载更多',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => '添加新地址',
                 'add-new-address' => '添加新地址',
                 'back' => '返回',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => '结帐',
                 'home' => '主页',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => '购物车摘要',
                 'delivery-charges' => '运费',
                 'delivery-charges-excl-tax' => '运费（不含税）',

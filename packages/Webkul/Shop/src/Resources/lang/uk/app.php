@@ -8,7 +8,7 @@ return [
             'bagisto' => 'Багісто',
             'email' => 'Електронна пошта',
             'email-not-exist' => 'Ми не можемо знайти користувача за цією адресою електронної пошти.',
-            'footer' => '© Копірайт 2010 - :current_year, Webkul Software (зареєстрована в Індії). Всі права захищені.',
+            'footer' => '© Копірайт 2010 - :current_year, Lumko Technology Partners (зареєстрована в Індії). Всі права захищені.',
             'forgot-password-text' => 'Якщо ви забули свій пароль, відновіть його, введіть свою електронну адресу.',
             'page-title' => 'Забули пароль?',
             'reset-link-sent' => 'Ми відправили вам посилання на скидання пароля на вашу електронну пошту.',
@@ -22,7 +22,7 @@ return [
             'bagisto' => 'Багісто',
             'confirm-password' => 'Підтвердити пароль',
             'email' => 'Зареєстрована електронна пошта',
-            'footer' => '© Копірайт 2010 - :current_year, Webkul Software (зареєстрована в Індії). Всі права захищені.',
+            'footer' => '© Копірайт 2010 - :current_year, Lumko Technology Partners (зареєстрована в Індії). Всі права захищені.',
             'password' => 'Пароль',
             'submit-btn-title' => 'Скинути пароль',
             'title' => 'Скидання паролю',
@@ -33,7 +33,7 @@ return [
             'button-title' => 'Увійти',
             'create-your-account' => 'Створити свій обліковий запис',
             'email' => 'Електронна пошта',
-            'footer' => '© Копірайт 2010 - :current_year, Webkul Software (зареєстрована в Індії). Всі права захищені.',
+            'footer' => '© Копірайт 2010 - :current_year, Lumko Technology Partners (зареєстрована в Індії). Всі права захищені.',
             'forgot-pass' => 'Забули пароль?',
             'form-login-text' => 'Якщо у вас є обліковий запис, увійдіть за допомогою своєї електронної адреси.',
             'invalid-credentials' => 'Перевірте свої облікові дані та спробуйте ще раз.',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => 'Підтвердіть пароль',
             'email' => 'Електронна пошта',
             'first-name' => 'Ім’я',
-            'footer' => '© Копірайт 2010 - :current_year, Webkul Software (зареєстрована в Індії). Всі права захищені.',
+            'footer' => '© Копірайт 2010 - :current_year, Lumko Technology Partners (зареєстрована в Індії). Всі права захищені.',
             'form-signup-text' => 'Якщо ви новачок у нашому магазині, ми раді вас бачити як учасника.',
             'last-name' => 'Прізвище',
             'page-title' => 'Стати користувачем',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'Служба підтримки',
                 'email' => 'Електронна пошта',
                 'footer-content' => 'Вміст нижнього колонтитула',
-                'footer-text' => '© Авторське право 2010 - :current_year, Webkul Software (зареєстровано в Індії). Усі права захищені.',
+                'footer-text' => '© Авторське право 2010 - :current_year, Lumko Technology Partners (зареєстровано в Індії). Усі права захищені.',
                 'locale' => 'Мова',
                 'newsletter-text' => 'Готуйтеся до наших цікавих новин!',
                 'order-return' => 'Замовлення та повернення',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'Додати до Кошика',
                 'add-to-compare' => 'Додати до Списку Порівнянь',
                 'add-to-compare-success' => 'Товар успішно додано до списку порівнянь.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'У цій категорії немає товарів',
             'load-more' => 'Завантажити ще',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'Додати нову адресу',
                 'add-new-address' => 'Додати нову адресу',
                 'back' => 'Назад',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'Оформлення замовлення',
                 'home' => 'Головна',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'Підсумок кошика',
                 'delivery-charges' => 'Вартість доставки',
                 'delivery-charges-excl-tax' => 'Вартість доставки (без ПДВ)',

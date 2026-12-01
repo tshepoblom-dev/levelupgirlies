@@ -4,6 +4,7 @@ namespace Webkul\Shop\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Webkul\Product\Helpers\LengthGroup;
 use Webkul\Product\Helpers\Review;
 
 class ProductResource extends JsonResource
@@ -56,6 +57,43 @@ class ProductResource extends JsonResource
             'reviews' => [
                 'total' => $this->reviewHelper->getTotalReviews($this),
             ],
+            ...$this->lengthGroup(),
         ];
+    }
+
+    /**
+     * Card data for a product that stands for all the lengths of its style.
+     */
+    protected function lengthGroup(): array
+    {
+        $lengthGroup = app(LengthGroup::class);
+
+        if (! $lengthGroup->isRepresentative($this->id)) {
+            return [];
+        }
+
+        $siblings = $lengthGroup->siblings($this->resource);
+
+        if ($siblings->isEmpty()) {
+            return [];
+        }
+
+        $data = [
+            'name' => $lengthGroup->styleName($this->name),
+            'is_saleable' => $siblings->contains('is_saleable', true),
+            'length_group' => [
+                'count' => $siblings->count(),
+                'from_price' => core()->currency($siblings->min('price')),
+                'is_single_price' => $siblings->min('price') == $siblings->max('price'),
+            ],
+        ];
+
+        $withImage = $siblings->first(fn ($sibling) => $sibling['product']->images->isNotEmpty());
+
+        if ($this->images->isEmpty() && $withImage) {
+            $data['base_image'] = product_image()->getProductBaseImage($withImage['product']);
+        }
+
+        return $data;
     }
 }

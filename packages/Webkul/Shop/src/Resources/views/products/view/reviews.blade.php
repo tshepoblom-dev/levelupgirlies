@@ -241,15 +241,9 @@
 
                     <!-- Empty Review Section -->
                     <template v-else>
-                        <div class="m-auto grid h-[476px] w-full place-content-center items-center justify-items-center text-center max-md:h-60">
-                            <img
-                                class="max-md:h-32 max-md:w-32 max-sm:h-[100px] max-sm:w-[100px]"
-                                src="{{ bagisto_asset('images/review.png') }}"
-                                alt=""
-                                title=""
-                            >
+                        <div class="flex flex-col items-start gap-3">
 
-                            <p class="text-xl max-md:text-sm max-sm:text-xs">
+                            <p class="text-sm text-zinc-600">
                                 @lang('shop::app.products.view.reviews.empty-review')
                             </p>
 
@@ -259,7 +253,7 @@
                                         || auth()->guard('customer')->user()
                                     )
                                         <div
-                                            class="mt-8 flex cursor-pointer items-center gap-x-4 rounded-xl border border-navyBlue px-4 py-2.5 max-sm:mt-5 max-sm:gap-x-1.5 max-sm:rounded-lg max-sm:py-1.5 max-sm:text-sm"
+                                            class="flex min-h-[44px] cursor-pointer items-center gap-x-2 rounded-xl border border-navyBlue px-4 py-2 text-sm"
                                             @click="canReview = true"
                                         >
                                             <span class="icon-pen text-2xl max-sm:text-lg"></span>

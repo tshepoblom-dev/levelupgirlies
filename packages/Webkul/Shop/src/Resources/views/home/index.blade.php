@@ -75,13 +75,31 @@
 
                 @break
             @case ($customization::PRODUCT_CAROUSEL)
-                <!-- Product Carousel -->
-                <x-shop::products.carousel
-                    :title="$data['title'] ?? ''"
-                    :src="route('shop.api.products.index', $data['filters'] ?? [])"
-                    :navigation-link="route('shop.search.index', $data['filters'] ?? [])"
-                    aria-label="{{ trans('shop::app.home.index.product-carousel') }}"
-                />
+                @php
+                    /**
+                     * A product carousel with the extra filter `display=grid` renders as a
+                     * wrapping product grid. The key is stripped before querying products.
+                     */
+                    $productFilters = \Illuminate\Support\Arr::except($data['filters'] ?? [], ['display']);
+                @endphp
+
+                @if (($data['filters']['display'] ?? null) === 'grid')
+                    <!-- Product Grid -->
+                    <x-shop::products.grid
+                        :title="$data['title'] ?? ''"
+                        :src="route('shop.api.products.index', $productFilters)"
+                        :navigation-link="route('shop.search.index', \Illuminate\Support\Arr::except($productFilters, ['limit']))"
+                    />
+                @else
+                    <!-- Product Carousel -->
+                    <x-shop::products.carousel
+                        :title="$data['title'] ?? ''"
+                        :src="route('shop.api.products.index', $productFilters)"
+                        :navigation-link="route('shop.search.index', $productFilters)"
+                        :min-items="3"
+                        aria-label="{{ trans('shop::app.home.index.product-carousel') }}"
+                    />
+                @endif
 
                 @break
         @endswitch

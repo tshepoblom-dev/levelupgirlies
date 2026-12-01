@@ -1,18 +1,33 @@
 <!-- Header -->
-<h1 class="text-2xl font-medium max-md:py-4 max-md:text-base">
-    @lang('shop::app.checkout.onepage.summary.cart-summary')
-</h1>
+<div class="flex items-center justify-between gap-4">
+    <h2 class="font-dmserif text-2xl text-ink max-md:text-xl">
+        @lang('shop::app.checkout.onepage.summary.cart-summary')
+    </h2>
+
+    <!-- Phones start with the totals only -->
+    <button
+        type="button"
+        class="min-h-[44px] text-sm font-medium text-navyBlue underline underline-offset-4 md:hidden"
+        :aria-expanded="showItems"
+        @click="showItems = ! showItems"
+    >
+        @{{ showItems ? "@lang('shop::app.checkout.onepage.summary.hide-items')" : "@lang('shop::app.checkout.onepage.summary.show-items')" }}
+    </button>
+</div>
 
 <!-- Cart Items -->
-<div class="mt-10 grid border-b border-zinc-200 max-md:mt-3 max-sm:mt-0">
+<div
+    class="mt-4 grid max-h-[320px] gap-4 overflow-y-auto border-b border-blush-200 pb-4"
+    :class="{ 'max-md:hidden': ! showItems }"
+>
     <div
-        class="flex gap-x-4 pb-5 max-md:gap-x-3 max-md:pb-4"
+        class="flex gap-x-3"
         v-for="item in cart.items"
     >
         {!! view_render_event('bagisto.shop.checkout.onepage.summary.item_image.before') !!}
 
         <img
-            class="h-[90px] max-h-[90px] w-[90px] max-w-[90px] rounded-xl max-md:h-20 max-md:max-h-20 max-md:max-w-20 max-md:rounded-lg"
+            class="h-20 w-16 shrink-0 rounded-lg object-cover"
             :src="item.base_image.small_image_url"
             :alt="item.name"
             width="110"
@@ -24,13 +39,13 @@
         <div>
             {!! view_render_event('bagisto.shop.checkout.onepage.summary.item_name.before') !!}
 
-            <p class="text-base text-navyBlue max-md:text-sm max-md:font-medium">
+            <p class="text-sm text-ink">
                 @{{ item.name }}
             </p>
 
             {!! view_render_event('bagisto.shop.checkout.onepage.summary.item_name.after') !!}
 
-            <p class="mt-2.5 flex flex-col text-lg font-medium max-md:mt-1 max-md:text-base max-md:font-normal max-sm:text-sm">
+            <p class="mt-1 flex flex-col text-sm font-medium">
                 <template v-if="displayTax.prices == 'including_tax'">
                     @lang('shop::app.checkout.onepage.summary.price_and_qty', ['price' => '@{{ item.formatted_price_incl_tax }}', 'qty' => '@{{ item.quantity }}'])
                 </template>
@@ -54,7 +69,7 @@
 </div>
 
 <!-- Cart Totals -->
-<div class="mb-8 mt-6 grid gap-4 max-md:mb-0 max-sm:mt-4 max-sm:gap-2.5">
+<div class="mt-4 grid gap-2.5">
     <!-- Sub Total -->
     {!! view_render_event('bagisto.shop.checkout.onepage.summary.sub_total.before') !!}
 

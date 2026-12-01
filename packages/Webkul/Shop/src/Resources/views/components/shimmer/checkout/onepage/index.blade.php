@@ -1,7 +1,7 @@
-<div class="grid grid-cols-[1fr_auto] gap-8 max-lg:grid-cols-[1fr] max-md:gap-5">
+<div class="mt-5 grid grid-cols-[minmax(0,1fr)_400px] items-start gap-10 max-lg:grid-cols-[minmax(0,1fr)] max-lg:gap-6 max-md:mt-3 max-md:gap-4">
     <div class="max-sm:hidden">
         <!-- Billing Address Shimmer -->
-        <div class="mb-7 mt-8">
+        <div class="mb-6">
             <!-- Header -->
             <div class="flex items-center justify-between">
                 <h2 class="shimmer h-8 w-[180px]"></h2>

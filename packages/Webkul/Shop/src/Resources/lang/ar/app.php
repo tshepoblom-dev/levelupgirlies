@@ -8,7 +8,7 @@ return [
             'bagisto' => 'باغيستو',
             'email' => 'البريد الإلكتروني',
             'email-not-exist' => 'لا يمكننا العثور على مستخدم بهذا البريد الإلكتروني',
-            'footer' => '© حقوق الطبع والنشر 2010 - :current_year، Webkul Software (مسجلة في الهند). جميع الحقوق محفوظة.',
+            'footer' => '© حقوق الطبع والنشر 2010 - :current_year، Lumko Technology Partners (مسجلة في الهند). جميع الحقوق محفوظة.',
             'forgot-password-text' => 'إذا نسيت كلمة المرور الخاصة بك، يمكنك استعادتها عن طريق إدخال عنوان البريد الإلكتروني الخاص بك.',
             'page-title' => 'هل نسيت كلمة المرور؟',
             'reset-link-sent' => 'تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.',
@@ -22,7 +22,7 @@ return [
             'bagisto' => 'باغيستو',
             'confirm-password' => 'تأكيد كلمة المرور',
             'email' => 'البريد الإلكتروني المسجل',
-            'footer' => '© حقوق الطبع والنشر 2010 - :current_year، Webkul Software (مسجلة في الهند). جميع الحقوق محفوظة.',
+            'footer' => '© حقوق الطبع والنشر 2010 - :current_year، Lumko Technology Partners (مسجلة في الهند). جميع الحقوق محفوظة.',
             'password' => 'كلمة المرور',
             'submit-btn-title' => 'إعادة تعيين كلمة المرور',
             'title' => 'إعادة تعيين كلمة المرور',
@@ -33,7 +33,7 @@ return [
             'button-title' => 'تسجيل الدخول',
             'create-your-account' => 'إنشاء حسابك',
             'email' => 'البريد الإلكتروني',
-            'footer' => '© حقوق الطبع والنشر 2010 - :current_year، Webkul Software (مسجلة في الهند). جميع الحقوق محفوظة.',
+            'footer' => '© حقوق الطبع والنشر 2010 - :current_year، Lumko Technology Partners (مسجلة في الهند). جميع الحقوق محفوظة.',
             'forgot-pass' => 'هل نسيت كلمة المرور؟',
             'form-login-text' => 'إذا كان لديك حساب، قم بتسجيل الدخول باستخدام عنوان البريد الإلكتروني الخاص بك.',
             'invalid-credentials' => 'يرجى التحقق من بيانات الاعتماد الخاصة بك والمحاولة مرة أخرى.',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => 'تأكيد كلمة المرور',
             'email' => 'البريد الإلكتروني',
             'first-name' => 'الاسم الأول',
-            'footer' => '© حقوق الطبع والنشر 2010 - :current_year، Webkul Software (مسجلة في الهند). جميع الحقوق محفوظة.',
+            'footer' => '© حقوق الطبع والنشر 2010 - :current_year، Lumko Technology Partners (مسجلة في الهند). جميع الحقوق محفوظة.',
             'form-signup-text' => 'إذا كنت جديدًا في متجرنا، فنحن سعداء بانضمامك كعضو.',
             'last-name' => 'اسم العائلة',
             'page-title' => 'كن مستخدمًا',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'خدمة العملاء',
                 'email' => 'البريد الإلكتروني',
                 'footer-content' => 'محتوى التذييل',
-                'footer-text' => '© حقوق النشر 2010 - :current_year ، Webkul Software (مسجلة في الهند). كل الحقوق محفوظة.',
+                'footer-text' => '© حقوق النشر 2010 - :current_year ، Lumko Technology Partners (مسجلة في الهند). كل الحقوق محفوظة.',
                 'locale' => 'اللغة',
                 'newsletter-text' => 'احصل على نشرتنا الممتعة!',
                 'order-return' => 'الطلب والمرتجعات',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'أضف إلى السلة',
                 'add-to-compare' => 'أضف إلى قائمة المقارنة',
                 'add-to-compare-success' => 'تمت إضافة العنصر بنجاح إلى قائمة المقارنة.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'لا تتوفر منتجات في هذا الفئة',
             'load-more' => 'تحميل المزيد',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'إضافة عنوان جديد',
                 'add-new-address' => 'إضافة عنوان جديد',
                 'back' => 'العودة',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'الدفع',
                 'home' => 'الصفحة الرئيسية',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'ملخص السلة',
                 'delivery-charges' => 'رسوم التوصيل',
                 'delivery-charges-excl-tax' => 'رسوم التوصيل (بدون ضريبة)',

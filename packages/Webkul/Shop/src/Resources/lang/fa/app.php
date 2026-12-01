@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'افزودن به سبد خرید',
                 'add-to-compare' => 'افزودن به لیست مقایسه',
                 'add-to-compare-success' => 'مورد با موفقیت به لیست مقایسه اضافه شد.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'در این دسته بندی محصولی موجود نمی‌باشد',
             'load-more' => 'بارگذاری بیشتر',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'افزودن آدرس جدید',
                 'add-new-address' => 'افزودن آدرس جدید',
                 'back' => 'بازگشت',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'تسویه حساب',
                 'home' => 'خانه',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'خلاصه سبد خرید',
                 'delivery-charges' => 'هزینه ارسال',
                 'delivery-charges-excl-tax' => 'هزینه ارسال (بدون مالیات)',

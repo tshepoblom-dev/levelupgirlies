@@ -1,18 +1,46 @@
 {!! view_render_event('bagisto.shop.checkout.onepage.address.before') !!}
 
-<!-- Accordion Blade Component -->
-<x-shop::accordion class="mb-7 mt-8 overflow-hidden rounded-xl !border-b-0 max-md:mb-0 max-md:mt-0 max-md:rounded-lg max-md:!border-none max-md:!bg-gray-100">
-    <!-- Accordion Header Component Slot -->
-    <x-slot:header class="!p-0 max-md:!mb-0 max-md:rounded-t-md max-md:!p-3 max-md:text-sm max-md:font-medium max-sm:!p-2">
-        <div class="flex items-center justify-between">
-            <h2 class="text-2xl font-medium max-md:text-base">
-                @lang('shop::app.checkout.onepage.address.title')
-            </h2>
-        </div>
-    </x-slot>
+<section>
+    <div class="flex items-center justify-between gap-4">
+        <h2 class="font-dmserif text-2xl text-ink max-md:text-xl">
+            @lang('shop::app.checkout.onepage.address.title')
+        </h2>
 
-    <!-- Accordion Content Component Slot -->
-    <x-slot:content class="mt-8 !p-0 max-md:mt-0 max-md:rounded-t-none max-md:border max-md:border-t-0 max-md:!p-4">
+        <button
+            type="button"
+            class="min-h-[44px] text-sm font-medium text-navyBlue underline underline-offset-4"
+            v-if="currentStep != 'address'"
+            @click="stepForward('address')"
+        >
+            @lang('shop::app.checkout.onepage.index.change')
+        </button>
+    </div>
+
+    <!-- Once completed, the step shrinks to what was entered -->
+    <div
+        class="grid gap-x-6 gap-y-3 rounded-xl border border-blush-200 p-4 text-sm text-zinc-600 sm:grid-cols-2"
+        v-if="currentStep != 'address' && cart.billing_address"
+    >
+        <p v-for="address in completedAddresses">
+            <span class="block font-medium text-ink">
+                @{{ address.first_name }} @{{ address.last_name }}
+            </span>
+
+            <span class="block">
+                @{{ [].concat(address.address || [], address.city, address.postcode).filter(Boolean).join(', ') }}
+            </span>
+
+            <span class="block">
+                @{{ [address.email, address.phone].filter(Boolean).join(', ') }}
+            </span>
+        </p>
+    </div>
+
+    <!-- Kept in the page so that going back does not lose anything -->
+    <div
+        class="mt-3"
+        v-show="currentStep == 'address'"
+    >
         <!-- If the customer is guest -->
         <template v-if="cart.is_guest">
             @include('shop::checkout.onepage.address.guest')
@@ -22,7 +50,7 @@
         <template v-else>
             @include('shop::checkout.onepage.address.customer')
         </template>
-    </x-slot:content>
-</x-shop::accordion>
+    </div>
+</section>
 
 {!! view_render_event('bagisto.shop.checkout.onepage.address.after') !!}

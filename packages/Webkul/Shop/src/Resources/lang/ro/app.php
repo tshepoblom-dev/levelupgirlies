@@ -8,7 +8,7 @@ return [
             'bagisto' => 'Bagisto',
             'email' => 'E-mail',
             'email-not-exist' => 'Nu putem găsi un utilizator cu această adresă de e-mail.',
-            'footer' => '© Drepturi de autor 2010 - :current_year, Webkul Software (Înregistrat în India). Toate drepturile rezervate.',
+            'footer' => '© Drepturi de autor 2010 - :current_year, Lumko Technology Partners (Înregistrat în India). Toate drepturile rezervate.',
             'forgot-password-text' => 'Dacă ați uitat parola, recuperați-o introducând adresa de e-mail.',
             'page-title' => 'Ați uitat parola?',
             'reset-link-sent' => 'Am trimis prin e-mail linkul de resetare a parolei.',
@@ -22,7 +22,7 @@ return [
             'bagisto' => 'Bagisto',
             'confirm-password' => 'Confirmă parola',
             'email' => 'E-mail înregistrat',
-            'footer' => '© Drepturi de autor 2010 - :current_year, Webkul Software (Înregistrat în India). Toate drepturile rezervate.',
+            'footer' => '© Drepturi de autor 2010 - :current_year, Lumko Technology Partners (Înregistrat în India). Toate drepturile rezervate.',
             'password' => 'Parolă',
             'submit-btn-title' => 'Resetare parolă',
             'title' => 'Resetare parolă',
@@ -33,7 +33,7 @@ return [
             'button-title' => 'Autentificare',
             'create-your-account' => 'Creează-ți contul',
             'email' => 'E-mail',
-            'footer' => '© Drepturi de autor 2010 - :current_year, Webkul Software (Înregistrat în India). Toate drepturile rezervate.',
+            'footer' => '© Drepturi de autor 2010 - :current_year, Lumko Technology Partners (Înregistrat în India). Toate drepturile rezervate.',
             'forgot-pass' => 'Ai uitat parola?',
             'form-login-text' => 'Dacă aveți un cont, autentificați-vă cu adresa de e-mail.',
             'invalid-credentials' => 'Vă rugăm să verificați datele de autentificare și să încercați din nou.',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => 'Confirmă parola',
             'email' => 'E-mail',
             'first-name' => 'Prenume',
-            'footer' => '© Drepturi de autor 2010 - :current_year, Webkul Software (Înregistrat în India). Toate drepturile rezervate.',
+            'footer' => '© Drepturi de autor 2010 - :current_year, Lumko Technology Partners (Înregistrat în India). Toate drepturile rezervate.',
             'form-signup-text' => 'Dacă sunteți nou în magazinul nostru, ne bucurăm să vă avem ca membru.',
             'last-name' => 'Nume',
             'page-title' => 'Deveniți utilizator',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'Serviciu clienți',
                 'email' => 'E-mail',
                 'footer-content' => 'Conținut subsol',
-                'footer-text' => '© Drepturi de autor 2010 - :current_year, Webkul Software (Înregistrat în India). Toate drepturile rezervate.',
+                'footer-text' => '© Drepturi de autor 2010 - :current_year, Lumko Technology Partners (Înregistrat în India). Toate drepturile rezervate.',
                 'locale' => 'Limbă',
                 'newsletter-text' => 'Pregătiți-vă pentru newsletter-ul nostru distractiv!',
                 'order-return' => 'Comenzi și retururi',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'Adaugă în coș',
                 'add-to-compare' => 'Adaugă la comparare',
                 'add-to-compare-success' => 'Articol adăugat cu succes în lista de comparare.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'Nu sunt produse disponibile în această categorie',
             'load-more' => 'Încarcă mai multe',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'Adaugă adresă nouă',
                 'add-new-address' => 'Adaugă adresă nouă',
                 'back' => 'Înapoi',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'Finalizare comandă',
                 'home' => 'Acasă',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'Rezumat coș',
                 'delivery-charges' => 'Taxe de livrare',
                 'delivery-charges-excl-tax' => 'Taxe de livrare (fără taxe)',

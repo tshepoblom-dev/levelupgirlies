@@ -163,7 +163,7 @@
             </div>
 
             <!-- Right Container -->
-            <div class="flex w-[360px] max-w-full flex-col gap-2 max-sm:w-full">
+            <div class="flex w-[360px] max-w-full flex-col gap-2 max-xl:w-full">
                 {!! view_render_event('bagisto.admin.settings.data_transfer.imports.create.card.accordion.settings.before', ['import' => $import]) !!}
 
                 <!-- Settings Panel -->
@@ -177,83 +177,87 @@
                     </x-slot>
 
                     <x-slot:content>
-                        <!-- Action -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label class="required">
-                                @lang('admin::app.settings.data-transfer.imports.edit.action')
-                            </x-admin::form.control-group.label>
+                        <div class="grid gap-x-4 md:max-xl:grid-cols-2">
+                            <!-- Action -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label class="required">
+                                    @lang('admin::app.settings.data-transfer.imports.edit.action')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="select"
-                                name="action"
-                                id="action"
-                                :value="old('action') ?? $import->action"
-                                rules="required"
-                                :label="trans('admin::app.settings.data-transfer.imports.edit.action')"
-                            >
-                                <option value="append">@lang('admin::app.settings.data-transfer.imports.edit.create-update')</option>
-                                <option value="delete">@lang('admin::app.settings.data-transfer.imports.edit.delete')</option>
-                            </x-admin::form.control-group.control>
+                                <x-admin::form.control-group.control
+                                    type="select"
+                                    name="action"
+                                    id="action"
+                                    :value="old('action') ?? $import->action"
+                                    rules="required"
+                                    :label="trans('admin::app.settings.data-transfer.imports.edit.action')"
+                                >
+                                    <option value="append">@lang('admin::app.settings.data-transfer.imports.edit.create-update')</option>
+                                    <option value="delete">@lang('admin::app.settings.data-transfer.imports.edit.delete')</option>
+                                </x-admin::form.control-group.control>
 
-                            <x-admin::form.control-group.error control-name="action" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="action" />
+                            </x-admin::form.control-group>
 
-                        <!-- Validation Strategy -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label class="required">
-                                @lang('admin::app.settings.data-transfer.imports.edit.validation-strategy')
-                            </x-admin::form.control-group.label>
+                            <!-- Validation Strategy -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label class="required">
+                                    @lang('admin::app.settings.data-transfer.imports.edit.validation-strategy')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="select"
-                                name="validation_strategy"
-                                id="validation_strategy"
-                                :value="old('validation_strategy') ?? $import->validation_strategy"
-                                rules="required"
-                                :label="trans('admin::app.settings.data-transfer.imports.edit.validation-strategy')"
-                            >
-                                <option value="stop-on-errors">@lang('admin::app.settings.data-transfer.imports.edit.stop-on-errors')</option>
-                                <option value="skip-errors">@lang('admin::app.settings.data-transfer.imports.edit.skip-errors')</option>
-                            </x-admin::form.control-group.control>
+                                <x-admin::form.control-group.control
+                                    type="select"
+                                    name="validation_strategy"
+                                    id="validation_strategy"
+                                    :value="old('validation_strategy') ?? $import->validation_strategy"
+                                    rules="required"
+                                    :label="trans('admin::app.settings.data-transfer.imports.edit.validation-strategy')"
+                                >
+                                    <option value="stop-on-errors">@lang('admin::app.settings.data-transfer.imports.edit.stop-on-errors')</option>
+                                    <option value="skip-errors">@lang('admin::app.settings.data-transfer.imports.edit.skip-errors')</option>
+                                </x-admin::form.control-group.control>
 
-                            <x-admin::form.control-group.error control-name="validation_strategy" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="validation_strategy" />
+                            </x-admin::form.control-group>
+                        </div>
 
-                        <!-- Allowed Errors -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label class="required">
-                                @lang('admin::app.settings.data-transfer.imports.edit.allowed-errors')
-                            </x-admin::form.control-group.label>
+                        <div class="grid gap-x-4 md:max-xl:grid-cols-2">
+                            <!-- Allowed Errors -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label class="required">
+                                    @lang('admin::app.settings.data-transfer.imports.edit.allowed-errors')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="text"
-                                name="allowed_errors"
-                                :value="old('allowed_errors') ?? $import->allowed_errors"
-                                rules="required"
-                                :label="trans('admin::app.settings.data-transfer.imports.edit.allowed-errors')"
-                                :placeholder="trans('admin::app.settings.data-transfer.imports.edit.allowed-errors')"
-                            />
+                                <x-admin::form.control-group.control
+                                    type="text"
+                                    name="allowed_errors"
+                                    :value="old('allowed_errors') ?? $import->allowed_errors"
+                                    rules="required"
+                                    :label="trans('admin::app.settings.data-transfer.imports.edit.allowed-errors')"
+                                    :placeholder="trans('admin::app.settings.data-transfer.imports.edit.allowed-errors')"
+                                />
 
-                            <x-admin::form.control-group.error control-name="allowed_errors" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="allowed_errors" />
+                            </x-admin::form.control-group>
 
-                        <!-- CSV Field Separator -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label class="required">
-                                @lang('admin::app.settings.data-transfer.imports.edit.field-separator')
-                            </x-admin::form.control-group.label>
+                            <!-- CSV Field Separator -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label class="required">
+                                    @lang('admin::app.settings.data-transfer.imports.edit.field-separator')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="text"
-                                name="field_separator"
-                                :value="old('field_separator') ?? $import->field_separator"
-                                rules="required"
-                                :label="trans('admin::app.settings.data-transfer.imports.edit.field-separator')"
-                                :placeholder="trans('admin::app.settings.data-transfer.imports.edit.field-separator')"
-                            />
+                                <x-admin::form.control-group.control
+                                    type="text"
+                                    name="field_separator"
+                                    :value="old('field_separator') ?? $import->field_separator"
+                                    rules="required"
+                                    :label="trans('admin::app.settings.data-transfer.imports.edit.field-separator')"
+                                    :placeholder="trans('admin::app.settings.data-transfer.imports.edit.field-separator')"
+                                />
 
-                            <x-admin::form.control-group.error control-name="field_separator" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="field_separator" />
+                            </x-admin::form.control-group>
+                        </div>
 
                         <!-- Process In Queue -->
                         <x-admin::form.control-group class="!mb-0">

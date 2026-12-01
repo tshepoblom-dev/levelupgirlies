@@ -18,8 +18,8 @@
         action=""
         enctype="multipart/form-data"
     >
-        <!-- Save Inventory -->
-        <div class="mt-3.5 flex items-center justify-between gap-4 max-sm:flex-wrap">
+        <!-- Header: title, channel / locale switchers and actions -->
+        <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
             <p 
                 class="text-xl font-bold text-gray-800 dark:text-white"
                 v-pre
@@ -27,27 +27,7 @@
                 {{ $name }}
             </p>
 
-            <!-- Save Inventory -->
-            <div class="flex items-center gap-x-2.5">
-                <!-- Back Button -->
-                <a
-                    href="{{ route('admin.configuration.index') }}"
-                    class="transparent-button hover:bg-gray-200 dark:text-white dark:hover:bg-gray-800"
-                >
-                    @lang('admin::app.configuration.index.back-btn')
-                </a>
-
-                <button
-                    type="submit"
-                    class="primary-button"
-                >
-                    @lang('admin::app.configuration.index.save-btn')
-                </button>
-            </div>
-        </div>
-
-        <div class="mt-7 flex items-center justify-between gap-4 max-md:flex-wrap">
-            <div class="flex items-center gap-x-1">
+            <div class="flex flex-wrap items-center gap-2.5">
                 <!-- Channel Switcher -->
                 <x-admin::dropdown :class="$channels->count() <= 1 ? 'hidden' : ''">
                     <!-- Dropdown Toggler -->
@@ -119,33 +99,52 @@
                         @endforeach
                     </x-slot>
                 </x-admin::dropdown>
+
+                <!-- Back Button -->
+                <a
+                    href="{{ route('admin.configuration.index') }}"
+                    class="transparent-button hover:bg-gray-200 dark:text-white dark:hover:bg-gray-800"
+                >
+                    @lang('admin::app.configuration.index.back-btn')
+                </a>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    @lang('admin::app.configuration.index.save-btn')
+                </button>
             </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-[1fr_2fr] gap-10 max-xl:flex-wrap">
+        <div class="mt-4 grid gap-6">
             @foreach ($activeConfiguration->getChildren() as $child)
-                <div class="grid content-start gap-2.5">
-                    <p class="text-base font-semibold text-gray-600 dark:text-gray-300">
-                        {{ $child->getName() }}
-                    </p>
+                <section class="grid gap-3 xl:grid-cols-[minmax(200px,1fr)_3fr] xl:gap-6">
+                    <div class="grid content-start gap-1">
+                        <p class="text-base font-semibold text-gray-600 dark:text-gray-300">
+                            {{ $child->getName() }}
+                        </p>
 
-                    <p class="leading-[140%] text-gray-600 dark:text-gray-300">
-                        {!! $child->getInfo() !!}
-                    </p>
-                </div>
+                        <p class="text-sm leading-[140%] text-gray-600 dark:text-gray-300">
+                            {!! $child->getInfo() !!}
+                        </p>
+                    </div>
 
-                <div class="box-shadow rounded bg-white p-4 dark:bg-gray-900">
-                    @foreach ($child->getFields() as $field)
-                        @if (
-                            $field->getType() == 'blade'
-                            && view()->exists($path = $field->getPath())
-                        )
-                            {!! view($path, compact('field', 'child'))->render() !!}
-                        @else 
-                            @include ('admin::configuration.field-type')
-                        @endif
-                    @endforeach
-                </div>
+                    <div class="box-shadow grid content-start gap-4 rounded bg-white p-4 dark:bg-gray-900 xl:grid-cols-2">
+                        @foreach ($child->getFields() as $field)
+                            @if (
+                                $field->getType() == 'blade'
+                                && view()->exists($path = $field->getPath())
+                            )
+                                <div class="xl:col-span-2">
+                                    {!! view($path, compact('field', 'child'))->render() !!}
+                                </div>
+                            @else
+                                @include ('admin::configuration.field-type')
+                            @endif
+                        @endforeach
+                    </div>
+                </section>
             @endforeach
         </div>
     </x-admin::form>

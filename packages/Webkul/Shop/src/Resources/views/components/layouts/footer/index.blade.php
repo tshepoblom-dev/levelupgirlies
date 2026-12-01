@@ -21,16 +21,16 @@
     ]);
 @endphp
 
-<footer class="mt-9 bg-lightOrange max-sm:mt-10">
-    <div class="flex justify-between gap-x-6 gap-y-8 p-[60px] max-1060:flex-col-reverse max-md:gap-5 max-md:p-8 max-sm:px-4 max-sm:py-5">
+<footer class="mt-10 bg-lightOrange max-sm:mt-7">
+    <div class="container flex justify-between gap-x-16 gap-y-6 !py-8 max-1060:flex-col-reverse max-md:gap-5 max-sm:!py-5">
         <!-- For Desktop View -->
         <div
-            class="flex flex-wrap items-start gap-24 max-1180:gap-6 max-1060:hidden"
+            class="flex flex-1 flex-wrap items-start gap-x-16 gap-y-6 max-1180:gap-x-8 max-1060:hidden"
             v-pre
         >
             @if ($customization?->options)
                 @foreach ($customization->options as $footerLinkSection)
-                    <ul class="grid gap-5 text-sm">
+                    <ul class="grid gap-3 text-sm">
                         @php
                             usort($footerLinkSection, function ($a, $b) {
                                 return $a['sort_order'] - $b['sort_order'];
@@ -52,9 +52,9 @@
         <!-- For Mobile view -->
         <x-shop::accordion
             :is-active="false"
-            class="hidden !w-full rounded-xl !border-2 !border-[#e9decc] max-1060:block max-sm:rounded-lg"
+            class="hidden !w-full rounded-xl !border !border-blush-200 max-1060:block max-sm:rounded-lg"
         >
-            <x-slot:header class="rounded-t-lg bg-[#F1EADF] font-medium max-md:p-2.5 max-sm:px-3 max-sm:py-2 max-sm:text-sm">
+            <x-slot:header class="rounded-lg bg-white font-medium max-md:p-2.5 max-sm:px-3 max-sm:py-2 max-sm:text-sm">
                 @lang('shop::app.components.layouts.footer.footer-content')
             </x-slot>
 
@@ -93,7 +93,7 @@
         @if (core()->getConfigData('customer.settings.newsletter.subscription'))
             <div class="grid gap-2.5">
                 <p
-                    class="max-w-[288px] text-3xl italic leading-[45px] text-navyBlue max-md:text-2xl max-sm:text-lg"
+                    class="font-dmserif text-2xl text-ink max-sm:text-xl"
                     role="heading"
                     aria-level="2"
                 >
@@ -112,7 +112,7 @@
                         <div class="relative w-full">
                             <x-shop::form.control-group.control
                                 type="email"
-                                class="block w-[420px] max-w-full rounded-xl border-2 border-[#e9decc] bg-[#F1EADF] px-5 py-4 text-base max-1060:w-full max-md:p-3.5 max-sm:mb-0 max-sm:rounded-lg max-sm:border-2 max-sm:p-2 max-sm:text-sm"
+                                class="block w-[420px] max-w-full rounded-xl min-h-[52px] border border-blush-200 bg-white !py-3 text-base max-1060:w-full max-sm:mb-0 ltr:!pl-4 ltr:!pr-36 rtl:!pl-36 rtl:!pr-4"
                                 name="email"
                                 rules="required|email"
                                 label="Email"
@@ -124,7 +124,7 @@
     
                             <button
                                 type="submit"
-                                class="absolute top-1.5 flex w-max items-center rounded-xl bg-white px-7 py-2.5 font-medium hover:bg-zinc-100 ltr:right-2 rtl:left-2 max-md:top-1 max-md:px-5 max-md:text-xs max-sm:mt-0 max-sm:rounded-lg max-sm:px-4 max-sm:py-2"
+                                class="absolute top-1 flex min-h-[44px] w-max items-center rounded-lg bg-navyBlue px-5 text-sm font-medium text-white hover:opacity-90 ltr:right-1 rtl:left-1"
                             >
                                 @lang('shop::app.components.layouts.footer.subscribe')
                             </button>
@@ -137,7 +137,8 @@
         {!! view_render_event('bagisto.shop.layout.footer.newsletter_subscription.after') !!}
     </div>
 
-    <div class="flex justify-between bg-[#F1EADF] px-[60px] py-3.5 max-md:justify-center max-sm:px-5">
+    <div class="bg-blush-100">
+        <div class="container flex justify-between !py-3 max-md:justify-center">
         {!! view_render_event('bagisto.shop.layout.footer.footer_text.before') !!}
 
         <p class="text-sm text-zinc-600 max-md:text-center">
@@ -149,6 +150,7 @@
         </p>
 
         {!! view_render_event('bagisto.shop.layout.footer.footer_text.after') !!}
+        </div>
     </div>
 </footer>
 

@@ -24,7 +24,7 @@
             <div class="shimmer h-6 w-[250px]"></div>
 
             <div class="flex flex-col gap-0.5">
-                <p class="shimmer h-6 w-[500px]"></p>
+                <p class="shimmer h-6 w-[500px] max-w-full"></p>
                 <p class="shimmer h-6 w-[300px]"></p>
             </div>
         </div>

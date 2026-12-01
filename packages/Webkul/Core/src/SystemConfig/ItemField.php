@@ -7,20 +7,29 @@ use Illuminate\Support\Str;
 class ItemField
 {
     /**
-     * Laravel to Vee Validation mappings.
+     * Laravel rules that only make sense server-side and have no vee-validate
+     * equivalent. They are stripped from the client-side rule string.
      *
      * @var array
      */
-    protected $veeValidateMappings = [
-        'max' => [
-            'text' => 'max',
-            'number' => 'max_value',
-        ],
+    protected $serverOnlyRules = [
+        'nullable',
+        'sometimes',
+        'bail',
+        'string',
+        'present',
+        'filled',
+    ];
 
-        'min' => [
-            'text' => 'min',
-            'number' => 'min_value',
-        ],
+    /**
+     * Rules that make a field's `min` / `max` rules numeric rather than length based.
+     *
+     * @var array
+     */
+    protected $numericRules = [
+        'numeric',
+        'integer',
+        'decimal',
     ];
 
     /**
@@ -102,15 +111,33 @@ class ItemField
             return '';
         }
 
-        foreach ($this->veeValidateMappings as $laravelRule => $veeValidateRule) {
-            if (! array_key_exists($this->getType(), $veeValidateRule)) {
-                continue;
+        $rules = array_values(array_filter(
+            array_map('trim', explode('|', $this->validation)),
+            fn ($rule) => $rule !== '' && ! in_array(Str::before($rule, ':'), $this->serverOnlyRules)
+        ));
+
+        $isNumeric = $this->getType() === 'number'
+            || collect($rules)->contains(fn ($rule) => in_array(Str::before($rule, ':'), $this->numericRules));
+
+        $rules = array_map(function ($rule) use ($isNumeric) {
+            $name = Str::before($rule, ':');
+
+            /**
+             * The `numeric` rule of vee-validate only accepts digits, whereas Laravel's
+             * accepts decimals as well.
+             */
+            if ($name === 'numeric') {
+                return 'decimal';
             }
 
-            $this->validation = str_replace($laravelRule, $veeValidateRule[$this->getType()], $this->validation);
-        }
+            if ($isNumeric && in_array($name, ['min', 'max'])) {
+                return Str::replaceFirst($name, $name.'_value', $rule);
+            }
 
-        return $this->validation;
+            return $rule;
+        }, $rules);
+
+        return implode('|', $rules);
     }
 
     /**

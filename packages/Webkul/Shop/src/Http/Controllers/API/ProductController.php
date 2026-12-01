@@ -5,6 +5,7 @@ namespace Webkul\Shop\Http\Controllers\API;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Webkul\Category\Repositories\CategoryRepository;
 use Webkul\Marketing\Jobs\UpdateCreateSearchTerm as UpdateCreateSearchTermJob;
+use Webkul\Product\Helpers\LengthGroup;
 use Webkul\Product\Repositories\ProductRepository;
 use Webkul\Shop\Http\Resources\ProductResource;
 
@@ -35,6 +36,8 @@ class ProductController extends APIController
 
         $query = $searchData['effective_query'] ?? $searchData['original_query'];
 
+        $groupLengths = $searchEngine === 'database' && $this->shouldGroupLengths($query);
+
         $products = $this->productRepository
             ->setSearchEngine($searchEngine)
             ->getAll(array_merge(request()->query(), [
@@ -42,7 +45,12 @@ class ProductController extends APIController
                 'channel_id' => core()->getCurrentChannel()->id,
                 'status' => 1,
                 'visible_individually' => 1,
+                'group_lengths' => $groupLengths,
             ]));
+
+        if ($groupLengths) {
+            app(LengthGroup::class)->markRepresentatives($products->pluck('id'));
+        }
 
         if (! empty($query)) {
             /**
@@ -60,6 +68,35 @@ class ProductController extends APIController
         }
 
         return ProductResource::collection($products);
+    }
+
+    /**
+     * Lengths of the same style are grouped only while browsing. Once the shopper narrows the list
+     * down by price, attribute or a length ("18 inch"), every match has to show up on its own.
+     */
+    protected function shouldGroupLengths(?string $query): bool
+    {
+        $narrowedBy = array_diff(array_keys(array_filter(request()->query())), [
+            'category_id',
+            'limit',
+            'mode',
+            'order',
+            'page',
+            'query',
+            'sort',
+            'suggest',
+        ]);
+
+        if ($narrowedBy) {
+            return false;
+        }
+
+        /**
+         * `4x4` is a cap size, not a length.
+         */
+        $words = preg_replace('/\d+\s*[x×]\s*\d+/iu', '', (string) $query);
+
+        return ! preg_match('/\d/', $words);
     }
 
     /**

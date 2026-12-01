@@ -1,21 +1,21 @@
 {
-  "_veeValidate-BnSi22_q.js": {
-    "file": "assets/veeValidate-BnSi22_q.js",
+  "_veeValidate-Do-DZkC4.js": {
+    "file": "assets/veeValidate-Do-DZkC4.js",
     "name": "veeValidate",
     "imports": [
-      "_vue-DaFNcYaj.js"
+      "_vue-Djy7y6J_.js"
     ]
   },
-  "_vendor-CW6uOYFM.js": {
-    "file": "assets/vendor-CW6uOYFM.js",
+  "_vendor-DxqZuGgR.js": {
+    "file": "assets/vendor-DxqZuGgR.js",
     "name": "vendor"
   },
-  "_vue-DaFNcYaj.js": {
-    "file": "assets/vue-DaFNcYaj.js",
+  "_vue-Djy7y6J_.js": {
+    "file": "assets/vue-Djy7y6J_.js",
     "name": "vue"
   },
   "src/Resources/assets/css/app.css": {
-    "file": "assets/app-Ugh2x0ru.css",
+    "file": "assets/app-BWiyq9Oz.css",
     "src": "src/Resources/assets/css/app.css",
     "isEntry": true
   },
@@ -96,14 +96,14 @@
     "src": "src/Resources/assets/images/wishlist.png"
   },
   "src/Resources/assets/js/app.js": {
-    "file": "assets/app-Pfk7cweg.js",
+    "file": "assets/app-BUntROvf.js",
     "name": "app",
     "src": "src/Resources/assets/js/app.js",
     "isEntry": true,
     "imports": [
-      "_vue-DaFNcYaj.js",
-      "_vendor-CW6uOYFM.js",
-      "_veeValidate-BnSi22_q.js"
+      "_vue-Djy7y6J_.js",
+      "_vendor-DxqZuGgR.js",
+      "_veeValidate-Do-DZkC4.js"
     ],
     "css": [
       "assets/app-DsP8OK1c.css"

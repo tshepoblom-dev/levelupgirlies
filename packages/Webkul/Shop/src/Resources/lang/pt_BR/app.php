@@ -8,7 +8,7 @@ return [
             'bagisto' => 'Bagisto',
             'email' => 'E-mail',
             'email-not-exist' => 'Não conseguimos encontrar um usuário com esse endereço de e-mail.',
-            'footer' => '© Copyright 2010 - :current_year, Webkul Software (Registrado na Índia). Todos os direitos reservados.',
+            'footer' => '© Copyright 2010 - :current_year, Lumko Technology Partners (Registrado na Índia). Todos os direitos reservados.',
             'forgot-password-text' => 'Se você esqueceu sua senha, recupere-a inserindo seu endereço de e-mail.',
             'page-title' => 'Esqueceu sua senha?',
             'reset-link-sent' => 'Enviamos o link de redefinição de senha para o seu e-mail.',
@@ -22,7 +22,7 @@ return [
             'bagisto' => 'Bagisto',
             'confirm-password' => 'Confirmar Senha',
             'email' => 'E-mail Registrado',
-            'footer' => '© Copyright 2010 - :current_year, Webkul Software (Registrado na Índia). Todos os direitos reservados.',
+            'footer' => '© Copyright 2010 - :current_year, Lumko Technology Partners (Registrado na Índia). Todos os direitos reservados.',
             'password' => 'Senha',
             'submit-btn-title' => 'Redefinir Senha',
             'title' => 'Redefinir Senha',
@@ -33,7 +33,7 @@ return [
             'button-title' => 'Entrar',
             'create-your-account' => 'Crie sua conta',
             'email' => 'E-mail',
-            'footer' => '© Copyright 2010 - :current_year, Webkul Software (Registrado na Índia). Todos os direitos reservados.',
+            'footer' => '© Copyright 2010 - :current_year, Lumko Technology Partners (Registrado na Índia). Todos os direitos reservados.',
             'forgot-pass' => 'Esqueceu a Senha?',
             'form-login-text' => 'Se você tem uma conta, faça login com seu endereço de e-mail.',
             'invalid-credentials' => 'Verifique suas credenciais e tente novamente.',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => 'Confirmar Senha',
             'email' => 'E-mail',
             'first-name' => 'Primeiro Nome',
-            'footer' => '© Copyright 2010 - :current_year, Webkul Software (Registrado na Índia). Todos os direitos reservados.',
+            'footer' => '© Copyright 2010 - :current_year, Lumko Technology Partners (Registrado na Índia). Todos os direitos reservados.',
             'form-signup-text' => 'Se você é novo em nossa loja, ficamos felizes em tê-lo como membro.',
             'last-name' => 'Sobrenome',
             'page-title' => 'Tornar-se Usuário',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'Atendimento ao Cliente',
                 'email' => 'Email',
                 'footer-content' => 'Conteúdo do Rodapé',
-                'footer-text' => '© Direitos autorais 2010 - :current_year, Webkul Software (registrado na Índia). Todos os direitos reservados.',
+                'footer-text' => '© Direitos autorais 2010 - :current_year, Lumko Technology Partners (registrado na Índia). Todos os direitos reservados.',
                 'locale' => 'Localização',
                 'newsletter-text' => 'Prepare-se para nossa Newsletter divertida!',
                 'order-return' => 'Pedido e Devoluções',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'Adicionar ao Carrinho',
                 'add-to-compare' => 'Adicionar à Lista de Comparação',
                 'add-to-compare-success' => 'Item adicionado com sucesso à lista de comparação.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'Nenhum produto disponível nesta categoria',
             'load-more' => 'Carregar Mais',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'Adicionar novo endereço',
                 'add-new-address' => 'Adicionar novo endereço',
                 'back' => 'Voltar',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'Checkout',
                 'home' => 'Página Inicial',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'Resumo do Carrinho',
                 'delivery-charges' => 'Taxas de Entrega',
                 'delivery-charges-excl-tax' => 'Taxas de Entrega (Excl. Imposto)',

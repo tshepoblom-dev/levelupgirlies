@@ -8,7 +8,7 @@ return [
             'bagisto' => 'Bagisto',
             'email' => 'E-mail',
             'email-not-exist' => 'We kunnen geen gebruiker vinden met dat e-mailadres.',
-            'footer' => '© Auteursrecht 2010 - :current_year, Webkul Software (geregistreerd in India). Alle rechten voorbehouden.',
+            'footer' => '© Auteursrecht 2010 - :current_year, Lumko Technology Partners (geregistreerd in India). Alle rechten voorbehouden.',
             'forgot-password-text' => 'Als u uw wachtwoord bent vergeten, kunt u het herstellen door uw e-mailadres in te voeren.',
             'page-title' => 'Bent u uw wachtwoord vergeten?',
             'reset-link-sent' => 'We hebben de resetlink voor uw wachtwoord per e-mail verzonden.',
@@ -22,7 +22,7 @@ return [
             'bagisto' => 'Bagisto',
             'confirm-password' => 'Bevestig Wachtwoord',
             'email' => 'Geregistreerde E-mail',
-            'footer' => '© Auteursrecht 2010 - :current_year, Webkul Software (geregistreerd in India). Alle rechten voorbehouden.',
+            'footer' => '© Auteursrecht 2010 - :current_year, Lumko Technology Partners (geregistreerd in India). Alle rechten voorbehouden.',
             'password' => 'Wachtwoord',
             'submit-btn-title' => 'Wachtwoord Resetten',
             'title' => 'Wachtwoord Resetten',
@@ -33,7 +33,7 @@ return [
             'button-title' => 'Aanmelden',
             'create-your-account' => 'Maak uw account aan',
             'email' => 'E-mail',
-            'footer' => '© Auteursrecht 2010 - :current_year, Webkul Software (geregistreerd in India). Alle rechten voorbehouden.',
+            'footer' => '© Auteursrecht 2010 - :current_year, Lumko Technology Partners (geregistreerd in India). Alle rechten voorbehouden.',
             'forgot-pass' => 'Wachtwoord Vergeten?',
             'form-login-text' => 'Als u een account heeft, meld u dan aan met uw e-mailadres.',
             'invalid-credentials' => 'Controleer uw referenties en probeer het opnieuw.',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => 'Bevestig Wachtwoord',
             'email' => 'E-mail',
             'first-name' => 'Voornaam',
-            'footer' => '© Auteursrecht 2010 - :current_year, Webkul Software (geregistreerd in India). Alle rechten voorbehouden.',
+            'footer' => '© Auteursrecht 2010 - :current_year, Lumko Technology Partners (geregistreerd in India). Alle rechten voorbehouden.',
             'form-signup-text' => 'Als u nieuw bent in onze winkel, zijn we blij u als lid te hebben.',
             'last-name' => 'Achternaam',
             'page-title' => 'Word Gebruiker',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'Klantenservice',
                 'email' => 'E-mail',
                 'footer-content' => 'Voettekst inhoud',
-                'footer-text' => '© Auteursrecht 2010 - :current_year, Webkul Software (geregistreerd in India). Alle rechten voorbehouden.',
+                'footer-text' => '© Auteursrecht 2010 - :current_year, Lumko Technology Partners (geregistreerd in India). Alle rechten voorbehouden.',
                 'locale' => 'Taal',
                 'newsletter-text' => 'Maak je klaar voor onze leuke nieuwsbrief!',
                 'order-return' => 'Bestelling en Retourneren',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'Toevoegen aan winkelwagen',
                 'add-to-compare' => 'Toevoegen aan vergelijkingslijst',
                 'add-to-compare-success' => 'Item succesvol toegevoegd aan vergelijkingslijst.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'Geen producten beschikbaar in deze categorie',
             'load-more' => 'Meer laden',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'Nieuw adres toevoegen',
                 'add-new-address' => 'Nieuw adres toevoegen',
                 'back' => 'Terug',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'Afrekenen',
                 'home' => 'Home',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'Winkelwagenoverzicht',
                 'delivery-charges' => 'Verzendkosten',
                 'delivery-charges-excl-tax' => 'Verzendkosten (Excl. BTW)',

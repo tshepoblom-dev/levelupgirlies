@@ -70,7 +70,7 @@
             </div>
 
             <!-- Right sub-component -->
-            <div class="flex w-[360px] max-w-full flex-col gap-2 max-sm:w-full">
+            <div class="flex w-[360px] max-w-full flex-col gap-2 max-xl:w-full">
 
                 {!! view_render_event('bagisto.admin.settings.roles.edit.card.accordion.general.before', ['role' => $role]) !!}
 

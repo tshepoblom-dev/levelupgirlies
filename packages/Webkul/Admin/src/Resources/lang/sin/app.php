@@ -6,7 +6,7 @@ return [
             'email' => 'ඊමේල් ලිපිනය',
             'forget-password-link' => 'මුර මුදල් අමතකවෙනිද?',
             'password' => 'මුර පදය',
-            'powered-by-description' => ':webkul විසින් නිර්මාණය කරන ලද විවෘත මූලාශ්‍ර ව්‍යාපෘතියක් වන :bagisto විසින් බලගැන්වී ඇත.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'පිවිසීම',
             'title' => 'පිවිසීම',
         ],
@@ -16,7 +16,7 @@ return [
                 'email' => 'ලිපිනය',
                 'email-not-exist' => 'ලිපිනය නොපවතී',
                 'page-title' => 'මුර මුදල් අමතකවෙනිද?',
-                'powered-by-description' => ':webkul විසින් නිර්මාණය කරන ලද විවෘත මූලාශ්‍ර ව්‍යාපෘතියක් වන :bagisto විසින් බලගැන්වී ඇත.',
+                'powered-by-description' => 'Powered by Lumko Technology Partners',
                 'reset-link-sent' => 'මුර මුදල් අමතකවූ ලින්ක් එක යවන ලදි',
                 'sign-in-link' => 'පිවිසීමට ආරම්භකරන්න?',
                 'submit-btn' => 'නැවත සකසන්න',
@@ -29,7 +29,7 @@ return [
             'confirm-password' => 'මුර පදය තහවුරු කරන්න',
             'email' => 'ලිපිනය',
             'password' => 'මුර පදය',
-            'powered-by-description' => ':webkul විසින් නිර්මාණය කරන ලද විවෘත මූලාශ්‍ර ව්‍යාපෘතියක් වන :bagisto විසින් බලගැන්වී ඇත.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'මුර පදය නැවත සකසන්න',
             'title' => 'මුර පදය නැවත සකසන්න',
         ],
@@ -4772,7 +4772,7 @@ return [
             ],
 
             'powered-by' => [
-                'description' => ':webkul විසින් නිර්මාණය කරන ලද විවෘත මූලාශ්‍ර ව්‍යාපෘතියක් වන :bagisto විසින් බලගැන්වෙන ලදි.',
+                'description' => 'Powered by Lumko Technology Partners',
             ],
         ],
 
@@ -5085,7 +5085,7 @@ return [
     ],
 
     'footer' => [
-        'copy-right' => 'බගිස්ටෝ ආදේශයේ බරපත වෙබ්කුල්, සංචාලන ව්යාපෘති මාධ්යකුම අතියේ <a href="https://bagisto.com/" target="_blank">Bagisto</a> වෙතට බලන්න',
+        'copy-right' => 'Powered by Lumko Technology Partners',
     ],
 
     'emails' => [

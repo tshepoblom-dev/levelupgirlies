@@ -14,6 +14,7 @@ use Webkul\Core\Eloquent\Repository;
 use Webkul\Customer\Repositories\CustomerRepository;
 use Webkul\Marketing\Repositories\SearchSynonymRepository;
 use Webkul\Product\Contracts\Product;
+use Webkul\Product\Helpers\LengthGroup;
 
 class ProductRepository extends Repository
 {
@@ -285,6 +286,20 @@ class ProductRepository extends Repository
             if (! empty($params['channel_id'])) {
                 $qb->leftJoin('product_channels', 'products.id', '=', 'product_channels.product_id')
                     ->where('product_channels.channel_id', explode(',', $params['channel_id']));
+            }
+
+            /**
+             * Show every style once instead of once per length.
+             */
+            if (! empty($params['group_lengths'])) {
+                $hiddenProductIds = app(LengthGroup::class)->hiddenProductIds(
+                    (int) ($params['channel_id'] ?? core()->getCurrentChannel()->id),
+                    empty($params['category_id']) ? [] : explode(',', $params['category_id'])
+                );
+
+                if ($hiddenProductIds) {
+                    $qb->whereNotIn('products.id', $hiddenProductIds);
+                }
             }
 
             if (! empty($params['type'])) {

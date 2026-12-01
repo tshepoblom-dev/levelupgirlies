@@ -1,7 +1,9 @@
-<div class="container px-[60px] max-lg:px-8 max-sm:px-4">
-    <div class="flex items-start gap-10 max-lg:gap-5 md:mt-10">
+@props(['hasFilters' => true])
+
+<div class="container">
+    <div class="flex items-start gap-8 max-lg:gap-5 md:mt-5">
         <!-- Desktop Filter Shimmer Effect -->
-        <div class="max-md:hidden">
+        <div @class(['max-md:hidden', 'hidden' => ! $hasFilters])>
             <x-shop::shimmer.categories.filters />
         </div>
 
@@ -17,7 +19,7 @@
                     <x-shop::shimmer.products.cards.list count="12" />
                 </div>
             @else
-                <div class="mt-8 grid grid-cols-3 gap-8 max-1060:grid-cols-2 max-md:mt-5 max-md:justify-items-center max-md:gap-x-4 max-md:gap-y-5">
+                <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-6 lg:grid-cols-4">
                     <!-- Product Card Shimmer Effect -->
                     <x-shop::shimmer.products.cards.grid count="12" />
                 </div> 

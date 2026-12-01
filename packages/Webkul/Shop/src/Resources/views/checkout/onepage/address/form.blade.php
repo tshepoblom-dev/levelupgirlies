@@ -3,7 +3,7 @@
         type="text/x-template"
         id="v-checkout-address-form-template"
     >
-        <div class="mt-2 max-md:mt-3">
+        <div class="mt-2">
             <x-shop::form.control-group class="hidden">
                 <x-shop::form.control-group.control
                     type="text"
@@ -12,24 +12,8 @@
                 />
             </x-shop::form.control-group>
 
-            <!-- Company Name -->
-            <x-shop::form.control-group>
-                <x-shop::form.control-group.label>
-                    @lang('shop::app.checkout.onepage.address.company-name')
-                </x-shop::form.control-group.label>
-
-                <x-shop::form.control-group.control
-                    type="text"
-                    ::name="controlName + '.company_name'"
-                    ::value="address.company_name"
-                    :placeholder="trans('shop::app.checkout.onepage.address.company-name')"
-                />
-            </x-shop::form.control-group>
-
-            {!! view_render_event('bagisto.shop.checkout.onepage.address.form.company_name.after') !!}
-
             <!-- First Name -->
-            <div class="grid grid-cols-2 gap-x-5 max-md:grid-cols-1">
+            <div class="grid grid-cols-2 gap-x-4 max-sm:grid-cols-1">
                 <x-shop::form.control-group>
                     <x-shop::form.control-group.label class="required !mt-0">
                         @lang('shop::app.checkout.onepage.address.first-name')
@@ -38,6 +22,7 @@
                     <x-shop::form.control-group.control
                         type="text"
                         ::name="controlName + '.first_name'"
+                        autocomplete="given-name"
                         ::value="address.first_name"
                         rules="required"
                         :label="trans('shop::app.checkout.onepage.address.first-name')"
@@ -58,6 +43,7 @@
                     <x-shop::form.control-group.control
                         type="text"
                         ::name="controlName + '.last_name'"
+                        autocomplete="family-name"
                         ::value="address.last_name"
                         rules="required"
                         :label="trans('shop::app.checkout.onepage.address.last-name')"
@@ -79,6 +65,8 @@
                 <x-shop::form.control-group.control
                     type="email"
                     ::name="controlName + '.email'"
+                    autocomplete="email"
+                    inputmode="email"
                     ::value="address.email"
                     rules="required|email"
                     :label="trans('shop::app.checkout.onepage.address.email')"
@@ -90,27 +78,6 @@
 
             {!! view_render_event('bagisto.shop.checkout.onepage.address.form.email.after') !!}
 
-            <!-- Vat ID -->
-            <template v-if="controlName=='billing'">
-                <x-shop::form.control-group>
-                    <x-shop::form.control-group.label>
-                        @lang('shop::app.checkout.onepage.address.vat-id')
-                    </x-shop::form.control-group.label>
-
-                    <x-shop::form.control-group.control
-                        type="text"
-                        ::name="controlName + '.vat_id'"
-                        ::value="address.vat_id"
-                        :label="trans('shop::app.checkout.onepage.address.vat-id')"
-                        :placeholder="trans('shop::app.checkout.onepage.address.vat-id')"
-                    />
-
-                    <x-shop::form.control-group.error ::name="controlName + '.vat_id'" />
-                </x-shop::form.control-group>
-
-                {!! view_render_event('bagisto.shop.checkout.onepage.address.form.vat_id.after') !!}
-            </template>
-
             <!-- Street Address -->
             <x-shop::form.control-group>
                 <x-shop::form.control-group.label class="required !mt-0">
@@ -120,6 +87,7 @@
                 <x-shop::form.control-group.control
                     type="text"
                     ::name="controlName + '.address.[0]'"
+                    autocomplete="address-line1"
                     ::value="address.address[0]"
                     rules="required|address"
                     :label="trans('shop::app.checkout.onepage.address.street-address')"
@@ -151,7 +119,7 @@
 
             {!! view_render_event('bagisto.shop.checkout.onepage.address.form.address.after') !!}
 
-            <div class="grid grid-cols-2 gap-x-5 max-md:grid-cols-1">
+            <div class="grid grid-cols-2 gap-x-4 max-sm:grid-cols-1">
                 <!-- Country -->
                 <x-shop::form.control-group class="!mb-4">
                     <x-shop::form.control-group.label class="{{ core()->isCountryRequired() ? 'required' : '' }} !mt-0">
@@ -161,6 +129,7 @@
                     <x-shop::form.control-group.control
                         type="select"
                         ::name="controlName + '.country'"
+                        autocomplete="country"
                         ::value="address.country"
                         v-model="selectedCountry"
                         rules="{{ core()->isCountryRequired() ? 'required' : '' }}"
@@ -231,7 +200,7 @@
                 {!! view_render_event('bagisto.shop.checkout.onepage.address.form.state.after') !!}
             </div>
 
-            <div class="grid grid-cols-2 gap-x-5 max-md:grid-cols-1">
+            <div class="grid grid-cols-2 gap-x-4 max-sm:grid-cols-1">
                 <!-- City -->
                 <x-shop::form.control-group>
                     <x-shop::form.control-group.label class="required !mt-0">
@@ -241,6 +210,7 @@
                     <x-shop::form.control-group.control
                         type="text"
                         ::name="controlName + '.city'"
+                        autocomplete="address-level2"
                         ::value="address.city"
                         rules="required"
                         :label="trans('shop::app.checkout.onepage.address.city')"
@@ -261,6 +231,7 @@
                     <x-shop::form.control-group.control
                         type="text"
                         ::name="controlName + '.postcode'"
+                        autocomplete="postal-code"
                         ::value="address.postcode"
                         rules="{{ core()->isPostCodeRequired() ? 'required' : '' }}|postcode"
                         :label="trans('shop::app.checkout.onepage.address.postcode')"
@@ -282,6 +253,8 @@
                 <x-shop::form.control-group.control
                     type="text"
                     ::name="controlName + '.phone'"
+                    autocomplete="tel"
+                    inputmode="tel"
                     ::value="address.phone"
                     rules="required|phone"
                     :label="trans('shop::app.checkout.onepage.address.telephone')"
@@ -292,6 +265,56 @@
             </x-shop::form.control-group>
 
             {!! view_render_event('bagisto.shop.checkout.onepage.address.form.phone.after') !!}
+
+            <!-- Few shoppers need these, so they are out of the way until asked for -->
+            <button
+                type="button"
+                class="mb-3 min-h-[44px] text-sm font-medium text-navyBlue underline underline-offset-4"
+                v-if="! showCompany"
+                @click="showCompany = true"
+            >
+                @lang('shop::app.checkout.onepage.address.company-details')
+            </button>
+
+            <div v-show="showCompany">
+                <!-- Company Name -->
+                <x-shop::form.control-group>
+                    <x-shop::form.control-group.label>
+                        @lang('shop::app.checkout.onepage.address.company-name')
+                    </x-shop::form.control-group.label>
+
+                    <x-shop::form.control-group.control
+                        type="text"
+                        ::name="controlName + '.company_name'"
+                        autocomplete="organization"
+                        ::value="address.company_name"
+                        :placeholder="trans('shop::app.checkout.onepage.address.company-name')"
+                    />
+                </x-shop::form.control-group>
+
+                {!! view_render_event('bagisto.shop.checkout.onepage.address.form.company_name.after') !!}
+
+                <!-- Vat ID -->
+                <template v-if="controlName=='billing'">
+                    <x-shop::form.control-group>
+                        <x-shop::form.control-group.label>
+                            @lang('shop::app.checkout.onepage.address.vat-id')
+                        </x-shop::form.control-group.label>
+
+                        <x-shop::form.control-group.control
+                            type="text"
+                            ::name="controlName + '.vat_id'"
+                            ::value="address.vat_id"
+                            :label="trans('shop::app.checkout.onepage.address.vat-id')"
+                            :placeholder="trans('shop::app.checkout.onepage.address.vat-id')"
+                        />
+
+                        <x-shop::form.control-group.error ::name="controlName + '.vat_id'" />
+                    </x-shop::form.control-group>
+
+                    {!! view_render_event('bagisto.shop.checkout.onepage.address.form.vat_id.after') !!}
+                </template>
+            </div>
         </div>
     </script>
 
@@ -327,6 +350,8 @@
             data() {
                 return {
                     selectedCountry: this.address.country,
+
+                    showCompany: Boolean(this.address.company_name || this.address.vat_id),
 
                     countries: [],
 

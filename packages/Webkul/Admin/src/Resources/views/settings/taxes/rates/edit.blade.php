@@ -60,124 +60,128 @@
                             @lang('admin::app.settings.taxes.rates.create.general')
                         </p>
 
-                        <!-- Identifier -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label class="required">
-                                @lang('admin::app.settings.taxes.rates.edit.identifier')
-                            </x-admin::form.control-group.label>
-
-                            <x-admin::form.control-group.control
-                                type="text"
-                                name="identifier"
-                                rules="required"
-                                value="{{ old('identifier') ?: $taxRate->identifier }}"
-                                :label="trans('admin::app.settings.taxes.rates.edit.identifier')"
-                                :placeholder="trans('admin::app.settings.taxes.rates.edit.identifier')"
-                            />
-
-                            <x-admin::form.control-group.error control-name="identifier" />
-                        </x-admin::form.control-group>
-
-                        <!-- Country -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label class="required">
-                                @lang('admin::app.settings.taxes.rates.edit.country')
-                            </x-admin::form.control-group.label>
-            
-                            <x-admin::form.control-group.control
-                                type="select"
-                                name="country"
-                                rules="required"
-                                value="{{ old('country') }}"
-                                v-model="country"
-                                :label="trans('admin::app.settings.taxes.rates.edit.country')"
-                                :placeholder="trans('admin::app.settings.taxes.rates.edit.country')"
-                            >
-                                <option value="">
-                                    @lang('admin::app.settings.taxes.rates.edit.select-country')
-                                </option>
-            
-                                @foreach (core()->countries() as $country)
-                                    <option value="{{ $country->code }}">
-                                        {{ $country->name }}
-                                    </option>
-                                @endforeach
-                            </x-admin::form.control-group.control>
-            
-                            <x-admin::form.control-group.error control-name="country" />
-                        </x-admin::form.control-group>
-            
-                        <!-- State -->
-                        <x-admin::form.control-group>
-                            <!-- Country Have States -->
-                            <template v-if="haveStates()">
-                                <x-admin::form.control-group.label>
-                                    @lang('admin::app.settings.taxes.rates.edit.state')
-                                </x-admin::form.control-group.label>
-
-                                    <x-admin::form.control-group.control
-                                        type="select"
-                                        name="state"
-                                        value="{{ old('state') }}"
-                                        v-model="state"
-                                        :label="trans('admin::app.settings.taxes.rates.edit.state')"
-                                        :placeholder="trans('admin::app.settings.taxes.rates.edit.state')"
-                                    >
-                                        <option value="">
-                                            @lang('admin::app.settings.taxes.rates.edit.select-state')
-                                        </option>
-                    
-                                        <option 
-                                            v-for='(state, index) in countryStates[country]' 
-                                            :value="state.code"
-                                        >
-                                            @{{ state.default_name }}
-                                        </option>
-                                    </x-admin::form.control-group.control>
-
-                                <x-admin::form.control-group.error control-name="state" />
-                            </template>
-
-                            <!-- Country Have not States -->
-                            <template v-else>
-                                <x-admin::form.control-group.label>
-                                    @lang('admin::app.settings.taxes.rates.edit.state')
+                        <div class="grid gap-x-4 md:grid-cols-2">
+                            <!-- Identifier -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label class="required">
+                                    @lang('admin::app.settings.taxes.rates.edit.identifier')
                                 </x-admin::form.control-group.label>
 
                                 <x-admin::form.control-group.control
                                     type="text"
-                                    name="state"
-                                    :value="old('state') ?? $taxRate->state "
-                                    :label="trans('admin::app.settings.taxes.rates.edit.state')"
-                                    :placeholder="trans('admin::app.settings.taxes.rates.edit.state')"
+                                    name="identifier"
+                                    rules="required"
+                                    value="{{ old('identifier') ?: $taxRate->identifier }}"
+                                    :label="trans('admin::app.settings.taxes.rates.edit.identifier')"
+                                    :placeholder="trans('admin::app.settings.taxes.rates.edit.identifier')"
                                 />
 
-                                <x-admin::form.control-group.error control-name="state" />
-                            </template>
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="identifier" />
+                            </x-admin::form.control-group>
 
-                        <!-- Tax Rate -->
-                        <x-admin::form.control-group class="!mb-0">
-                            <x-admin::form.control-group.label class="required">
-                                @lang('admin::app.settings.taxes.rates.edit.tax-rate')
-                            </x-admin::form.control-group.label>
+                            <!-- Country -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label class="required">
+                                    @lang('admin::app.settings.taxes.rates.edit.country')
+                                </x-admin::form.control-group.label>
+            
+                                <x-admin::form.control-group.control
+                                    type="select"
+                                    name="country"
+                                    rules="required"
+                                    value="{{ old('country') }}"
+                                    v-model="country"
+                                    :label="trans('admin::app.settings.taxes.rates.edit.country')"
+                                    :placeholder="trans('admin::app.settings.taxes.rates.edit.country')"
+                                >
+                                    <option value="">
+                                        @lang('admin::app.settings.taxes.rates.edit.select-country')
+                                    </option>
+            
+                                    @foreach (core()->countries() as $country)
+                                        <option value="{{ $country->code }}">
+                                            {{ $country->name }}
+                                        </option>
+                                    @endforeach
+                                </x-admin::form.control-group.control>
+            
+                                <x-admin::form.control-group.error control-name="country" />
+                            </x-admin::form.control-group>
+                        </div>
+            
+                        <div class="grid gap-x-4 md:grid-cols-2">
+                            <!-- State -->
+                            <x-admin::form.control-group class="md:!mb-0">
+                                <!-- Country Have States -->
+                                <template v-if="haveStates()">
+                                    <x-admin::form.control-group.label>
+                                        @lang('admin::app.settings.taxes.rates.edit.state')
+                                    </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="text"
-                                name="tax_rate"
-                                rules="required|decimal|min:0|max:100"
-                                value="{{ old('tax_rate') ?: $taxRate->tax_rate }}"
-                                :label="trans('admin::app.settings.taxes.rates.edit.tax-rate')"
-                                :placeholder="trans('admin::app.settings.taxes.rates.edit.tax-rate')"
-                            />
+                                        <x-admin::form.control-group.control
+                                            type="select"
+                                            name="state"
+                                            value="{{ old('state') }}"
+                                            v-model="state"
+                                            :label="trans('admin::app.settings.taxes.rates.edit.state')"
+                                            :placeholder="trans('admin::app.settings.taxes.rates.edit.state')"
+                                        >
+                                            <option value="">
+                                                @lang('admin::app.settings.taxes.rates.edit.select-state')
+                                            </option>
+                    
+                                            <option 
+                                                v-for='(state, index) in countryStates[country]' 
+                                                :value="state.code"
+                                            >
+                                                @{{ state.default_name }}
+                                            </option>
+                                        </x-admin::form.control-group.control>
 
-                            <x-admin::form.control-group.error control-name="tax_rate" />
-                        </x-admin::form.control-group>
+                                    <x-admin::form.control-group.error control-name="state" />
+                                </template>
+
+                                <!-- Country Have not States -->
+                                <template v-else>
+                                    <x-admin::form.control-group.label>
+                                        @lang('admin::app.settings.taxes.rates.edit.state')
+                                    </x-admin::form.control-group.label>
+
+                                    <x-admin::form.control-group.control
+                                        type="text"
+                                        name="state"
+                                        :value="old('state') ?? $taxRate->state "
+                                        :label="trans('admin::app.settings.taxes.rates.edit.state')"
+                                        :placeholder="trans('admin::app.settings.taxes.rates.edit.state')"
+                                    />
+
+                                    <x-admin::form.control-group.error control-name="state" />
+                                </template>
+                            </x-admin::form.control-group>
+
+                            <!-- Tax Rate -->
+                            <x-admin::form.control-group class="!mb-0">
+                                <x-admin::form.control-group.label class="required">
+                                    @lang('admin::app.settings.taxes.rates.edit.tax-rate')
+                                </x-admin::form.control-group.label>
+
+                                <x-admin::form.control-group.control
+                                    type="text"
+                                    name="tax_rate"
+                                    rules="required|decimal|min:0|max:100"
+                                    value="{{ old('tax_rate') ?: $taxRate->tax_rate }}"
+                                    :label="trans('admin::app.settings.taxes.rates.edit.tax-rate')"
+                                    :placeholder="trans('admin::app.settings.taxes.rates.edit.tax-rate')"
+                                />
+
+                                <x-admin::form.control-group.error control-name="tax_rate" />
+                            </x-admin::form.control-group>
+                        </div>
                     </div>
                 </div>
             
                 <!-- Right sub-component -->
-                <div class="flex w-[360px] max-w-full flex-col gap-2 max-sm:w-full">
+                <div class="flex w-[360px] max-w-full flex-col gap-2 max-xl:w-full">
 
                     {!! view_render_event('bagisto.admin.settings.taxes.rates.edit.card.accordion.basic_settings.before', ['taxRate' => $taxRate]) !!}
 

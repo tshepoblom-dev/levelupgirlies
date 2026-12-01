@@ -32,10 +32,9 @@
                 aria-label="@lang('shop::app.customers.signup-form.bagisto')"
             >
                 <img
-                    src="{{ core()->getCurrentChannel()->logo_url ?? bagisto_asset('images/logo.svg') }}"
+                    src="{{ core()->getShopLogoUrl() }}"
                     alt="{{ config('app.name') }}"
-                    width="131"
-                    height="29"
+                    class="h-8 w-auto max-w-[180px] object-contain"
                 >
             </a>
         </div>

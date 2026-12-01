@@ -1,10 +1,8 @@
 @props(['count' => 0])
 
 @for ($i = 0;  $i < $count; $i++)
-    <div class="grid gap-2.5 relative w-full max-w-[291px] max-sm:grid-cols-1 {{ $attributes["class"] }}">
-        <div class="shimmer relative w-full rounded max-sm:!rounded-lg">
-            <div class="after:content-[' '] relative after:block after:pb-[calc(100%+9px)]"></div>
-        </div>
+    <div class="relative grid w-full content-start gap-2.5 max-sm:grid-cols-1 {{ $attributes["class"] }}">
+        <div class="shimmer relative aspect-[4/5] w-full rounded-lg"></div>
 
         <div class="grid content-start gap-2.5 max-sm:gap-1">
             <p class="shimmer h-4 w-3/4"></p>

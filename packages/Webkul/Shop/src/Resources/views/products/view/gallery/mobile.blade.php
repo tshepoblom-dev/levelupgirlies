@@ -52,7 +52,7 @@
 
                     <template v-else>
                         <img
-                            class="aspect-square max-h-full w-full max-w-full select-none transition-transform duration-300 ease-in-out"
+                            class="aspect-square max-h-full w-full max-w-full select-none object-cover transition-transform duration-300 ease-in-out"
                             :src="media.large_image_url"
                             :alt="media.large_image_url"
                         />
@@ -60,18 +60,35 @@
                 </div>
             </div>
 
-            <!-- Pagination -->
+            <!-- Thumbnails -->
             <div
-                class="absolute bottom-3 left-0 flex w-full justify-center max-sm:bottom-2.5"
+                class="scrollbar-hide absolute bottom-2 left-0 flex w-full gap-2 overflow-x-auto px-3"
                 v-if="options?.length > 1"
             >
-                <div
+                <button
+                    type="button"
                     v-for="(media, index) in options"
-                    class="mx-1 h-1.5 w-1.5 cursor-pointer rounded-full"
-                    :class="{ 'bg-navyBlue': index === Math.abs(currentIndex), 'opacity-30 bg-gray-500': index !== Math.abs(currentIndex) }"
-                    role="button"
+                    class="h-14 w-11 shrink-0 overflow-hidden rounded-md border-2 bg-white"
+                    :class="index === Math.abs(currentIndex) ? 'border-navyBlue' : 'border-white'"
+                    :aria-label="`${index + 1} / ${options.length}`"
+                    :aria-current="index === Math.abs(currentIndex)"
+                    @click.stop="goTo(index)"
                 >
-                </div>
+                    <img
+                        v-if="media.type != 'videos'"
+                        class="h-full w-full object-cover"
+                        :src="media.small_image_url"
+                        alt=""
+                        width="44"
+                        height="56"
+                    />
+
+                    <span
+                        v-else
+                        class="text-sm"
+                        aria-hidden="true"
+                    >&#9654;</span>
+                </button>
             </div>
         </div>
     </script>
@@ -229,6 +246,12 @@
                     if (this.isDragging) {
                         requestAnimationFrame(this.animation);
                     }
+                },
+
+                goTo(index) {
+                    this.currentIndex = this.direction === 'rtl' ? -index : index;
+
+                    this.setPositionByIndex();
                 },
 
                 setPositionByIndex() {

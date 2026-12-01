@@ -1,34 +1,28 @@
-<div class="container mt-20 max-lg:px-8 max-md:mt-8 max-sm:mt-7 max-sm:!px-4">
-    <div class="flex items-center justify-between">
+<div class="container mt-10 max-md:mt-7">
+    <div class="flex items-end justify-between">
         <h3 class="shimmer h-8 w-[200px] max-sm:h-7"></h3>
 
-        <div class="flex items-center justify-between gap-8 max-lg:hidden">
+        <div class="flex items-center gap-3">
+            @if ($navigationLink)
+                <span class="shimmer block h-5 w-16"></span>
+            @endif
+
             <span
-                class="shimmer inline-block h-6 w-6"
+                class="shimmer inline-block h-10 w-10 rounded-full max-lg:hidden"
                 role="presentation"
             ></span>
 
             <span
-                class="shimmer inline-block h-6 w-6 max-sm:hidden"
+                class="shimmer inline-block h-10 w-10 rounded-full max-lg:hidden"
                 role="presentation"
             ></span>
         </div>
-
-        <div class="shimmer h-7 w-24 max-sm:h-5 max-sm:w-[68px] lg:hidden"></div>
     </div>
 
-    <div class="scrollbar-hide mt-10 flex gap-8 overflow-auto pb-2.5 max-md:mt-5 max-sm:gap-4">
+    <div class="scrollbar-hide mt-5 flex gap-3 overflow-hidden pb-2 md:gap-4 xl:gap-5">
         <x-shop::shimmer.products.cards.grid
-            class="min-w-[291px] max-md:h-fit max-md:min-w-56 max-sm:min-w-[192px]"
-            :count="4"
+            class="flex-[0_0_calc((100%_-_24px)_/_2.3)] md:flex-[0_0_calc((100%_-_48px)_/_3.3)] lg:flex-[0_0_calc((100%_-_64px)_/_5)] xl:flex-[0_0_calc((100%_-_100px)_/_6)]"
+            :count="6"
         />
     </div>
-
-    @if ($navigationLink)
-        <a
-            class="shimmer mx-auto mt-16 block h-12 w-[150.172px] rounded-2xl max-md:hidden"
-            role="button"
-            aria-label="Show more products"
-        ></a>
-    @endif
 </div>

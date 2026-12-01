@@ -6,7 +6,7 @@ return [
             'email' => 'E-Mail-Adresse',
             'forget-password-link' => 'Passwort vergessen?',
             'password' => 'Passwort',
-            'powered-by-description' => 'Powered by :bagisto, ein Open-Source-Projekt von :webkul.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'Anmelden',
             'title' => 'Anmelden',
         ],
@@ -16,7 +16,7 @@ return [
                 'email' => 'Registrierte E-Mail',
                 'email-not-exist' => 'E-Mail existiert nicht',
                 'page-title' => 'Passwort vergessen',
-                'powered-by-description' => 'Powered by :bagisto, ein Open-Source-Projekt von :webkul.',
+                'powered-by-description' => 'Powered by Lumko Technology Partners',
                 'reset-link-sent' => 'Link zum Zurücksetzen des Passworts gesendet',
                 'sign-in-link' => 'Zurück zur Anmeldung?',
                 'submit-btn' => 'Zurücksetzen',
@@ -29,7 +29,7 @@ return [
             'confirm-password' => 'Passwort bestätigen',
             'email' => 'Registrierte E-Mail',
             'password' => 'Passwort',
-            'powered-by-description' => 'Powered by :bagisto, ein Open-Source-Projekt von :webkul.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'Passwort zurücksetzen',
             'title' => 'Passwort zurücksetzen',
         ],
@@ -4772,7 +4772,7 @@ return [
             ],
 
             'powered-by' => [
-                'description' => 'Bereitgestellt von :bagisto, ein Open-Source-Projekt von :webkul.',
+                'description' => 'Powered by Lumko Technology Partners',
             ],
         ],
 
@@ -5085,7 +5085,7 @@ return [
     ],
 
     'footer' => [
-        'copy-right' => 'Powered by <a href="https://bagisto.com/" target="_blank">Bagisto</a>, ein Community-Projekt von <a href="https://webkul.com/" target="_blank">Webkul</a>',
+        'copy-right' => 'Powered by Lumko Technology Partners',
     ],
 
     'emails' => [

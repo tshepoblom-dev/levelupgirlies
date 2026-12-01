@@ -8,7 +8,7 @@ return [
             'bagisto' => 'Багисто',
             'email' => 'Электронная почта',
             'email-not-exist' => 'Мы не можем найти пользователя с этим адресом электронной почты.',
-            'footer' => '© Авторское право 2010 - :current_year, Webkul Software (зарегистрировано в Индии). Все права защищены.',
+            'footer' => '© Авторское право 2010 - :current_year, Lumko Technology Partners (зарегистрировано в Индии). Все права защищены.',
             'forgot-password-text' => 'Если вы забыли свой пароль, восстановите его, введя свой адрес электронной почты.',
             'page-title' => 'Забыли пароль?',
             'reset-link-sent' => 'Мы отправили вам ссылку для сброса пароля на вашу электронную почту.',
@@ -22,7 +22,7 @@ return [
             'bagisto' => 'Багисто',
             'confirm-password' => 'Подтвердите пароль',
             'email' => 'Зарегистрированная почта',
-            'footer' => '© Авторское право 2010 - :current_year, Webkul Software (зарегистрировано в Индии). Все права защищены.',
+            'footer' => '© Авторское право 2010 - :current_year, Lumko Technology Partners (зарегистрировано в Индии). Все права защищены.',
             'password' => 'Пароль',
             'submit-btn-title' => 'Сбросить пароль',
             'title' => 'Сброс пароля',
@@ -33,7 +33,7 @@ return [
             'button-title' => 'Войти',
             'create-your-account' => 'Создайте свой аккаунт',
             'email' => 'Электронная почта',
-            'footer' => '© Авторское право 2010 - :current_year, Webkul Software (зарегистрировано в Индии). Все права защищены.',
+            'footer' => '© Авторское право 2010 - :current_year, Lumko Technology Partners (зарегистрировано в Индии). Все права защищены.',
             'forgot-pass' => 'Забыли пароль?',
             'form-login-text' => 'Если у вас есть аккаунт, войдите, используя свой адрес электронной почты.',
             'invalid-credentials' => 'Пожалуйста, проверьте свои учетные данные и попробуйте снова.',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => 'Подтвердите пароль',
             'email' => 'Электронная почта',
             'first-name' => 'Имя',
-            'footer' => '© Авторское право 2010 - :current_year, Webkul Software (зарегистрировано в Индии). Все права защищены.',
+            'footer' => '© Авторское право 2010 - :current_year, Lumko Technology Partners (зарегистрировано в Индии). Все права защищены.',
             'form-signup-text' => 'Если вы новичок в нашем магазине, мы рады видеть вас как участника.',
             'last-name' => 'Фамилия',
             'page-title' => 'Стать пользователем',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'Служба поддержки',
                 'email' => 'Электронная почта',
                 'footer-content' => 'Содержимое футера',
-                'footer-text' => '© Авторское право 2010 - :current_year, Webkul Software (зарегистрировано в Индии). Все права защищены.',
+                'footer-text' => '© Авторское право 2010 - :current_year, Lumko Technology Partners (зарегистрировано в Индии). Все права защищены.',
                 'locale' => 'Язык',
                 'newsletter-text' => 'Подготовьтесь к нашей интересной рассылке!',
                 'order-return' => 'Заказ и возврат',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'Добавить в Корзину',
                 'add-to-compare' => 'Добавить в Список Сравнения',
                 'add-to-compare-success' => 'Товар успешно добавлен в список сравнения.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'В этой категории нет доступных товаров',
             'load-more' => 'Загрузить еще',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'Добавить новый адрес',
                 'add-new-address' => 'Добавить новый адрес',
                 'back' => 'Назад',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'Оформление заказа',
                 'home' => 'Главная',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'Сводка корзины',
                 'delivery-charges' => 'Стоимость доставки',
                 'delivery-charges-excl-tax' => 'Стоимость доставки (без учета налога)',

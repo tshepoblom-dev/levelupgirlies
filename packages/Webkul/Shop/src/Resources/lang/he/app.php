@@ -8,7 +8,7 @@ return [
             'bagisto' => 'בַּגִּיסְטוֹ',
             'email' => 'אימייל',
             'email-not-exist' => 'אנחנו לא מוצאים משתמש עם כתובת הדוא"ל הזו.',
-            'footer' => '© זכויות יוצרים 2010 - :current_year, Webkul Software (רשומה בהודו). כל הזכויות שמורות.',
+            'footer' => '© זכויות יוצרים 2010 - :current_year, Lumko Technology Partners (רשומה בהודו). כל הזכויות שמורות.',
             'forgot-password-text' => 'אם שכחת את הסיסמה שלך, ניתן לשחזר אותה על ידי הזנת כתובת האימייל שלך.',
             'page-title' => 'שכחת את הסיסמה שלך?',
             'reset-link-sent' => 'שלחנו לך את הקישור לאיפוס הסיסמה באמצעות האימייל שלך.',
@@ -22,7 +22,7 @@ return [
             'bagisto' => 'בַּגִּיסְטוֹ',
             'confirm-password' => 'אימות סיסמה',
             'email' => 'אימייל רשום',
-            'footer' => '© זכויות יוצרים 2010 - :current_year, Webkul Software (רשומה בהודו). כל הזכויות שמורות.',
+            'footer' => '© זכויות יוצרים 2010 - :current_year, Lumko Technology Partners (רשומה בהודו). כל הזכויות שמורות.',
             'password' => 'סיסמה',
             'submit-btn-title' => 'איפוס סיסמה',
             'title' => 'איפוס סיסמה',
@@ -33,7 +33,7 @@ return [
             'button-title' => 'התחברות',
             'create-your-account' => 'צור את החשבון שלך',
             'email' => 'אימייל',
-            'footer' => '© זכויות יוצרים 2010 - :current_year, Webkul Software (רשומה בהודו). כל הזכויות שמורות.',
+            'footer' => '© זכויות יוצרים 2010 - :current_year, Lumko Technology Partners (רשומה בהודו). כל הזכויות שמורות.',
             'forgot-pass' => 'שכחת סיסמה?',
             'form-login-text' => 'אם יש לך חשבון, התחבר עם כתובת האימייל שלך.',
             'invalid-credentials' => 'אנא בדוק את הפרטים שלך ונסה שוב.',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => 'אימות סיסמה',
             'email' => 'אימייל',
             'first-name' => 'שם פרטי',
-            'footer' => '© זכויות יוצרים 2010 - :current_year, Webkul Software (רשומה בהודו). כל הזכויות שמורות.',
+            'footer' => '© זכויות יוצרים 2010 - :current_year, Lumko Technology Partners (רשומה בהודו). כל הזכויות שמורות.',
             'form-signup-text' => 'אם אתה חדש בחנות שלנו, אנחנו שמחים לראותך כחבר.',
             'last-name' => 'שם משפחה',
             'page-title' => 'הצטרף כלקוח',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'שירות לקוחות',
                 'email' => 'אימייל',
                 'footer-content' => 'תוכן תחתית הדף',
-                'footer-text' => '© זכויות יוצרים 2010 - :current_year, Webkul Software (רשומה בהודו). כל הזכויות שמורות.',
+                'footer-text' => '© זכויות יוצרים 2010 - :current_year, Lumko Technology Partners (רשומה בהודו). כל הזכויות שמורות.',
                 'locale' => 'אזור',
                 'newsletter-text' => 'הכנסו לרשימת התפוצה שלנו וקבלו עדכונים והצעות מרשימות!',
                 'order-return' => 'הזמנה והחזרה',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'הוסף לעגלה',
                 'add-to-compare' => 'הוסף לרשימת ההשוואה',
                 'add-to-compare-success' => 'הפריט נוסף לרשימת ההשוואה בהצלחה.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'אין מוצרים זמינים בקטגוריה זו',
             'load-more' => 'טען עוד',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'הוסף כתובת חדשה',
                 'add-new-address' => 'הוסף כתובת חדשה',
                 'back' => 'חזור',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'תשלום',
                 'home' => 'דף הבית',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'סיכום עגלת הקניות',
                 'delivery-charges' => 'דמי משלוח',
                 'delivery-charges-excl-tax' => 'דמי משלוח (לא כולל מס)',

@@ -99,7 +99,7 @@ class CoreServiceProvider extends ServiceProvider
                 'monthly' => $command->monthlyOn(1, $time),
                 default => $command->dailyAt($time),
             };
-        } catch (\Exception) {
+        } catch (\Throwable) {
             // Silently skip when database is not yet available (e.g., during installation).
         }
     }

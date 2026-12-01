@@ -50,43 +50,45 @@
                         @lang('admin::app.settings.channels.create.general')
                     </p>
 
-                    <!-- Code -->
-                    <x-admin::form.control-group>
-                        <x-admin::form.control-group.label class="required">
-                            @lang('admin::app.settings.channels.create.code')
-                        </x-admin::form.control-group.label>
+                    <div class="grid gap-x-4 md:grid-cols-2">
+                        <!-- Code -->
+                        <x-admin::form.control-group>
+                            <x-admin::form.control-group.label class="required">
+                                @lang('admin::app.settings.channels.create.code')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="text"
-                            id="code"
-                            name="code"
-                            rules="required"
-                            :value="old('code')"
-                            :label="trans('admin::app.settings.channels.create.code')"
-                            :placeholder="trans('admin::app.settings.channels.create.code')"
-                        />
+                            <x-admin::form.control-group.control
+                                type="text"
+                                id="code"
+                                name="code"
+                                rules="required"
+                                :value="old('code')"
+                                :label="trans('admin::app.settings.channels.create.code')"
+                                :placeholder="trans('admin::app.settings.channels.create.code')"
+                            />
 
-                        <x-admin::form.control-group.error control-name="code" />
-                    </x-admin::form.control-group>
+                            <x-admin::form.control-group.error control-name="code" />
+                        </x-admin::form.control-group>
 
-                    <!-- Name -->
-                    <x-admin::form.control-group>
-                        <x-admin::form.control-group.label class="required">
-                            @lang('admin::app.settings.channels.create.name')
-                        </x-admin::form.control-group.label>
+                        <!-- Name -->
+                        <x-admin::form.control-group>
+                            <x-admin::form.control-group.label class="required">
+                                @lang('admin::app.settings.channels.create.name')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="text"
-                            id="name"
-                            name="name"
-                            rules="required"
-                            :value="old('name')"
-                            :label="trans('admin::app.settings.channels.create.name')"
-                            :placeholder="trans('admin::app.settings.channels.create.name')"
-                        />
+                            <x-admin::form.control-group.control
+                                type="text"
+                                id="name"
+                                name="name"
+                                rules="required"
+                                :value="old('name')"
+                                :label="trans('admin::app.settings.channels.create.name')"
+                                :placeholder="trans('admin::app.settings.channels.create.name')"
+                            />
 
-                        <x-admin::form.control-group.error control-name="name" />
-                    </x-admin::form.control-group>
+                            <x-admin::form.control-group.error control-name="name" />
+                        </x-admin::form.control-group>
+                    </div>
 
                     <!-- Description -->
                     <x-admin::form.control-group>
@@ -112,82 +114,86 @@
                             @lang('admin::app.settings.channels.create.inventory-sources')
                         </x-admin::form.control-group.label>
 
-                        @foreach (app('Webkul\Inventory\Repositories\InventorySourceRepository')->findWhere(['status' => 1]) as $inventorySource)
-                            <x-admin::form.control-group class="!mb-2 flex items-center gap-2.5">
-                                <x-admin::form.control-group.control
-                                    type="checkbox"
-                                    :id="'inventory_sources_' . $inventorySource->id"
-                                    name="inventory_sources[]"
-                                    rules="required"
-                                    :value="$inventorySource->id "
-                                    :for="'inventory_sources_' . $inventorySource->id"
-                                    :label="trans('admin::app.settings.channels.create.inventory-sources')"
-                                />
+                        <div class="grid grid-cols-2 gap-x-4 sm:grid-cols-3">
+                            @foreach (app('Webkul\Inventory\Repositories\InventorySourceRepository')->findWhere(['status' => 1]) as $inventorySource)
+                                <x-admin::form.control-group class="!mb-2 flex items-center gap-2.5">
+                                    <x-admin::form.control-group.control
+                                        type="checkbox"
+                                        :id="'inventory_sources_' . $inventorySource->id"
+                                        name="inventory_sources[]"
+                                        rules="required"
+                                        :value="$inventorySource->id "
+                                        :for="'inventory_sources_' . $inventorySource->id"
+                                        :label="trans('admin::app.settings.channels.create.inventory-sources')"
+                                    />
 
-                                <label
-                                    class="cursor-pointer text-xs font-medium text-gray-600 dark:text-gray-300"
-                                    for="inventory_sources_{{ $inventorySource->id }}"
-                                    v-pre
-                                >
-                                    {{ $inventorySource->name }}
-                                </label>
+                                    <label
+                                        class="cursor-pointer text-xs font-medium text-gray-600 dark:text-gray-300"
+                                        for="inventory_sources_{{ $inventorySource->id }}"
+                                        v-pre
+                                    >
+                                        {{ $inventorySource->name }}
+                                    </label>
 
-                            </x-admin::form.control-group>
-                        @endforeach
+                                </x-admin::form.control-group>
+                            @endforeach
+                        </div>
 
                         <x-admin::form.control-group.error control-name="inventory_sources[]" />
                     </div>
 
-                    <!-- Root Category -->
-                    <x-admin::form.control-group>
-                        <x-admin::form.control-group.label class="required">
-                            @lang('admin::app.settings.channels.create.root-category')
-                        </x-admin::form.control-group.label>
+                    <div class="grid gap-x-4 md:grid-cols-2">
+                        <!-- Root Category -->
+                        <x-admin::form.control-group class="md:!mb-0">
+                            <x-admin::form.control-group.label class="required">
+                                @lang('admin::app.settings.channels.create.root-category')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="select"
-                            id="root_category_id"
-                            name="root_category_id"
-                            rules="required"
-                            :value="old('root_category_id')"
-                            :label="trans('admin::app.settings.channels.create.root-category')"
-                        >
-                            <!-- Default Option -->
-                            <option value="">
-                                @lang('admin::app.settings.channels.create.select-root-category')
-                            </option>
-
-                            @foreach (app('Webkul\Category\Repositories\CategoryRepository')->getRootCategories() as $category)
-                                <option
-                                    value="{{ $category->id }}"
-                                    {{ old('root_category_id') == $category->id ? 'selected' : '' }}
-                                    v-pre
-                                >
-                                    {{ $category->name }}
+                            <x-admin::form.control-group.control
+                                type="select"
+                                id="root_category_id"
+                                name="root_category_id"
+                                rules="required"
+                                :value="old('root_category_id')"
+                                :label="trans('admin::app.settings.channels.create.root-category')"
+                            >
+                                <!-- Default Option -->
+                                <option value="">
+                                    @lang('admin::app.settings.channels.create.select-root-category')
                                 </option>
-                            @endforeach
-                        </x-admin::form.control-group.control>
 
-                        <x-admin::form.control-group.error control-name="root_category_id" />
-                    </x-admin::form.control-group>
+                                @foreach (app('Webkul\Category\Repositories\CategoryRepository')->getRootCategories() as $category)
+                                    <option
+                                        value="{{ $category->id }}"
+                                        {{ old('root_category_id') == $category->id ? 'selected' : '' }}
+                                        v-pre
+                                    >
+                                        {{ $category->name }}
+                                    </option>
+                                @endforeach
+                            </x-admin::form.control-group.control>
 
-                    <!-- Host Name -->
-                    <x-admin::form.control-group class="!mb-0">
-                        <x-admin::form.control-group.label>
-                            @lang('admin::app.settings.channels.create.hostname')
-                        </x-admin::form.control-group.label>
+                            <x-admin::form.control-group.error control-name="root_category_id" />
+                        </x-admin::form.control-group>
 
-                        <x-admin::form.control-group.control
-                            type="text"
-                            id="hostname"
-                            name="hostname"
-                            :value="old('hostname')"
-                            :label="trans('admin::app.settings.channels.create.hostname')"
-                            :placeholder="trans('admin::app.settings.channels.create.hostname-placeholder')"
-                        />
+                        <!-- Host Name -->
+                        <x-admin::form.control-group class="!mb-0">
+                            <x-admin::form.control-group.label>
+                                @lang('admin::app.settings.channels.create.hostname')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.error control-name="hostname" />
-                    </x-admin::form.control-group>
+                            <x-admin::form.control-group.control
+                                type="text"
+                                id="hostname"
+                                name="hostname"
+                                :value="old('hostname')"
+                                :label="trans('admin::app.settings.channels.create.hostname')"
+                                :placeholder="trans('admin::app.settings.channels.create.hostname-placeholder')"
+                            />
+
+                            <x-admin::form.control-group.error control-name="hostname" />
+                        </x-admin::form.control-group>
+                    </div>
                 </div>
 
                 {!! view_render_event('bagisto.admin.settings.channels.create.card.general.after') !!}
@@ -350,7 +356,7 @@
             </div>
 
             <!-- Right sub-component -->
-            <div class="flex w-[360px] max-w-full flex-col gap-2 max-sm:w-full">
+            <div class="flex w-[360px] max-w-full flex-col gap-2 max-xl:w-full">
 
                 {!! view_render_event('bagisto.admin.settings.channels.create.card.accordion.currencies_and_locales.before') !!}
 
@@ -369,27 +375,29 @@
                                 @lang('admin::app.settings.channels.create.locales')
                             </x-admin::form.control-group.label>
 
-                            @foreach (core()->getAllLocales() as $locale)
-                                <x-admin::form.control-group class="!mb-2 flex items-center gap-2.5">
-                                    <x-admin::form.control-group.control
-                                        type="checkbox"
-                                        :id="'locales_' . $locale->id"
-                                        name="locales[]"
-                                        rules="required"
-                                        :value="$locale->id"
-                                        :for="'locales_' . $locale->id"
-                                        :label="trans('admin::app.settings.channels.create.locales')"
-                                    />
+                            <div class="grid grid-cols-2 gap-x-4">
+                                @foreach (core()->getAllLocales() as $locale)
+                                    <x-admin::form.control-group class="!mb-2 flex items-center gap-2.5">
+                                        <x-admin::form.control-group.control
+                                            type="checkbox"
+                                            :id="'locales_' . $locale->id"
+                                            name="locales[]"
+                                            rules="required"
+                                            :value="$locale->id"
+                                            :for="'locales_' . $locale->id"
+                                            :label="trans('admin::app.settings.channels.create.locales')"
+                                        />
 
-                                    <label
-                                        class="cursor-pointer text-xs font-medium text-gray-600 dark:text-gray-300"
-                                        for="locales_{{ $locale->id }}"
-                                        v-pre
-                                    >
-                                        {{ $locale->name }}
-                                    </label>
-                                </x-admin::form.control-group>
-                            @endforeach
+                                        <label
+                                            class="cursor-pointer text-xs font-medium text-gray-600 dark:text-gray-300"
+                                            for="locales_{{ $locale->id }}"
+                                            v-pre
+                                        >
+                                            {{ $locale->name }}
+                                        </label>
+                                    </x-admin::form.control-group>
+                                @endforeach
+                            </div>
 
                             <x-admin::form.control-group.error control-name="locales[]" />
                         </div>
@@ -433,27 +441,29 @@
                                 @lang('admin::app.settings.channels.create.currencies')
                             </x-admin::form.control-group.label>
 
-                            @foreach (core()->getAllCurrencies() as $currency)
-                                <x-admin::form.control-group class="!mb-2 flex items-center gap-2.5">
-                                    <x-admin::form.control-group.control
-                                        type="checkbox"
-                                        :id="'currencies_' . $currency->id"
-                                        name="currencies[]"
-                                        rules="required"
-                                        :value="$currency->id"
-                                        :for="'currencies_' . $currency->id"
-                                        :label="trans('admin::app.settings.channels.create.currencies')"
-                                    />
+                            <div class="grid grid-cols-2 gap-x-4">
+                                @foreach (core()->getAllCurrencies() as $currency)
+                                    <x-admin::form.control-group class="!mb-2 flex items-center gap-2.5">
+                                        <x-admin::form.control-group.control
+                                            type="checkbox"
+                                            :id="'currencies_' . $currency->id"
+                                            name="currencies[]"
+                                            rules="required"
+                                            :value="$currency->id"
+                                            :for="'currencies_' . $currency->id"
+                                            :label="trans('admin::app.settings.channels.create.currencies')"
+                                        />
 
-                                    <label
-                                        class="cursor-pointer text-xs font-medium text-gray-600 dark:text-gray-300"
-                                        for="currencies_{{ $currency->id }}"
-                                        v-pre
-                                    >
-                                        {{ $currency->name }}
-                                    </label>
-                                </x-admin::form.control-group>
-                            @endforeach
+                                        <label
+                                            class="cursor-pointer text-xs font-medium text-gray-600 dark:text-gray-300"
+                                            for="currencies_{{ $currency->id }}"
+                                            v-pre
+                                        >
+                                            {{ $currency->name }}
+                                        </label>
+                                    </x-admin::form.control-group>
+                                @endforeach
+                            </div>
 
                             <x-admin::form.control-group.error control-name="currencies[]" />
                         </div>
@@ -508,41 +518,43 @@
                     </x-slot>
 
                     <x-slot:content>
-                        <!-- Maintenance Mode Text  -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label>
-                                @lang('admin::app.settings.channels.create.maintenance-mode-text')
-                            </x-admin::form.control-group.label>
+                        <div class="grid gap-x-4 md:max-xl:grid-cols-2">
+                            <!-- Maintenance Mode Text  -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label>
+                                    @lang('admin::app.settings.channels.create.maintenance-mode-text')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="text"
-                                id="maintenance-mode-text"
-                                name="maintenance_mode_text"
-                                :value="old('maintenance_mode_text')"
-                                :label="trans('admin::app.settings.channels.create.maintenance-mode-text')"
-                                :placeholder="trans('admin::app.settings.channels.create.maintenance-mode-text')"
-                            />
+                                <x-admin::form.control-group.control
+                                    type="text"
+                                    id="maintenance-mode-text"
+                                    name="maintenance_mode_text"
+                                    :value="old('maintenance_mode_text')"
+                                    :label="trans('admin::app.settings.channels.create.maintenance-mode-text')"
+                                    :placeholder="trans('admin::app.settings.channels.create.maintenance-mode-text')"
+                                />
 
-                            <x-admin::form.control-group.error control-name="maintenance_mode_text" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="maintenance_mode_text" />
+                            </x-admin::form.control-group>
 
-                        <!-- Allowed API's  -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label class="!text-gray-800 dark:!text-white">
-                                @lang('admin::app.settings.channels.create.allowed-ips')
-                            </x-admin::form.control-group.label>
+                            <!-- Allowed API's  -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label class="!text-gray-800 dark:!text-white">
+                                    @lang('admin::app.settings.channels.create.allowed-ips')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="text"
-                                id="allowed-ips"
-                                name="allowed_ips"
-                                :value="old('allowed_ips')"
-                                :label="trans('admin::app.settings.channels.create.allowed-ips')"
-                                :placeholder="trans('admin::app.settings.channels.create.allowed-ips')"
-                            />
+                                <x-admin::form.control-group.control
+                                    type="text"
+                                    id="allowed-ips"
+                                    name="allowed_ips"
+                                    :value="old('allowed_ips')"
+                                    :label="trans('admin::app.settings.channels.create.allowed-ips')"
+                                    :placeholder="trans('admin::app.settings.channels.create.allowed-ips')"
+                                />
 
-                            <x-admin::form.control-group.error control-name="allowed_ips" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="allowed_ips" />
+                            </x-admin::form.control-group>
+                        </div>
 
                         <!-- Maintenance Mode Switcher -->
                         <x-admin::form.control-group class="!mb-0">

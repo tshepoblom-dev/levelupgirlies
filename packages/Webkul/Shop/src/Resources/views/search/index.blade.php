@@ -22,15 +22,15 @@
         {{ $title }}
     </x-slot>
 
-    <div class="container px-[60px] max-lg:px-8 max-sm:px-4">
+    <div class="container">
         @if (request()->has('image-search'))
             @include('shop::search.images.results')
         @endif
 
-        <div class="mt-8 flex items-center justify-between max-md:mt-5">
-            <h2 class="break-all text-2xl font-medium max-sm:text-base">
+        <div class="mt-6 flex items-center justify-between max-md:mt-4">
+            <h1 class="break-words font-dmserif text-3xl text-ink max-md:text-2xl max-sm:text-xl">
                 <span v-text="'{{ preg_replace('/[,\\"\\\']+/', '', $title) }}'" ></span>
-            </h2>
+            </h1>
         </div>
 
         @if ($searchInstead)
@@ -81,21 +81,30 @@
             type="text/x-template"
             id="v-search-template"
         >
-            <div class="container px-[60px] max-lg:px-8 max-sm:px-4">
-                <div class="flex items-start gap-10 max-lg:gap-5 md:mt-10">
+            <div class="container">
+                <div class="flex items-start gap-8 max-lg:gap-5 md:mt-5">
                     <!-- Product Listing Filters -->
                     @include('shop::categories.filters')
 
                     <!-- Product Listing Container -->
                     <div class="flex-1">
+                        <p
+                            class="text-sm text-zinc-600 max-md:mt-3"
+                            aria-live="polite"
+                            v-if="total !== null"
+                            v-text="total === 1
+                                ? '@lang('shop::app.categories.view.products-one')'
+                                : '@lang('shop::app.categories.view.products-many')'.replace(':count', total)"
+                        ></p>
+
                         <!-- Desktop Product Listing Toolbar -->
-                        <div class="max-md:hidden">
+                        <div class="mt-3 max-md:hidden">
                             @include('shop::categories.toolbar')
                         </div>
 
                         <!-- Product List Card Container -->
                         <div
-                            class="mt-8 grid grid-cols-1 gap-6"
+                            class="mt-4 grid grid-cols-1 gap-6"
                             v-if="(filters.toolbar.applied.mode ?? filters.toolbar.default.mode) === 'list'"
                         >
                             <!-- Product Card Shimmer Effect -->
@@ -114,7 +123,7 @@
 
                                 <!-- Empty Products Container -->
                                 <template v-else>
-                                    <div class="m-auto grid w-full place-content-center items-center justify-items-center py-32 text-center">
+                                    <div class="m-auto grid w-full place-content-center items-center justify-items-center py-16 text-center">
                                         <img
                                             class="max-sm:h-[100px] max-sm:w-[100px]"
                                             src="{{ bagisto_asset('images/thank-you.png') }}"
@@ -138,7 +147,7 @@
                         <div v-else>
                             <!-- Product Card Shimmer Effect -->
                             <template v-if="isLoading">
-                                <div class="mt-8 grid grid-cols-3 gap-8 max-1060:grid-cols-2 max-md:gap-x-4 max-sm:mt-5 max-sm:justify-items-center max-sm:gap-y-5">
+                                <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-6 xl:grid-cols-4">
                                     <x-shop::shimmer.products.cards.grid count="12" />
                                 </div>
                             </template>
@@ -146,7 +155,7 @@
                             <!-- Product Card Listing -->
                             <template v-else>
                                 <template v-if="products.length">
-                                    <div class="mt-8 grid grid-cols-3 gap-8 max-1060:grid-cols-2 max-md:mt-5 max-md:justify-items-center max-md:gap-x-4 max-md:gap-y-5">
+                                    <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-4 md:gap-y-6 xl:grid-cols-4">
                                         <x-shop::products.card
                                             ::mode="'grid'"
                                             v-for="product in products"
@@ -157,7 +166,7 @@
 
                                 <!-- Empty Products Container -->
                                 <template v-else>
-                                    <div class="m-auto grid w-full place-content-center items-center justify-items-center py-32 text-center">
+                                    <div class="m-auto grid w-full place-content-center items-center justify-items-center py-16 text-center">
                                         <img
                                             class="max-sm:h-[100px] max-sm:w-[100px]"
                                             src="{{ bagisto_asset('images/thank-you.png') }}"
@@ -179,7 +188,7 @@
 
                         <!-- Load More Button -->
                         <button
-                            class="secondary-button mx-auto mt-[60px] block w-max rounded-2xl px-11 py-3 text-center text-base max-md:rounded-lg max-md:text-sm max-sm:mt-7 max-sm:px-7 max-sm:py-2"
+                            class="secondary-button mx-auto mt-8 block w-max rounded-2xl px-11 py-3 text-center text-base max-md:rounded-lg max-md:text-sm max-sm:mt-7 max-sm:px-7 max-sm:py-2"
                             @click="loadMoreProducts"
                             v-if="links.next"
                         >
@@ -217,6 +226,8 @@
                         },
 
                         products: [],
+
+                        total: null,
 
                         links: {},
                     }
@@ -267,6 +278,8 @@
                                 this.isLoading = false;
 
                                 this.products = response.data.data;
+
+                                this.total = response.data.meta?.total ?? null;
 
                                 this.links = response.data.links;
                             }).catch(error => {

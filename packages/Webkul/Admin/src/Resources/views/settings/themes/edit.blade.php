@@ -106,8 +106,8 @@
             </div>
 
             <!-- General -->
-            <div>
-                <div class="flex w-[360px] max-w-full flex-col gap-2 max-sm:w-full">
+            <div class="max-xl:w-full">
+                <div class="flex w-[360px] max-w-full flex-col gap-2 max-xl:w-full">
                     <x-admin::accordion>
                         <x-slot:header>
                             <p class="p-2.5 text-base font-semibold text-gray-800 dark:text-white">
@@ -122,96 +122,100 @@
                                 value="{{ $theme->type }}"
                             >
         
-                            <!-- Name -->
-                            <x-admin::form.control-group>
-                                <x-admin::form.control-group.label class="required">
-                                    @lang('admin::app.settings.themes.edit.name')
-                                </x-admin::form.control-group.label>
+                            <div class="grid gap-x-4 md:max-xl:grid-cols-2">
+                                <!-- Name -->
+                                <x-admin::form.control-group>
+                                    <x-admin::form.control-group.label class="required">
+                                        @lang('admin::app.settings.themes.edit.name')
+                                    </x-admin::form.control-group.label>
         
-                                <v-field
-                                    type="text"
-                                    name="name"
-                                    value="{{ $theme->name }}"
-                                    class="flex min-h-[39px] w-full rounded-md border px-3 py-2 text-sm text-gray-600 transition-all hover:border-gray-400 focus:border-gray-400 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-400 dark:focus:border-gray-400"
-                                    :class="[errors['name'] ? 'border border-red-600 hover:border-red-600' : '']"
-                                    rules="required"
-                                    label="@lang('admin::app.settings.themes.edit.name')"
-                                    placeholder="@lang('admin::app.settings.themes.edit.name')"
-                                >
-                                </v-field>
+                                    <v-field
+                                        type="text"
+                                        name="name"
+                                        value="{{ $theme->name }}"
+                                        class="flex min-h-[39px] w-full rounded-md border px-3 py-2 text-sm text-gray-600 transition-all hover:border-gray-400 focus:border-gray-400 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-400 dark:focus:border-gray-400"
+                                        :class="[errors['name'] ? 'border border-red-600 hover:border-red-600' : '']"
+                                        rules="required"
+                                        label="@lang('admin::app.settings.themes.edit.name')"
+                                        placeholder="@lang('admin::app.settings.themes.edit.name')"
+                                    >
+                                    </v-field>
         
-                                <x-admin::form.control-group.error control-name="name" />
-                            </x-admin::form.control-group>
+                                    <x-admin::form.control-group.error control-name="name" />
+                                </x-admin::form.control-group>
         
-                            <!-- Sort Order -->
-                            <x-admin::form.control-group>
-                                <x-admin::form.control-group.label class="required">
-                                    @lang('admin::app.settings.themes.edit.sort-order')
-                                </x-admin::form.control-group.label>
+                                <!-- Sort Order -->
+                                <x-admin::form.control-group>
+                                    <x-admin::form.control-group.label class="required">
+                                        @lang('admin::app.settings.themes.edit.sort-order')
+                                    </x-admin::form.control-group.label>
         
-                                <v-field
-                                    type="text"
-                                    name="sort_order"
-                                    value="{{ $theme->sort_order }}"
-                                    class="flex min-h-[39px] w-full rounded-md border px-3 py-2 text-sm text-gray-600 transition-all hover:border-gray-400 focus:border-gray-400 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-400 dark:focus:border-gray-400"
-                                    :class="[errors['sort_order'] ? 'border border-red-600 hover:border-red-600' : '']"
-                                    rules="required|min_value:1"
-                                    label="@lang('admin::app.settings.themes.edit.sort-order')"
-                                    placeholder="@lang('admin::app.settings.themes.edit.sort-order')"
-                                >
-                                </v-field>
+                                    <v-field
+                                        type="text"
+                                        name="sort_order"
+                                        value="{{ $theme->sort_order }}"
+                                        class="flex min-h-[39px] w-full rounded-md border px-3 py-2 text-sm text-gray-600 transition-all hover:border-gray-400 focus:border-gray-400 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-400 dark:focus:border-gray-400"
+                                        :class="[errors['sort_order'] ? 'border border-red-600 hover:border-red-600' : '']"
+                                        rules="required|min_value:1"
+                                        label="@lang('admin::app.settings.themes.edit.sort-order')"
+                                        placeholder="@lang('admin::app.settings.themes.edit.sort-order')"
+                                    >
+                                    </v-field>
         
-                                <x-admin::form.control-group.error control-name="sort_order" />
-                            </x-admin::form.control-group>
+                                    <x-admin::form.control-group.error control-name="sort_order" />
+                                </x-admin::form.control-group>
+                            </div>
         
-                            <!-- Channel -->
-                            <x-admin::form.control-group>
-                                <x-admin::form.control-group.label class="required">
-                                    @lang('admin::app.settings.themes.edit.channels')
-                                </x-admin::form.control-group.label>
+                            <div class="grid gap-x-4 md:max-xl:grid-cols-2">
+                                <!-- Channel -->
+                                <x-admin::form.control-group>
+                                    <x-admin::form.control-group.label class="required">
+                                        @lang('admin::app.settings.themes.edit.channels')
+                                    </x-admin::form.control-group.label>
         
-                                <x-admin::form.control-group.control
-                                    type="select"
-                                    name="channel_id"
-                                    rules="required"
-                                    :value="$theme->channel_id"
-                                >
-                                    @foreach($channels as $channel)
-                                        <option 
-                                            value="{{ $channel->id }}"
-                                            v-pre
-                                        >
-                                            {{ $channel->name }}
-                                        </option>
-                                    @endforeach 
-                                </x-admin::form.control-group.control>
+                                    <x-admin::form.control-group.control
+                                        type="select"
+                                        name="channel_id"
+                                        rules="required"
+                                        :value="$theme->channel_id"
+                                    >
+                                        @foreach($channels as $channel)
+                                            <option 
+                                                value="{{ $channel->id }}"
+                                                v-pre
+                                            >
+                                                {{ $channel->name }}
+                                            </option>
+                                        @endforeach 
+                                    </x-admin::form.control-group.control>
         
-                                <x-admin::form.control-group.error control-name="channel_id" />
-                            </x-admin::form.control-group>
+                                    <x-admin::form.control-group.error control-name="channel_id" />
+                                </x-admin::form.control-group>
         
-                            <!-- Themes -->
-                            <x-admin::form.control-group>
-                                <x-admin::form.control-group.label class="required">
-                                    @lang('admin::app.settings.themes.edit.themes')
-                                </x-admin::form.control-group.label>
+                                <!-- Themes -->
+                                <x-admin::form.control-group>
+                                    <x-admin::form.control-group.label class="required">
+                                        @lang('admin::app.settings.themes.edit.themes')
+                                    </x-admin::form.control-group.label>
         
-                                <x-admin::form.control-group.control
-                                    type="select"
-                                    id="theme_code"
-                                    name="theme_code"
-                                    :value="$theme->theme_code"
-                                    rules="required"
-                                    :label="trans('admin::app.settings.themes.edit.themes')"
-                                >
-                                    @foreach (config('themes.shop') as $themeCode => $shopTheme)
-                                        <option value="{{ $themeCode }}">
-                                            {{ $shopTheme['name'] }}
-                                        </option>
-                                    @endforeach
-                                </x-admin::form.control-group.control>
+                                    <x-admin::form.control-group.control
+                                        type="select"
+                                        id="theme_code"
+                                        name="theme_code"
+                                        :value="$theme->theme_code"
+                                        rules="required"
+                                        :label="trans('admin::app.settings.themes.edit.themes')"
+                                    >
+                                        @foreach (config('themes.shop') as $themeCode => $shopTheme)
+                                            <option value="{{ $themeCode }}">
+                                                {{ $shopTheme['name'] }}
+                                            </option>
+                                        @endforeach
+                                    </x-admin::form.control-group.control>
         
-                                <x-admin::form.control-group.error control-name="theme" />
-                            </x-admin::form.control-group>
+                                    <x-admin::form.control-group.error control-name="theme" />
+                                </x-admin::form.control-group>
+                            </div>
         
                             <!-- Status -->
                             <x-admin::form.control-group class="!mb-0">

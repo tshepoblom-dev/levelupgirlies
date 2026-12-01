@@ -431,12 +431,27 @@ img.lazy {
         @apply bg-slate-400;
     }
 
+    /* LevelUpGirlies responsive container gutters (16px base set in tailwind.config.js) */
+    @media (min-width: 768px) {
+        .container {
+            padding-left: 32px;
+            padding-right: 32px;
+        }
+    }
+
+    @media (min-width: 1240px) {
+        .container {
+            padding-left: 48px;
+            padding-right: 48px;
+        }
+    }
+
     .primary-button {
         @apply flex gap-x-1.5 items-center place-content-center font-medium rounded-xl text-white bg-navyBlue border border-navyBlue px-8 py-4 max-w-max cursor-pointer transition-all hover:opacity-[0.9];
     }
 
     .secondary-button {
-        @apply flex gap-x-1.5 items-center place-content-center font-medium rounded-xl bg-white text-navyBlue border border-navyBlue px-8 py-4 max-w-max cursor-pointer transition-all hover:bg-[#050e3a0d];
+        @apply flex gap-x-1.5 items-center place-content-center font-medium rounded-xl bg-white text-navyBlue border border-navyBlue px-8 py-4 max-w-max cursor-pointer transition-all hover:bg-blush-50;
     }
 
     .shimmer {
@@ -493,7 +508,7 @@ img.lazy {
     .glow-404 {
         background-clip: text;
         -webkit-background-clip: text;
-        color: #060C3B;
+        color: #7A5220;
     }
 
     .glow-shadow-404 {

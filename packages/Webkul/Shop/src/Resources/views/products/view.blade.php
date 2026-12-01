@@ -9,6 +9,31 @@
     $customAttributeValues = $productViewHelper->getAdditionalData($product);
 
     $attributeData = collect($customAttributeValues)->filter(fn ($item) => ! empty($item['value']));
+
+    $isSoldOut = $product->type === 'simple' && ! $product->isSaleable(1);
+
+    /**
+     * Only offered when PayJustNow can be used for this price (same checks as the payment method).
+     */
+    $instalment = null;
+
+    $payLater = fn ($field) => core()->getConfigData('sales.payment_methods.payjustnow.'.$field);
+
+    if (
+        $product->type === 'simple'
+        && ! $isSoldOut
+        && $payLater('active')
+        && $payLater('signing_key')
+        && core()->getCurrentCurrencyCode() === 'ZAR'
+    ) {
+        $price = $product->getTypeInstance()->getMinimalPrice();
+
+        $maximum = (float) $payLater('max_order_total');
+
+        if ($price >= (float) $payLater('min_order_total') && ($maximum <= 0 || $price <= $maximum)) {
+            $instalment = $price / 3;
+        }
+    }
 @endphp
 
 <!-- SEO Meta Content -->
@@ -47,7 +72,8 @@
 @endPush
 
 <!-- Page Layout -->
-<x-shop::layouts>
+<!-- The services are part of the buying column, so they are not repeated below -->
+<x-shop::layouts :has-feature="false">
     <!-- Page Title -->
     <x-slot:title>
         {{ trim($product->meta_title) != "" ? $product->meta_title : $product->name }}
@@ -57,7 +83,7 @@
 
     <!-- Breadcrumbs -->
     @if ((core()->getConfigData('general.general.breadcrumbs.shop')))
-        <div class="flex justify-center px-7 max-lg:hidden">
+        <div class="container max-lg:hidden">
             <x-shop::breadcrumbs
                 name="product"
                 :entity="$product"
@@ -68,48 +94,46 @@
     <!-- Product Information Vue Component -->
     <v-product>
         <x-shop::shimmer.products.view />
-    </v-product>
 
-    <!-- Information Section -->
-    <div class="1180:mt-20">
-        <div class="max-1180:hidden">
-            <x-shop::tabs
-                position="center"
-                ref="productTabs"
-            >
-                <!-- Description Tab -->
+        <!-- Description and attributes, shown below the buying options -->
+        <template v-slot:details>
+            <div class="mt-5">
                 {!! view_render_event('bagisto.shop.products.view.description.before', ['product' => $product]) !!}
 
-                <x-shop::tabs.item
-                    id="descritpion-tab"
-                    class="container mt-[60px] !p-0"
-                    :title="trans('shop::app.products.view.description')"
-                    :is-selected="true"
-                >
-                    <div class="container mt-[60px] max-1180:px-5">
-                        <p class="text-lg text-zinc-500 max-1180:text-sm">
+                <x-shop::accordion :is-active="true">
+                    <x-slot:header class="!px-0 !py-3">
+                        <h2 class="text-base font-medium">
+                            @lang('shop::app.products.view.description')
+                        </h2>
+                    </x-slot>
+
+                    <x-slot:content class="!px-0 !pb-4 !pt-0">
+                        <div class="max-w-[65ch] text-sm leading-6 text-zinc-600">
                             {!! $product->description !!}
-                        </p>
-                    </div>
-                </x-shop::tabs.item>
+                        </div>
+                    </x-slot>
+                </x-shop::accordion>
 
                 {!! view_render_event('bagisto.shop.products.view.description.after', ['product' => $product]) !!}
 
-                <!-- Additional Information Tab -->
-                @if(count($attributeData))
-                    <x-shop::tabs.item
-                        id="information-tab"
-                        class="container mt-[60px] !p-0"
-                        :title="trans('shop::app.products.view.additional-information')"
-                        :is-selected="false"
-                    >
-                        <div class="container mt-[60px] max-1180:px-5">
-                            <div class="mt-8 grid max-w-max grid-cols-[auto_1fr] gap-4">
+                @if (count($attributeData))
+                    <x-shop::accordion :is-active="false">
+                        <x-slot:header class="!px-0 !py-3">
+                            <h2 class="text-base font-medium">
+                                @lang('shop::app.products.view.additional-information')
+                            </h2>
+                        </x-slot>
+
+                        <x-slot:content class="!px-0 !pb-4 !pt-0">
+                            <div class="grid max-w-max grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
                                 @foreach ($customAttributeValues as $customAttributeValue)
                                     @if (! empty($customAttributeValue['value']))
                                         <div class="grid">
-                                            <p class="text-base text-black">
-                                                {!! $customAttributeValue['label'] !!}
+                                            <p
+                                                class="text-sm text-ink"
+                                                v-pre
+                                            >
+                                                {{ $customAttributeValue['label'] }}
                                             </p>
                                         </div>
 
@@ -128,138 +152,55 @@
                                                 <img
                                                     class="w-5 h-5 min-h-5 min-w-5"
                                                     src="{{ Storage::url($customAttributeValue['value']) }}"
+                                                    alt="Product Image"
                                                 />
                                             </a>
                                         @else
                                             <div class="grid">
-                                                <p class="text-base text-zinc-500">
-                                                    {!! $customAttributeValue['value'] !!}
+                                                <p
+                                                    class="text-sm text-zinc-600"
+                                                    v-pre
+                                                >
+                                                    {{ $customAttributeValue['value'] ?? '-' }}
                                                 </p>
                                             </div>
                                         @endif
                                     @endif
                                 @endforeach
                             </div>
-                        </div>
-                    </x-shop::tabs.item>
+                        </x-slot>
+                    </x-shop::accordion>
                 @endif
+            </div>
+        </template>
+    </v-product>
 
-                <!-- Reviews Tab -->
-                <x-shop::tabs.item
-                    id="review-tab"
-                    class="container mt-[60px] !p-0"
-                    :title="trans('shop::app.products.view.review')"
-                    :is-selected="false"
-                >
-                    @include('shop::products.view.reviews')
-                </x-shop::tabs.item>
-            </x-shop::tabs>
+    <!-- Reviews -->
+    <section
+        id="product-reviews"
+        class="mt-10 scroll-mt-24 max-md:mt-7"
+    >
+        <div class="container">
+            <h2 class="mb-4 font-dmserif text-2xl text-ink max-md:text-xl">
+                @lang('shop::app.products.view.review')
+            </h2>
         </div>
-    </div>
 
-    <!-- Information Section -->
-    <div class="container mt-6 grid gap-3 !p-0 max-1180:px-5 1180:hidden">
-        <!-- Description Accordion -->
-        <x-shop::accordion
-            class="max-md:border-none"
-            :is-active="true"
-        >
-            <x-slot:header class="bg-gray-100 max-md:!py-3 max-sm:!py-2">
-                <p class="text-base font-medium 1180:hidden">
-                    @lang('shop::app.products.view.description')
-                </p>
-            </x-slot>
+        @include('shop::products.view.reviews')
+    </section>
 
-            <x-slot:content class="max-sm:px-0">
-                <div class="mb-5 text-lg text-zinc-500 max-1180:text-sm max-md:mb-1 max-md:px-4">
-                    {!! $product->description !!}
-                </div>
-            </x-slot>
-        </x-shop::accordion>
+    @php
+        $hasRelatedProducts = $product->related_products()->exists();
 
-        <!-- Additional Information Accordion -->
-        @if (count($attributeData))
-            <x-shop::accordion
-                class="max-md:border-none"
-                :is-active="false"
-            >
-                <x-slot:header class="bg-gray-100 max-md:!py-3 max-sm:!py-2">
-                    <p class="text-base font-medium 1180:hidden">
-                        @lang('shop::app.products.view.additional-information')
-                    </p>
-                </x-slot>
+        $hasUpSellProducts = $product->up_sells()->exists();
+    @endphp
 
-                <x-slot:content class="max-sm:px-0">
-                    <div class="container max-1180:px-5">
-                        <div class="grid max-w-max grid-cols-[auto_1fr] gap-4 text-lg text-zinc-500 max-1180:text-sm">
-                            @foreach ($customAttributeValues as $customAttributeValue)
-                                @if (! empty($customAttributeValue['value']))
-                                    <div class="grid">
-                                        <p
-                                            class="text-base text-black"
-                                            v-pre
-                                        >
-                                            {{ $customAttributeValue['label'] }}
-                                        </p>
-                                    </div>
+    @if ($hasRelatedProducts || $hasUpSellProducts)
+        <v-product-associations></v-product-associations>
+    @endif
 
-                                    @if ($customAttributeValue['type'] == 'file')
-                                        <a
-                                            href="{{ Storage::url($product[$customAttributeValue['code']]) }}"
-                                            download="{{ $customAttributeValue['label'] }}"
-                                        >
-                                            <span class="text-2xl icon-download"></span>
-                                        </a>
-                                    @elseif ($customAttributeValue['type'] == 'image')
-                                        <a
-                                            href="{{ Storage::url($product[$customAttributeValue['code']]) }}"
-                                            download="{{ $customAttributeValue['label'] }}"
-                                        >
-                                            <img
-                                                class="w-5 h-5 min-h-5 min-w-5"
-                                                src="{{ Storage::url($customAttributeValue['value']) }}"
-                                                alt="Product Image"
-                                            />
-                                        </a>
-                                    @else
-                                        <div class="grid">
-                                            <p
-                                                class="text-base text-zinc-500"
-                                                v-pre
-                                            >
-                                                {{ $customAttributeValue['value'] ?? '-' }}
-                                            </p>
-                                        </div>
-                                    @endif
-                                @endif
-                            @endforeach
-                        </div>
-                    </div>
-                </x-slot>
-            </x-shop::accordion>
-        @endif
-
-        <!-- Reviews Accordion -->
-        <x-shop::accordion
-            class="max-md:border-none"
-            :is-active="false"
-        >
-            <x-slot:header
-                class="bg-gray-100 max-md:!py-3 max-sm:!py-2"
-                id="review-accordian-button"
-            >
-                <p class="text-base font-medium">
-                    @lang('shop::app.products.view.review')
-                </p>
-            </x-slot>
-
-            <x-slot:content>
-                @include('shop::products.view.reviews')
-            </x-slot>
-        </x-shop::accordion>
-    </div>
-
-    <v-product-associations></v-product-associations>
+    <!-- Keeps the end of the page clear of the mobile buy bar -->
+    <div class="h-20 1180:hidden"></div>
 
     {!! view_render_event('bagisto.shop.products.view.after', ['product' => $product]) !!}
 
@@ -288,23 +229,23 @@
                         v-model="is_buy_now"
                     >
 
-                    <div class="container px-[60px] max-1180:px-0">
-                        <div class="flex mt-12 gap-9 max-1180:flex-wrap max-lg:mt-0 max-sm:gap-y-4">
+                    <div class="container max-1180:!px-0">
+                        <div class="grid gap-x-12 gap-y-4 max-1180:grid-cols-1 1180:mt-4 1180:grid-cols-[minmax(0,700px)_minmax(0,1fr)]">
                             <!-- Gallery Blade Inclusion -->
                             @include('shop::products.view.gallery')
 
                             <!-- Details -->
-                            <div class="relative max-w-[590px] max-1180:w-full max-1180:max-w-full max-1180:px-5 max-sm:px-4">
+                            <div class="relative min-w-0 max-1180:px-5 max-sm:px-4">
                                 {!! view_render_event('bagisto.shop.products.name.before', ['product' => $product]) !!}
 
                                 <div class="flex justify-between gap-4">
-                                    <h1 class="text-3xl font-medium break-words max-sm:text-xl" v-pre>
+                                    <h1 class="break-words font-dmserif text-3xl leading-tight text-ink max-sm:text-2xl" v-pre>
                                         {{ $product->name }}
                                     </h1>
 
                                     @if (core()->getConfigData('customer.settings.wishlist.wishlist_option'))
                                         <div
-                                            class="flex max-h-[46px] min-h-[46px] min-w-[46px] cursor-pointer items-center justify-center rounded-full border bg-white text-2xl transition-all hover:opacity-[0.8] max-sm:max-h-7 max-sm:min-h-7 max-sm:min-w-7 max-sm:text-base"
+                                            class="flex max-h-[46px] min-h-[46px] min-w-[46px] cursor-pointer items-center justify-center rounded-full border bg-white text-2xl transition-all hover:opacity-[0.8] "
                                             role="button"
                                             aria-label="@lang('shop::app.products.view.add-to-wishlist')"
                                             tabindex="0"
@@ -342,7 +283,7 @@
                                 <!-- Pricing -->
                                 {!! view_render_event('bagisto.shop.products.price.before', ['product' => $product]) !!}
 
-                                <p class="mt-[22px] flex items-center gap-2.5 text-2xl !font-medium max-sm:mt-2 max-sm:gap-x-2.5 max-sm:gap-y-0 max-sm:text-lg">
+                                <p class="mt-2 flex items-center gap-2.5 text-2xl !font-medium max-sm:text-xl">
                                     {!! $product->getTypeInstance()->getPriceHtml() !!}
                                 </p>
 
@@ -362,15 +303,23 @@
                                     </div>
                                 @endif
 
+                                @if ($instalment)
+                                    <p class="mt-1 text-sm text-zinc-600">
+                                        @lang('shop::app.products.view.instalments', ['amount' => core()->currency($instalment)])
+                                    </p>
+                                @endif
+
                                 {!! view_render_event('bagisto.shop.products.price.after', ['product' => $product]) !!}
 
                                 {!! view_render_event('bagisto.shop.products.short_description.before', ['product' => $product]) !!}
 
-                                <p class="mt-6 text-lg text-zinc-500 max-sm:mt-1.5 max-sm:text-sm">
+                                <div class="mt-3 max-w-[65ch] text-base text-zinc-600 max-sm:text-sm">
                                     {!! $product->short_description !!}
-                                </p>
+                                </div>
 
                                 {!! view_render_event('bagisto.shop.products.short_description.after', ['product' => $product]) !!}
+
+                                @include('shop::products.view.lengths')
 
                                 @include('shop::products.view.types.simple')
 
@@ -385,7 +334,10 @@
                                 @include('shop::products.view.types.booking')
 
                                 <!-- Product Actions and Quantity Box -->
-                                <div class="mt-8 flex max-w-[470px] gap-4 max-sm:mt-4">
+                                <div
+                                    class="mt-5 flex gap-3"
+                                    ref="buyActions"
+                                >
 
                                     {!! view_render_event('bagisto.shop.products.view.quantity.before', ['product' => $product]) !!}
 
@@ -393,7 +345,7 @@
                                         <x-shop::quantity-changer
                                             name="quantity"
                                             value="1"
-                                            class="gap-x-4 rounded-xl px-7 py-4 max-md:py-3 max-sm:gap-x-5 max-sm:rounded-lg max-sm:px-4 max-sm:py-1.5"
+                                            class="min-h-[52px] shrink-0 gap-x-4 rounded-xl px-5"
                                         />
                                     @endif
 
@@ -405,10 +357,10 @@
 
                                         <x-shop::button
                                             type="submit"
-                                            class="secondary-button w-full max-w-full max-md:py-3 max-sm:rounded-lg max-sm:py-1.5"
-                                            button-type="secondary-button"
+                                            class="primary-button min-h-[52px] w-full max-w-full py-3"
+                                            button-type="primary-button"
                                             :loading="false"
-                                            :title="trans('shop::app.products.view.add-to-cart')"
+                                            :title="trans($isSoldOut ? 'shop::app.products.view.sold-out' : 'shop::app.products.view.add-to-cart')"
                                             :disabled="! $product->isSaleable(1)"
                                             ::loading="isStoring.addToCart"
                                             ::disabled="isStoring.addToCart"
@@ -426,8 +378,8 @@
                                     @if (core()->getConfigData('catalog.products.storefront.buy_now_button_display'))
                                         <x-shop::button
                                             type="submit"
-                                            class="primary-button mt-5 w-full max-w-[470px] max-md:py-3 max-sm:mt-3 max-sm:rounded-lg max-sm:py-1.5"
-                                            button-type="primary-button"
+                                            class="secondary-button mt-3 min-h-[52px] w-full max-w-full py-3"
+                                            button-type="secondary-button"
                                             :title="trans('shop::app.products.view.buy-now')"
                                             :disabled="! $product->isSaleable(1)"
                                             ::loading="isStoring.buyNow"
@@ -442,11 +394,11 @@
                                 {!! view_render_event('bagisto.shop.products.view.additional_actions.before', ['product' => $product]) !!}
 
                                 <!-- Share Buttons -->
-                                <div class="flex mt-10 gap-9 max-md:mt-4 max-md:flex-wrap max-sm:justify-center max-sm:gap-3">
+                                <div class="mt-3 flex gap-6 text-sm">
                                     {!! view_render_event('bagisto.shop.products.view.compare.before', ['product' => $product]) !!}
 
                                     <div
-                                        class="flex cursor-pointer items-center justify-center gap-2.5 max-sm:gap-1.5 max-sm:text-base"
+                                        class="flex min-h-[44px] cursor-pointer items-center gap-2"
                                         role="button"
                                         tabindex="0"
                                         @click="is_buy_now=0; addToCompare({{ $product->id }})"
@@ -465,9 +417,36 @@
                                 </div>
 
                                 {!! view_render_event('bagisto.shop.products.view.additional_actions.after', ['product' => $product]) !!}
+
+                                @include('shop::products.view.services')
+
+                                <slot name="details"></slot>
                             </div>
                         </div>
                     </div>
+
+                    @if (core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
+                        <!-- Mobile buy bar, shown while the main button is off screen -->
+                        <div
+                            class="fixed inset-x-0 bottom-0 z-10 flex items-center gap-4 border-t border-blush-200 bg-white px-4 py-2.5 1180:hidden"
+                            v-show="showBuyBar"
+                        >
+                            @if ($product->type === 'simple')
+                                <p class="shrink-0 text-base font-semibold text-ink">
+                                    {{ core()->currency($product->getTypeInstance()->getMinimalPrice()) }}
+                                </p>
+                            @endif
+
+                            <button
+                                type="submit"
+                                class="primary-button min-h-[48px] w-full max-w-full py-2.5"
+                                :disabled="isStoring.addToCart || {{ $product->isSaleable(1) ? 'false' : 'true' }}"
+                                @click="is_buy_now=0;"
+                            >
+                                @lang($isSoldOut ? 'shop::app.products.view.sold-out' : 'shop::app.products.view.add-to-cart')
+                            </button>
+                        </div>
+                    @endif
                 </form>
             </x-shop::form>
         </script>
@@ -489,11 +468,21 @@
 
                             buyNow: false,
                         },
+
+                        showBuyBar: false,
                     }
                 },
 
                 mounted() {
                     this.checkWishlistStatus();
+
+                    this.observeBuyActions();
+
+                    this.revealCurrentLength();
+                },
+
+                beforeUnmount() {
+                    this.buyActionsObserver?.disconnect();
                 },
 
                 methods: {
@@ -531,6 +520,35 @@
 
                                 this.$emitter.emit('add-flash', { type: 'warning', message: error.response.data.message });
                             });
+                    },
+
+                    observeBuyActions() {
+                        if (! this.$refs.buyActions) {
+                            return;
+                        }
+
+                        this.buyActionsObserver = new IntersectionObserver(([entry]) => {
+                            this.showBuyBar = ! entry.isIntersecting;
+                        });
+
+                        this.buyActionsObserver.observe(this.$refs.buyActions);
+                    },
+
+                    /**
+                     * The lengths scroll sideways on small screens. Only the strip itself is moved.
+                     */
+                    revealCurrentLength() {
+                        const strip = this.$refs.lengths;
+
+                        const current = strip?.querySelector('[aria-current]')?.parentElement;
+
+                        if (! current) {
+                            return;
+                        }
+
+                        strip.scrollLeft += current.getBoundingClientRect().left
+                            - strip.getBoundingClientRect().left
+                            - (strip.clientWidth - current.clientWidth) / 2;
                     },
 
                     checkWishlistStatus() {
@@ -654,25 +672,9 @@
                     },
 
                     scrollToReview() {
-                        let accordianElement = document.querySelector('#review-accordian-button');
-
-                        if (accordianElement) {
-                            accordianElement.click();
-
-                            accordianElement.scrollIntoView({
-                                behavior: 'smooth'
-                            });
-                        }
-
-                        let tabElement = document.querySelector('#review-tab-button');
-
-                        if (tabElement) {
-                            tabElement.click();
-
-                            tabElement.scrollIntoView({
-                                behavior: 'smooth'
-                            });
-                        }
+                        document.querySelector('#product-reviews')?.scrollIntoView({
+                            behavior: 'smooth'
+                        });
                     },
 
                     ensureQuantity(formData) {
@@ -691,16 +693,20 @@
             <div ref="carouselWrapper">
                 <template v-if="isVisible">
                     <!-- Featured Products -->
-                    <x-shop::products.carousel
-                        :title="trans('shop::app.products.view.related-product-title')"
-                        :src="route('shop.api.products.related.index', ['id' => $product->id])"
-                    />
+                    @if ($hasRelatedProducts)
+                        <x-shop::products.carousel
+                            :title="trans('shop::app.products.view.related-product-title')"
+                            :src="route('shop.api.products.related.index', ['id' => $product->id])"
+                        />
+                    @endif
 
                     <!-- Up-sell Products -->
-                    <x-shop::products.carousel
-                        :title="trans('shop::app.products.view.up-sell-title')"
-                        :src="route('shop.api.products.up-sell.index', ['id' => $product->id])"
-                    />
+                    @if ($hasUpSellProducts)
+                        <x-shop::products.carousel
+                            :title="trans('shop::app.products.view.up-sell-title')"
+                            :src="route('shop.api.products.up-sell.index', ['id' => $product->id])"
+                        />
+                    @endif
                 </template>
             </div>
         </script>

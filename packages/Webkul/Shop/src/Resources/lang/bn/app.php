@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'গ্রাহক সেবা',
                 'email' => 'ইমেইল',
                 'footer-content' => 'ফুটারের সামগ্রী',
-                'footer-text' => '© কপিরাইট 2010 - :current_year, Webkul Software (ভারতে নিবন্ধিত)। সমস্ত অধিকার সংরক্ষিত।',
+                'footer-text' => '© কপিরাইট 2010 - :current_year, Lumko Technology Partners (ভারতে নিবন্ধিত)। সমস্ত অধিকার সংরক্ষিত।',
                 'locale' => 'লোকেল',
                 'newsletter-text' => 'আমাদের মজাদার নিউজলেটারের জন্য প্রস্তুত থাকুন!',
                 'order-return' => 'অর্ডার এবং রিটার্ন',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'কার্টে যোগ করুন',
                 'add-to-compare' => 'তুলনা তালিকায় যোগ করুন',
                 'add-to-compare-success' => 'আইটেমটি তৈরি হয়েছে তুলনা তালিকায় সফলভাবে যোগ করা হয়েছে।',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'এই বিভাগে কোনও পণ্য উপলব্ধ নেই',
             'load-more' => 'আরও দেখুন',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'নতুন ঠিকানা যোগ করুন',
                 'add-new-address' => 'নতুন ঠিকানা যোগ করুন',
                 'back' => 'পৃষ্ঠায় ফিরুন',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'চেকআউট',
                 'home' => 'হোম',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'কার্ট সংক্ষেপ',
                 'delivery-charges' => 'ডেলিভারি চার্জ',
                 'delivery-charges-excl-tax' => 'ডেলিভারি চার্জ (কর বাদে)',

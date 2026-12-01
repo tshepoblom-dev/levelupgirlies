@@ -5,14 +5,14 @@
     </x-slot>
 
     <!-- Heading of the page -->
-    <div class="mb-7 flex items-center justify-between">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2.5">
         <p class="py-3 text-xl font-bold text-gray-800 dark:text-white">
             @lang('admin::app.configuration.index.title')
         </p>
 
         <!-- Configuration Search Bar Vue Component -->
         <v-configuration-search>
-            <div class="relative flex w-[525px] max-w-[525px] items-center max-lg:w-[400px] ltr:ml-2.5 rtl:mr-2.5">
+            <div class="relative flex w-[525px] max-w-[525px] items-center max-lg:w-[400px] max-sm:w-full ltr:ml-2.5 rtl:mr-2.5">
                 <i class="icon-search absolute top-1.5 flex items-center text-2xl ltr:left-3 rtl:right-3"></i>
 
                 <input
@@ -25,7 +25,7 @@
     </div>
 
     <!-- Page Content -->
-    <div class="grid gap-y-8">
+    <div class="grid gap-y-6">
         @foreach (system_config()->getItems() as $item)
             <div>
                 <div class="grid gap-1">
@@ -40,7 +40,7 @@
                     </p>
                 </div>
 
-                <div class="box-shadow max-1580:grid-cols-3 mt-2 grid grid-cols-4 flex-wrap justify-between gap-12 rounded bg-white p-4 dark:bg-gray-900 max-xl:grid-cols-2 max-sm:grid-cols-1">
+                <div class="box-shadow max-1580:grid-cols-3 mt-2 grid grid-cols-4 gap-3 rounded bg-white p-4 dark:bg-gray-900 max-xl:grid-cols-2 max-sm:grid-cols-1">
                     <!-- Menus cards -->
                     @foreach ($item->getChildren() as $key => $child)
                         <a
@@ -49,7 +49,7 @@
                         >
                             @if ($icon = $child->getIcon())
                                 <img
-                                    class="h-[60px] w-[60px] dark:mix-blend-exclusion dark:invert"
+                                    class="h-12 w-12 shrink-0 dark:mix-blend-exclusion dark:invert"
                                     src="{{ bagisto_asset('images/' . $icon) }}"
                                 >
                             @endif
@@ -76,7 +76,7 @@
 
     @pushOnce('scripts')
         <script type="text/x-template" id="v-configuration-search-template">
-            <div class="relative flex w-[525px] max-w-[525px] items-center max-lg:w-[400px] ltr:ml-2.5 rtl:mr-2.5">
+            <div class="relative flex w-[525px] max-w-[525px] items-center max-lg:w-[400px] max-sm:w-full ltr:ml-2.5 rtl:mr-2.5">
                 <i class="icon-search absolute top-1.5 flex items-center text-2xl ltr:left-3 rtl:right-3"></i>
 
                 <input

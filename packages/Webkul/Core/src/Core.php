@@ -166,9 +166,44 @@ class Core
     }
 
     /**
+     * Returns the storefront logo URL.
+     *
+     * Resolution order: channel logo -> admin logo (Configuration > General > Design)
+     * -> default theme logo.
+     */
+    public function getShopLogoUrl(): string
+    {
+        if ($channelLogo = $this->getCurrentChannel()?->logo_url) {
+            return $channelLogo;
+        }
+
+        if ($adminLogo = $this->getConfigData('general.design.admin_logo.logo_image')) {
+            return \Illuminate\Support\Facades\Storage::url($adminLogo);
+        }
+
+        return bagisto_asset('images/logo.svg', 'shop');
+    }
+
+    /**
+     * Returns the storefront favicon URL, using the same fallback order as the logo.
+     */
+    public function getShopFaviconUrl(): string
+    {
+        if ($channelFavicon = $this->getCurrentChannel()?->favicon_url) {
+            return $channelFavicon;
+        }
+
+        if ($adminFavicon = $this->getConfigData('general.design.admin_logo.favicon')) {
+            return \Illuminate\Support\Facades\Storage::url($adminFavicon);
+        }
+
+        return bagisto_asset('images/favicon.ico', 'shop');
+    }
+
+    /**
      * Returns current channel code.
      */
-    public function getCurrentChannelCode(): string
+    public function getCurrentChannelCode(): ?string
     {
         return $this->getCurrentChannel()?->code;
     }
@@ -204,7 +239,7 @@ class Core
     /**
      * Returns the default channel code configured in `config/app.php`.
      */
-    public function getDefaultChannelCode(): string
+    public function getDefaultChannelCode(): ?string
     {
         return $this->getDefaultChannel()?->code;
     }

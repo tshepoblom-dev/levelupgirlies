@@ -6,7 +6,7 @@ return [
             'email' => 'Adreça de correu electrònic',
             'forget-password-link' => 'Has oblidat la contrasenya?',
             'password' => 'Contrasenya',
-            'powered-by-description' => 'Impulsat per :bagisto, un projecte de codi obert de :webkul.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'Iniciar sessió',
             'title' => 'Iniciar sessió',
         ],
@@ -16,7 +16,7 @@ return [
                 'email' => 'Correu electrònic registrat',
                 'email-not-exist' => 'El correu electrònic no existeix',
                 'page-title' => 'Oblidar contrasenya',
-                'powered-by-description' => 'Impulsat per :bagisto, un projecte de codi obert de :webkul.',
+                'powered-by-description' => 'Powered by Lumko Technology Partners',
                 'reset-link-sent' => 'Enllaç per restablir la contrasenya enviat',
                 'sign-in-link' => 'Tornar a iniciar sessió?',
                 'submit-btn' => 'Restablir',
@@ -29,7 +29,7 @@ return [
             'confirm-password' => 'Confirmar contrasenya',
             'email' => 'Correu electrònic registrat',
             'password' => 'Contrasenya',
-            'powered-by-description' => 'Impulsat per :bagisto, un projecte de codi obert de :webkul.',
+            'powered-by-description' => 'Powered by Lumko Technology Partners',
             'submit-btn' => 'Restablir contrasenya',
             'title' => 'Restablir contrasenya',
         ],
@@ -4772,7 +4772,7 @@ return [
             ],
 
             'powered-by' => [
-                'description' => 'Desenvolupat per :bagisto, un projecte de codi obert per :webkul.',
+                'description' => 'Powered by Lumko Technology Partners',
             ],
         ],
 
@@ -5085,7 +5085,7 @@ return [
     ],
 
     'footer' => [
-        'copy-right' => 'Desenvolupat per <a href="https://bagisto.com/" target="_blank">Bagisto</a>, Un Projecte Comunitari per <a href="https://webkul.com/" target="_blank">Webkul</a>',
+        'copy-right' => 'Powered by Lumko Technology Partners',
     ],
 
     'emails' => [

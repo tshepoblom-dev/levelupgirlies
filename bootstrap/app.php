@@ -11,7 +11,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance;
 use Webkul\Core\Http\Middleware\SecureHeaders;
 use Webkul\Installer\Http\Middleware\CanInstall;
 
-return Application::configure(basePath: dirname(__DIR__))
+$app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
@@ -49,3 +49,13 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions) {
         //
     })->create();
+
+/**
+ * On the live (cPanel) server the contents of `public/` are deployed to `public_html`,
+ * so point Laravel's public path there when that folder exists.
+ */
+if (is_dir($app->basePath('public_html'))) {
+    $app->usePublicPath($app->basePath('public_html'));
+}
+
+return $app;

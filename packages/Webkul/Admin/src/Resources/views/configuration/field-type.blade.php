@@ -8,34 +8,38 @@
     value="{{ json_encode($child) }}"
 />
 
-<div class="mb-4 last:!mb-0">
-    <v-configurable
-        name="{{ $field->getNameField() }}"
-        value="{{ $value }}"
-        label="{{ trans($field->getTitle()) }}"
-        info="{{ trans($field->getInfo()) }}"
-        validations="{{ $field->getValidations() }}"
-        is-require="{{ $field->isRequired() }}"
-        depend-name="{{ $field->getDependFieldName() }}"
-        placeholder="{{ $field->getPlaceholder() }}"
-        src="{{ Storage::url($value) }}"
-        field-data="{{ json_encode($field) }}"
-        channel-count="{{ $channels->count() }}"
-        current-channel="{{ $currentChannel }}"
-        current-locale="{{ $currentLocale }}"
-    >
+<v-configurable
+    name="{{ $field->getNameField() }}"
+    value="{{ $value }}"
+    label="{{ trans($field->getTitle()) }}"
+    info="{{ trans($field->getInfo()) }}"
+    validations="{{ $field->getValidations() }}"
+    is-require="{{ $field->isRequired() }}"
+    depend-name="{{ $field->getDependFieldName() }}"
+    placeholder="{{ $field->getPlaceholder() }}"
+    src="{{ Storage::url($value) }}"
+    field-data="{{ json_encode($field) }}"
+    channel-count="{{ $channels->count() }}"
+    current-channel="{{ $currentChannel }}"
+    current-locale="{{ $currentLocale }}"
+>
+    <div>
         <div class="shimmer mb-1.5 h-4 w-24"></div>
 
         <div class="shimmer flex h-[42px] w-full rounded-md"></div>
-    </v-configurable>
-</div>
+    </div>
+</v-configurable>
 
 @pushOnce('scripts')
     <script
         type="text/x-template"
         id="v-configurable-template"
     >
-        <x-admin::form.control-group class="last:!mb-0">
+        <x-admin::form.control-group
+            class="!mb-0"
+            v-show="field.is_visible"
+            ::class="{ 'xl:col-span-2': ['textarea', 'editor', 'image', 'file', 'multiselect'].includes(field.type) }"
+        >
             <!-- Title of the input field -->
             <div    
                 v-if="field.is_visible"

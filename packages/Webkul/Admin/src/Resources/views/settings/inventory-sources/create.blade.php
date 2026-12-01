@@ -49,43 +49,45 @@
                         @lang('admin::app.settings.inventory-sources.create.general')
                     </p>
 
-                    <!-- Code -->
-                    <x-admin::form.control-group>
-                        <x-admin::form.control-group.label class="required">
-                            @lang('admin::app.settings.inventory-sources.create.code')
-                        </x-admin::form.control-group.label>
+                    <div class="grid gap-x-4 md:grid-cols-2">
+                        <!-- Code -->
+                        <x-admin::form.control-group>
+                            <x-admin::form.control-group.label class="required">
+                                @lang('admin::app.settings.inventory-sources.create.code')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="text"
-                            id="code"
-                            name="code"
-                            rules="required"
-                            :value="old('code')"
-                            :label="trans('admin::app.settings.inventory-sources.create.code')"
-                            :placeholder="trans('admin::app.settings.inventory-sources.create.code')"
-                        />
+                            <x-admin::form.control-group.control
+                                type="text"
+                                id="code"
+                                name="code"
+                                rules="required"
+                                :value="old('code')"
+                                :label="trans('admin::app.settings.inventory-sources.create.code')"
+                                :placeholder="trans('admin::app.settings.inventory-sources.create.code')"
+                            />
 
-                        <x-admin::form.control-group.error control-name="code" />
-                    </x-admin::form.control-group>
+                            <x-admin::form.control-group.error control-name="code" />
+                        </x-admin::form.control-group>
 
-                    <!-- Name -->
-                    <x-admin::form.control-group>
-                        <x-admin::form.control-group.label class="required">
-                            @lang('admin::app.settings.inventory-sources.create.name')
-                        </x-admin::form.control-group.label>
+                        <!-- Name -->
+                        <x-admin::form.control-group>
+                            <x-admin::form.control-group.label class="required">
+                                @lang('admin::app.settings.inventory-sources.create.name')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="text"
-                            id="name"
-                            name="name"
-                            rules="required"
-                            :value="old('name')"
-                            :label="trans('admin::app.settings.inventory-sources.create.name')"
-                            :placeholder="trans('admin::app.settings.inventory-sources.create.name')"
-                        />
+                            <x-admin::form.control-group.control
+                                type="text"
+                                id="name"
+                                name="name"
+                                rules="required"
+                                :value="old('name')"
+                                :label="trans('admin::app.settings.inventory-sources.create.name')"
+                                :placeholder="trans('admin::app.settings.inventory-sources.create.name')"
+                            />
 
-                        <x-admin::form.control-group.error control-name="name" />
-                    </x-admin::form.control-group>
+                            <x-admin::form.control-group.error control-name="name" />
+                        </x-admin::form.control-group>
+                    </div>
 
                     <!-- Description -->
                     <x-admin::form.control-group class="!mb-0">
@@ -117,80 +119,84 @@
                         @lang('admin::app.settings.inventory-sources.create.contact-info')
                     </p>
 
-                    <!-- Contact name -->
-                    <x-admin::form.control-group>
-                        <x-admin::form.control-group.label class="required">
-                            @lang('admin::app.settings.inventory-sources.create.contact-name')
-                        </x-admin::form.control-group.label>
+                    <div class="grid gap-x-4 md:grid-cols-2">
+                        <!-- Contact name -->
+                        <x-admin::form.control-group>
+                            <x-admin::form.control-group.label class="required">
+                                @lang('admin::app.settings.inventory-sources.create.contact-name')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="text"
-                            id="contact_name"
-                            name="contact_name"
-                            rules="required"
-                            :value="old('contact_name')"
-                            :label="trans('admin::app.settings.inventory-sources.create.contact-name')"
-                            :placeholder="trans('admin::app.settings.inventory-sources.create.contact-name')"
-                        />
+                            <x-admin::form.control-group.control
+                                type="text"
+                                id="contact_name"
+                                name="contact_name"
+                                rules="required"
+                                :value="old('contact_name')"
+                                :label="trans('admin::app.settings.inventory-sources.create.contact-name')"
+                                :placeholder="trans('admin::app.settings.inventory-sources.create.contact-name')"
+                            />
 
-                        <x-admin::form.control-group.error control-name="contact_name" />
-                    </x-admin::form.control-group>
+                            <x-admin::form.control-group.error control-name="contact_name" />
+                        </x-admin::form.control-group>
 
-                    <!-- Contact Email -->
-                    <x-admin::form.control-group>
-                        <x-admin::form.control-group.label class="required">
-                            @lang('admin::app.settings.inventory-sources.create.contact-email')
-                        </x-admin::form.control-group.label>
+                        <!-- Contact Email -->
+                        <x-admin::form.control-group>
+                            <x-admin::form.control-group.label class="required">
+                                @lang('admin::app.settings.inventory-sources.create.contact-email')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="email"
-                            id="contact_email"
-                            name="contact_email"
-                            rules="required|email"
-                            :value="old('contact_email')"
-                            :label="trans('admin::app.settings.inventory-sources.create.contact-email')"
-                            :placeholder="trans('admin::app.settings.inventory-sources.create.contact-email')"
-                        />
+                            <x-admin::form.control-group.control
+                                type="email"
+                                id="contact_email"
+                                name="contact_email"
+                                rules="required|email"
+                                :value="old('contact_email')"
+                                :label="trans('admin::app.settings.inventory-sources.create.contact-email')"
+                                :placeholder="trans('admin::app.settings.inventory-sources.create.contact-email')"
+                            />
 
-                        <x-admin::form.control-group.error control-name="contact_email" />
-                    </x-admin::form.control-group>
+                            <x-admin::form.control-group.error control-name="contact_email" />
+                        </x-admin::form.control-group>
+                    </div>
 
-                    <!-- Contact Number -->
-                    <x-admin::form.control-group>
-                        <x-admin::form.control-group.label class="required">
-                            @lang('admin::app.settings.inventory-sources.create.contact-number')
-                        </x-admin::form.control-group.label>
+                    <div class="grid gap-x-4 md:grid-cols-2">
+                        <!-- Contact Number -->
+                        <x-admin::form.control-group class="md:!mb-0">
+                            <x-admin::form.control-group.label class="required">
+                                @lang('admin::app.settings.inventory-sources.create.contact-number')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="text"
-                            id="contact_number"
-                            name="contact_number"
-                            rules="required"
-                            :value="old('contact_number')"
-                            :label="trans('admin::app.settings.inventory-sources.create.contact-number')"
-                            :placeholder="trans('admin::app.settings.inventory-sources.create.contact-number')"
-                        />
+                            <x-admin::form.control-group.control
+                                type="text"
+                                id="contact_number"
+                                name="contact_number"
+                                rules="required"
+                                :value="old('contact_number')"
+                                :label="trans('admin::app.settings.inventory-sources.create.contact-number')"
+                                :placeholder="trans('admin::app.settings.inventory-sources.create.contact-number')"
+                            />
 
-                        <x-admin::form.control-group.error control-name="contact_number" />
-                    </x-admin::form.control-group>
+                            <x-admin::form.control-group.error control-name="contact_number" />
+                        </x-admin::form.control-group>
 
-                    <!-- Contact fax -->
-                    <x-admin::form.control-group class="!mb-0">
-                        <x-admin::form.control-group.label>
-                            @lang('admin::app.settings.inventory-sources.create.contact-fax')
-                        </x-admin::form.control-group.label>
+                        <!-- Contact fax -->
+                        <x-admin::form.control-group class="!mb-0">
+                            <x-admin::form.control-group.label>
+                                @lang('admin::app.settings.inventory-sources.create.contact-fax')
+                            </x-admin::form.control-group.label>
 
-                        <x-admin::form.control-group.control
-                            type="text"
-                            id="contact_fax"
-                            name="contact_fax"
-                            :value="old('contact_fax')"
-                            :label="trans('admin::app.settings.inventory-sources.create.contact-fax')"
-                            :placeholder="trans('admin::app.settings.inventory-sources.create.contact-fax')"
-                        />
+                            <x-admin::form.control-group.control
+                                type="text"
+                                id="contact_fax"
+                                name="contact_fax"
+                                :value="old('contact_fax')"
+                                :label="trans('admin::app.settings.inventory-sources.create.contact-fax')"
+                                :placeholder="trans('admin::app.settings.inventory-sources.create.contact-fax')"
+                            />
 
-                        <x-admin::form.control-group.error control-name="contact_fax" />
-                    </x-admin::form.control-group>
+                            <x-admin::form.control-group.error control-name="contact_fax" />
+                        </x-admin::form.control-group>
+                    </div>
                 </div>
 
                 {!! view_render_event('bagisto.admin.settings.inventory_sources.create.card.contact_info.after') !!}
@@ -205,7 +211,7 @@
             </div>
 
             <!-- Right Section -->
-            <div class="flex w-[360px] max-w-full flex-col gap-2">
+            <div class="flex w-[360px] max-w-full flex-col gap-2 max-xl:w-full">
 
                 {!! view_render_event('bagisto.admin.settings.inventory_sources.create.card.accordion.settings.before') !!}
 
@@ -220,83 +226,87 @@
                     </x-slot>
                 
                     <x-slot:content>
-                        <!-- Latitude -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label>
-                                @lang('admin::app.settings.inventory-sources.create.latitude')
-                            </x-admin::form.control-group.label>
+                        <div class="grid gap-x-4 md:max-xl:grid-cols-2">
+                            <!-- Latitude -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label>
+                                    @lang('admin::app.settings.inventory-sources.create.latitude')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="text"
-                                id="latitude"
-                                name="latitude"
-                                :value="old('latitude')"
-                                :label="trans('admin::app.settings.inventory-sources.create.latitude')"
-                                :placeholder="trans('admin::app.settings.inventory-sources.create.latitude')"
-                            />
+                                <x-admin::form.control-group.control
+                                    type="text"
+                                    id="latitude"
+                                    name="latitude"
+                                    :value="old('latitude')"
+                                    :label="trans('admin::app.settings.inventory-sources.create.latitude')"
+                                    :placeholder="trans('admin::app.settings.inventory-sources.create.latitude')"
+                                />
 
-                            <x-admin::form.control-group.error control-name="latitude" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="latitude" />
+                            </x-admin::form.control-group>
 
-                        <!-- Longitude -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label>
-                                @lang('admin::app.settings.inventory-sources.create.longitude')
-                            </x-admin::form.control-group.label>
+                            <!-- Longitude -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label>
+                                    @lang('admin::app.settings.inventory-sources.create.longitude')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="text"
-                                id="longitude"
-                                name="longitude"
-                                :value="old('longitude')"
-                                :label="trans('admin::app.settings.inventory-sources.create.longitude')"
-                                :placeholder="trans('admin::app.settings.inventory-sources.create.longitude')"
-                            />
+                                <x-admin::form.control-group.control
+                                    type="text"
+                                    id="longitude"
+                                    name="longitude"
+                                    :value="old('longitude')"
+                                    :label="trans('admin::app.settings.inventory-sources.create.longitude')"
+                                    :placeholder="trans('admin::app.settings.inventory-sources.create.longitude')"
+                                />
 
-                            <x-admin::form.control-group.error control-name="longitude" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="longitude" />
+                            </x-admin::form.control-group>
+                        </div>
 
-                        <!-- Priority -->
-                        <x-admin::form.control-group>
-                            <x-admin::form.control-group.label>
-                                @lang('admin::app.settings.inventory-sources.create.priority')
-                            </x-admin::form.control-group.label>
+                        <div class="grid gap-x-4 md:max-xl:grid-cols-2">
+                            <!-- Priority -->
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label>
+                                    @lang('admin::app.settings.inventory-sources.create.priority')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="text"
-                                id="priority"
-                                name="priority"
-                                :value="old('priority')"
-                                :label="trans('admin::app.settings.inventory-sources.create.priority')"
-                                :placeholder="trans('admin::app.settings.inventory-sources.create.priority')"
-                            />
+                                <x-admin::form.control-group.control
+                                    type="text"
+                                    id="priority"
+                                    name="priority"
+                                    :value="old('priority')"
+                                    :label="trans('admin::app.settings.inventory-sources.create.priority')"
+                                    :placeholder="trans('admin::app.settings.inventory-sources.create.priority')"
+                                />
 
-                            <x-admin::form.control-group.error control-name="priority" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="priority" />
+                            </x-admin::form.control-group>
 
-                        <!-- Status -->
-                        <x-admin::form.control-group class="!mb-0">
-                            <x-admin::form.control-group.label>
-                                @lang('admin::app.settings.inventory-sources.create.status')
-                            </x-admin::form.control-group.label>
+                            <!-- Status -->
+                            <x-admin::form.control-group class="!mb-0">
+                                <x-admin::form.control-group.label>
+                                    @lang('admin::app.settings.inventory-sources.create.status')
+                                </x-admin::form.control-group.label>
 
-                            <x-admin::form.control-group.control
-                                type="hidden"
-                                name="status"
-                                value="0"
-                            />
+                                <x-admin::form.control-group.control
+                                    type="hidden"
+                                    name="status"
+                                    value="0"
+                                />
 
-                            <x-admin::form.control-group.control
-                                type="switch"
-                                name="status"
-                                value="1"
-                                :label="trans('admin::app.settings.inventory-sources.create.status')"
-                                :placeholder="trans('admin::app.settings.inventory-sources.create.status')"
-                                :checked="(bool) old('status')"
-                            />
+                                <x-admin::form.control-group.control
+                                    type="switch"
+                                    name="status"
+                                    value="1"
+                                    :label="trans('admin::app.settings.inventory-sources.create.status')"
+                                    :placeholder="trans('admin::app.settings.inventory-sources.create.status')"
+                                    :checked="(bool) old('status')"
+                                />
 
-                            <x-admin::form.control-group.error control-name="status" />
-                        </x-admin::form.control-group>
+                                <x-admin::form.control-group.error control-name="status" />
+                            </x-admin::form.control-group>
+                        </div>
                     </x-slot>
                 </x-admin::accordion>
 
@@ -322,136 +332,140 @@
                     @lang('admin::app.settings.inventory-sources.create.address')
                 </p>
 
-                <!-- Country -->
-                <x-admin::form.control-group>
-                    <x-admin::form.control-group.label class="required">
-                        @lang('admin::app.settings.inventory-sources.create.country')
-                    </x-admin::form.control-group.label>
+                <div class="grid gap-x-4 md:grid-cols-2">
+                    <!-- Country -->
+                    <x-admin::form.control-group>
+                        <x-admin::form.control-group.label class="required">
+                            @lang('admin::app.settings.inventory-sources.create.country')
+                        </x-admin::form.control-group.label>
     
-                    <x-admin::form.control-group.control
-                        type="select"
-                        id="country"
-                        name="country"
-                        rules="required"
-                        v-model="country"
-                        :label="trans('admin::app.settings.inventory-sources.create.country')"
-                        :placeholder="trans('admin::app.settings.inventory-sources.create.country')"
-                    >
-                        <option value="">
-                            @lang('admin::app.settings.inventory-sources.create.select-country')
-                        </option>
-    
-                        @foreach (core()->countries() as $country)
-                            <option value="{{ $country->code }}">
-                                {{ $country->name }}
-                            </option>
-                        @endforeach
-                    </x-admin::form.control-group.control>
-    
-                    <x-admin::form.control-group.error control-name="country" />
-                </x-admin::form.control-group>
-                        
-                <!-- State -->
-                <x-admin::form.control-group>
-                    <x-admin::form.control-group.label class="required">
-                        @lang('admin::app.settings.inventory-sources.create.state')
-                    </x-admin::form.control-group.label>
-    
-                    <template v-if="haveStates()">
                         <x-admin::form.control-group.control
                             type="select"
-                            id="state"
-                            name="state"
+                            id="country"
+                            name="country"
                             rules="required"
-                            :value="old('state')"
-                            :label="trans('admin::app.settings.inventory-sources.create.state')"
-                            :placeholder="trans('admin::app.settings.inventory-sources.create.state')"
+                            v-model="country"
+                            :label="trans('admin::app.settings.inventory-sources.create.country')"
+                            :placeholder="trans('admin::app.settings.inventory-sources.create.country')"
                         >
                             <option value="">
-                                @lang('admin::app.settings.inventory-sources.create.select-state')
+                                @lang('admin::app.settings.inventory-sources.create.select-country')
                             </option>
-
-                            <option 
-                                v-for='(state, index) in countryStates[country]'
-                                :value="state.code"
-                            >
-                                @{{ state.default_name }}
-                            </option>
-                        </x-admin::form.control-group.control>
-                    </template>
     
-                    <template v-else>
+                            @foreach (core()->countries() as $country)
+                                <option value="{{ $country->code }}">
+                                    {{ $country->name }}
+                                </option>
+                            @endforeach
+                        </x-admin::form.control-group.control>
+    
+                        <x-admin::form.control-group.error control-name="country" />
+                    </x-admin::form.control-group>
+                        
+                    <!-- State -->
+                    <x-admin::form.control-group>
+                        <x-admin::form.control-group.label class="required">
+                            @lang('admin::app.settings.inventory-sources.create.state')
+                        </x-admin::form.control-group.label>
+    
+                        <template v-if="haveStates()">
+                            <x-admin::form.control-group.control
+                                type="select"
+                                id="state"
+                                name="state"
+                                rules="required"
+                                :value="old('state')"
+                                :label="trans('admin::app.settings.inventory-sources.create.state')"
+                                :placeholder="trans('admin::app.settings.inventory-sources.create.state')"
+                            >
+                                <option value="">
+                                    @lang('admin::app.settings.inventory-sources.create.select-state')
+                                </option>
+
+                                <option 
+                                    v-for='(state, index) in countryStates[country]'
+                                    :value="state.code"
+                                >
+                                    @{{ state.default_name }}
+                                </option>
+                            </x-admin::form.control-group.control>
+                        </template>
+    
+                        <template v-else>
+                            <x-admin::form.control-group.control
+                                type="text"
+                                id="state"
+                                name="state"
+                                rules="required"
+                                :value="old('state')"
+                                v-model="state"
+                                :label="trans('admin::app.settings.inventory-sources.create.state')"
+                                :placeholder="trans('admin::app.settings.inventory-sources.create.state')"
+                            />
+                        </template>
+
+                        <x-admin::form.control-group.error control-name="state" />
+                    </x-admin::form.control-group>
+                </div>
+
+                <div class="grid gap-x-4 md:grid-cols-3">
+                    <!-- City -->
+                    <x-admin::form.control-group class="md:!mb-0">
+                        <x-admin::form.control-group.label class="required">
+                            @lang('admin::app.settings.inventory-sources.create.city')
+                        </x-admin::form.control-group.label>
+
                         <x-admin::form.control-group.control
                             type="text"
-                            id="state"
-                            name="state"
+                            id="city"
+                            name="city"
                             rules="required"
-                            :value="old('state')"
-                            v-model="state"
-                            :label="trans('admin::app.settings.inventory-sources.create.state')"
-                            :placeholder="trans('admin::app.settings.inventory-sources.create.state')"
+                            :value="old('city')"
+                            :label="trans('admin::app.settings.inventory-sources.create.city')"
+                            :placeholder="trans('admin::app.settings.inventory-sources.create.city')"
                         />
-                    </template>
 
-                    <x-admin::form.control-group.error control-name="state" />
-                </x-admin::form.control-group>
+                        <x-admin::form.control-group.error control-name="city" />
+                    </x-admin::form.control-group>
 
-                <!-- City -->
-                <x-admin::form.control-group>
-                    <x-admin::form.control-group.label class="required">
-                        @lang('admin::app.settings.inventory-sources.create.city')
-                    </x-admin::form.control-group.label>
+                    <!-- Street -->
+                    <x-admin::form.control-group class="md:!mb-0">
+                        <x-admin::form.control-group.label class="required">
+                            @lang('admin::app.settings.inventory-sources.create.street')
+                        </x-admin::form.control-group.label>
 
-                    <x-admin::form.control-group.control
-                        type="text"
-                        id="city"
-                        name="city"
-                        rules="required"
-                        :value="old('city')"
-                        :label="trans('admin::app.settings.inventory-sources.create.city')"
-                        :placeholder="trans('admin::app.settings.inventory-sources.create.city')"
-                    />
+                        <x-admin::form.control-group.control
+                            type="text"
+                            id="street"
+                            name="street"
+                            rules="required"
+                            :value="old('street')"
+                            :label="trans('admin::app.settings.inventory-sources.create.street')"
+                            :placeholder="trans('admin::app.settings.inventory-sources.create.street')"
+                        />
 
-                    <x-admin::form.control-group.error control-name="city" />
-                </x-admin::form.control-group>
+                        <x-admin::form.control-group.error control-name="street" />
+                    </x-admin::form.control-group>
 
-                <!-- Street -->
-                <x-admin::form.control-group>
-                    <x-admin::form.control-group.label class="required">
-                        @lang('admin::app.settings.inventory-sources.create.street')
-                    </x-admin::form.control-group.label>
+                    <!-- postcode -->
+                    <x-admin::form.control-group class="!mb-0">
+                        <x-admin::form.control-group.label class="required">
+                            @lang('admin::app.settings.inventory-sources.create.postcode')
+                        </x-admin::form.control-group.label>
 
-                    <x-admin::form.control-group.control
-                        type="text"
-                        id="street"
-                        name="street"
-                        rules="required"
-                        :value="old('street')"
-                        :label="trans('admin::app.settings.inventory-sources.create.street')"
-                        :placeholder="trans('admin::app.settings.inventory-sources.create.street')"
-                    />
+                        <x-admin::form.control-group.control
+                            type="text"
+                            id="postcode"
+                            name="postcode"
+                            rules="required|postcode"
+                            :value="old('postcode')"
+                            :label="trans('admin::app.settings.inventory-sources.create.postcode')"
+                            :placeholder="trans('admin::app.settings.inventory-sources.create.postcode')"
+                        />
 
-                    <x-admin::form.control-group.error control-name="street" />
-                </x-admin::form.control-group>
-
-                <!-- postcode -->
-                <x-admin::form.control-group class="!mb-0">
-                    <x-admin::form.control-group.label class="required">
-                        @lang('admin::app.settings.inventory-sources.create.postcode')
-                    </x-admin::form.control-group.label>
-
-                    <x-admin::form.control-group.control
-                        type="text"
-                        id="postcode"
-                        name="postcode"
-                        rules="required|postcode"
-                        :value="old('postcode')"
-                        :label="trans('admin::app.settings.inventory-sources.create.postcode')"
-                        :placeholder="trans('admin::app.settings.inventory-sources.create.postcode')"
-                    />
-
-                    <x-admin::form.control-group.error control-name="postcode" />
-                </x-admin::form.control-group>
+                        <x-admin::form.control-group.error control-name="postcode" />
+                    </x-admin::form.control-group>
+                </div>
             </div>
         </script>
 

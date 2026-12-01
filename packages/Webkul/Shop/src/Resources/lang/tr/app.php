@@ -8,7 +8,7 @@ return [
             'bagisto' => 'Bagisto',
             'email' => 'E-posta',
             'email-not-exist' => 'Bu e-posta adresiyle kayıtlı bir kullanıcı bulunamadı.',
-            'footer' => '© Telif Hakkı 2010 - :current_year, Webkul Software (Hindistan\'da kayıtlı). Tüm hakları saklıdır.',
+            'footer' => '© Telif Hakkı 2010 - :current_year, Lumko Technology Partners (Hindistan\'da kayıtlı). Tüm hakları saklıdır.',
             'forgot-password-text' => 'Parolanızı unuttuysanız, e-posta adresinizi girerek kurtarabilirsiniz.',
             'page-title' => 'Parolanızı mı unuttunuz?',
             'reset-link-sent' => 'Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.',
@@ -22,7 +22,7 @@ return [
             'bagisto' => 'Bagisto',
             'confirm-password' => 'Şifreyi Onayla',
             'email' => 'Kayıtlı E-posta',
-            'footer' => '© Telif Hakkı 2010 - :current_year, Webkul Software (Hindistan\'da kayıtlı). Tüm hakları saklıdır.',
+            'footer' => '© Telif Hakkı 2010 - :current_year, Lumko Technology Partners (Hindistan\'da kayıtlı). Tüm hakları saklıdır.',
             'password' => 'Şifre',
             'submit-btn-title' => 'Şifreyi Sıfırla',
             'title' => 'Şifreyi Sıfırla',
@@ -33,7 +33,7 @@ return [
             'button-title' => 'Oturum Aç',
             'create-your-account' => 'Hesabınızı oluşturun',
             'email' => 'E-posta',
-            'footer' => '© Telif Hakkı 2010 - :current_year, Webkul Software (Hindistan\'da kayıtlı). Tüm hakları saklıdır.',
+            'footer' => '© Telif Hakkı 2010 - :current_year, Lumko Technology Partners (Hindistan\'da kayıtlı). Tüm hakları saklıdır.',
             'forgot-pass' => 'Şifrenizi mi unuttunuz?',
             'form-login-text' => 'Zaten bir hesabınız varsa, e-posta adresinizle giriş yapın.',
             'invalid-credentials' => 'Bilgilerinizi kontrol edin ve tekrar deneyin.',
@@ -55,7 +55,7 @@ return [
             'confirm-pass' => 'Şifreyi Onayla',
             'email' => 'E-posta',
             'first-name' => 'Ad',
-            'footer' => '© Telif Hakkı 2010 - :current_year, Webkul Software (Hindistan\'da kayıtlı). Tüm hakları saklıdır.',
+            'footer' => '© Telif Hakkı 2010 - :current_year, Lumko Technology Partners (Hindistan\'da kayıtlı). Tüm hakları saklıdır.',
             'form-signup-text' => 'Mağazamıza yeniyseniz, sizi aramızda görmekten mutluluk duyarız.',
             'last-name' => 'Soyad',
             'page-title' => 'Kayıt Ol',
@@ -545,7 +545,7 @@ return [
                 'customer-service' => 'Müşteri Hizmetleri',
                 'email' => 'E-posta',
                 'footer-content' => 'Alt Bilgi İçeriği',
-                'footer-text' => '© Telif Hakkı 2010 - :current_year, Webkul Software. Tüm hakları saklıdır.',
+                'footer-text' => '© Telif Hakkı 2010 - :current_year, Lumko Technology Partners. Tüm hakları saklıdır.',
                 'locale' => 'Dil',
                 'newsletter-text' => 'Bültenimize abone olun, fırsatları kaçırmayın!',
                 'order-return' => 'Sipariş ve İade',
@@ -641,6 +641,9 @@ return [
 
         'products' => [
             'card' => [
+                'choose-length' => 'Choose length',
+                'from-price' => 'From :price',
+                'lengths' => ':count lengths',
                 'add-to-cart' => 'Sepete Ekle',
                 'add-to-compare' => 'Karşılaştır',
                 'add-to-compare-success' => 'Ürün karşılaştırma listesine eklendi.',
@@ -696,6 +699,10 @@ return [
         ],
 
         'view' => [
+            'instalments' => 'or 3 payments of :amount with PayJustNow',
+            'length' => 'Length',
+            'length-value' => ':length inch',
+            'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
                     'customizable-options' => [
@@ -920,6 +927,8 @@ return [
         ],
 
         'view' => [
+            'products-one' => '1 product',
+            'products-many' => ':count products',
             'empty' => 'Bu kategoride ürün bulunamadı.',
             'load-more' => 'Daha Fazla Yükle',
         ],
@@ -1053,6 +1062,7 @@ return [
 
         'onepage' => [
             'address' => [
+                'company-details' => 'Add company details',
                 'add-new' => 'Yeni Adres Ekle',
                 'add-new-address' => 'Yeni Adres Ekle',
                 'back' => 'Geri',
@@ -1082,6 +1092,7 @@ return [
             ],
 
             'index' => [
+                'change' => 'Change',
                 'checkout' => 'Ödeme',
                 'home' => 'Anasayfa',
             ],
@@ -1095,6 +1106,8 @@ return [
             ],
 
             'summary' => [
+                'show-items' => 'Show items',
+                'hide-items' => 'Hide items',
                 'cart-summary' => 'Sipariş Özeti',
                 'delivery-charges' => 'Kargo Ücreti',
                 'delivery-charges-excl-tax' => 'Kargo (KDV Hariç)',
