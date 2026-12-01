@@ -5,6 +5,7 @@ namespace Webkul\Category\Models;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Kalnoy\Nestedset\NodeTrait;
 use Shetabit\Visitor\Traits\Visitable;
@@ -80,6 +81,33 @@ class Category extends TranslatableModel implements CategoryContract
                 'translations',
                 'options.translations',
             ]);
+    }
+
+    /**
+     * Whether the category has something to show to search engines: it is enabled, it is not the
+     * root of a channel, and it or a category below it has a visible product.
+     */
+    public function isIndexable(): bool
+    {
+        if (
+            ! $this->status
+            || core()->getAllChannels()->pluck('root_category_id')->contains($this->id)
+        ) {
+            return false;
+        }
+
+        $categoryIds = static::query()
+            ->descendantsAndSelf($this->id)
+            ->where('status', 1)
+            ->pluck('id');
+
+        return DB::table('product_categories')
+            ->join('product_flat', 'product_flat.product_id', '=', 'product_categories.product_id')
+            ->whereIn('product_categories.category_id', $categoryIds)
+            ->where('product_flat.channel', core()->getCurrentChannelCode())
+            ->where('product_flat.status', 1)
+            ->where('product_flat.visible_individually', 1)
+            ->exists();
     }
 
     /**

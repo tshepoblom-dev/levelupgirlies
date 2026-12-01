@@ -8,6 +8,7 @@ use Webkul\Shop\Http\Controllers\PageController;
 use Webkul\Shop\Http\Controllers\ProductController;
 use Webkul\Shop\Http\Controllers\ProductsCategoriesProxyController;
 use Webkul\Shop\Http\Controllers\SearchController;
+use Webkul\Shop\Http\Controllers\SitemapController;
 use Webkul\Shop\Http\Controllers\SubscriptionController;
 
 /**
@@ -16,6 +17,13 @@ use Webkul\Shop\Http\Controllers\SubscriptionController;
 Route::get('page/{slug}', [PageController::class, 'view'])
     ->name('shop.cms.page')
     ->middleware('cache.response');
+
+/**
+ * Sitemap files.
+ */
+Route::get('{file}', [SitemapController::class, 'show'])
+    ->where('file', 'sitemap(-\d+-\d+)?\.xml')
+    ->name('shop.sitemap');
 
 /**
  * Fallback route.

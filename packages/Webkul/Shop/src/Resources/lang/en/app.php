@@ -1,6 +1,22 @@
 <?php
 
 return [
+    'admin' => [
+        'store-identity' => [
+            'brand-name' => 'Store name',
+            'description' => 'Short description',
+            'info' => 'Name, contact details and sharing image shown to customers and search engines.',
+            'settings-info' => 'Used in page titles, search results, shared links, the footer and the contact page.',
+            'share-image' => 'Sharing image',
+            'share-image-info' => 'Shown when a page without its own image is shared. 1200 × 630 pixels works best.',
+            'social-links' => 'Social profiles',
+            'social-links-info' => 'One address per line, starting with https://',
+            'title' => 'Store Identity',
+            'whatsapp-numbers' => 'WhatsApp numbers',
+            'whatsapp-numbers-info' => 'South African numbers, separated by commas.',
+        ],
+    ],
+
     'customers' => [
         'forgot-password' => [
             'already-sent' => 'Already Password Reset Mail Sent.',
@@ -550,6 +566,8 @@ return [
                 'newsletter-text' => 'Get Ready for our Fun Newsletter!',
                 'order-return' => 'Order and Returns',
                 'payment-policy' => 'Payment Policy',
+                'shop' => 'Shop',
+                'whatsapp' => 'WhatsApp us:',
                 'privacy-cookies-policy' => 'Privacy and Cookies Policy',
                 'shipping-policy' => 'Shipping Policy',
                 'subscribe' => 'Subscribe',
@@ -708,6 +726,9 @@ return [
             'instalments' => 'or 3 payments of :amount with PayJustNow',
             'length' => 'Length',
             'length-value' => ':length inch',
+            'pre-order' => 'Pre-Order',
+            'pre-order-ask' => 'Ask us about the waiting time on WhatsApp',
+            'pre-order-info' => 'This item is not in stock right now, but you can pre-order it.',
             'sold-out' => 'Sold out',
             'type' => [
                 'simple' => [
@@ -1163,9 +1184,11 @@ return [
             'email' => 'Email',
             'message' => 'Message',
             'name' => 'Name',
+            'meta-description' => 'Contact :brand with questions about products, orders or delivery. Send us a message and we will get back to you.',
             'phone-number' => 'Phone Number',
             'submit' => 'Submit',
             'title' => 'Contact Us',
+            'whatsapp' => 'Prefer to chat? WhatsApp us:',
         ],
 
         'index' => [
@@ -1181,6 +1204,8 @@ return [
     ],
 
     'partials' => [
+        'breadcrumbs' => 'Breadcrumbs',
+
         'pagination' => [
             'next-page' => 'Next Page',
             'pagination-showing' => 'Showing :firstItem to :lastItem of :total entries',

@@ -12,6 +12,14 @@
 
     $isSoldOut = $product->type === 'simple' && ! $product->isSaleable(1);
 
+    $isPreOrder = app('Webkul\Product\Helpers\SEO')->isOnBackOrder($product);
+
+    $cartLabel = match (true) {
+        $isSoldOut => trans('shop::app.products.view.sold-out'),
+        $isPreOrder => trans('shop::app.products.view.pre-order'),
+        default => trans('shop::app.products.view.add-to-cart'),
+    };
+
     /**
      * Only offered when PayJustNow can be used for this price (same checks as the payment method).
      */
@@ -36,44 +44,41 @@
     }
 @endphp
 
+@php
+    $seoHelper = app('Webkul\Shop\Helpers\Seo');
+
+    $seo = [
+        'canonical'   => $seoHelper->canonical($product->url_key),
+        'description' => $seoHelper->description($product->meta_description, $product->short_description, $product->description),
+        'type'        => 'product',
+        'image'       => $product->images->isNotEmpty() ? product_image()->getProductBaseImage($product)['large_image_url'] : null,
+        'image_alt'   => $product->name,
+    ];
+@endphp
+
 <!-- SEO Meta Content -->
 @push('meta')
-    <meta name="description" content="{{ trim($product->meta_description) != "" ? $product->meta_description : \Illuminate\Support\Str::limit(strip_tags($product->description), 120, '') }}"/>
-
-    <meta name="keywords" content="{{ $product->meta_keywords }}"/>
+    @if (trim($product->meta_keywords) != '')
+        <meta name="keywords" content="{{ $product->meta_keywords }}"/>
+    @endif
 
     @if (core()->getConfigData('catalog.rich_snippets.products.enable'))
         <script type="application/ld+json">
             {!! app('Webkul\Product\Helpers\SEO')->getProductJsonLd($product) !!}
         </script>
+
+        <script type="application/ld+json">
+            {!! app('Webkul\Product\Helpers\SEO')->getProductBreadcrumbJsonLd($product) !!}
+        </script>
     @endif
-
-    <?php $productBaseImage = product_image()->getProductBaseImage($product); ?>
-
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <meta name="twitter:title" content="{{ $product->name }}" />
-
-    <meta name="twitter:description" content="{!! htmlspecialchars(trim(strip_tags($product->description))) !!}" />
-
-    <meta name="twitter:image:alt" content="" />
-
-    <meta name="twitter:image" content="{{ $productBaseImage['medium_image_url'] }}" />
-
-    <meta property="og:type" content="og:product" />
-
-    <meta property="og:title" content="{{ $product->name }}" />
-
-    <meta property="og:image" content="{{ $productBaseImage['medium_image_url'] }}" />
-
-    <meta property="og:description" content="{!! htmlspecialchars(trim(strip_tags($product->description))) !!}" />
-
-    <meta property="og:url" content="{{ route('shop.product_or_category.index', $product->url_key) }}" />
 @endPush
 
 <!-- Page Layout -->
 <!-- The services are part of the buying column, so they are not repeated below -->
-<x-shop::layouts :has-feature="false">
+<x-shop::layouts
+    :has-feature="false"
+    :seo="$seo"
+>
     <!-- Page Title -->
     <x-slot:title>
         {{ trim($product->meta_title) != "" ? $product->meta_title : $product->name }}
@@ -321,6 +326,24 @@
 
                                 @include('shop::products.view.lengths')
 
+                                @if ($isPreOrder)
+                                    <p
+                                        class="mt-4 text-sm text-zinc-600"
+                                        role="status"
+                                    >
+                                        @lang('shop::app.products.view.pre-order-info')
+
+                                        @if ($whatsAppNumber = $seoHelper->whatsAppNumbers()[0] ?? null)
+                                            <a
+                                                href="{{ $whatsAppNumber['url'] }}"
+                                                class="font-medium text-navyBlue"
+                                                target="_blank"
+                                                rel="noopener"
+                                            >@lang('shop::app.products.view.pre-order-ask')</a>
+                                        @endif
+                                    </p>
+                                @endif
+
                                 @include('shop::products.view.types.simple')
 
                                 @include('shop::products.view.types.configurable')
@@ -360,7 +383,7 @@
                                             class="primary-button min-h-[52px] w-full max-w-full py-3"
                                             button-type="primary-button"
                                             :loading="false"
-                                            :title="trans($isSoldOut ? 'shop::app.products.view.sold-out' : 'shop::app.products.view.add-to-cart')"
+                                            :title="$cartLabel"
                                             :disabled="! $product->isSaleable(1)"
                                             ::loading="isStoring.addToCart"
                                             ::disabled="isStoring.addToCart"
@@ -443,7 +466,7 @@
                                 :disabled="isStoring.addToCart || {{ $product->isSaleable(1) ? 'false' : 'true' }}"
                                 @click="is_buy_now=0;"
                             >
-                                @lang($isSoldOut ? 'shop::app.products.view.sold-out' : 'shop::app.products.view.add-to-cart')
+                                {{ $cartLabel }}
                             </button>
                         </div>
                     @endif

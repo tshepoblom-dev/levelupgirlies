@@ -11,12 +11,12 @@
 
         <a
             href="{{ route('shop.home.index') }}"
-            aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.bagisto')"
+            aria-label="{{ app('Webkul\Shop\Helpers\Seo')->brand() }}"
         >
             <img
                 src="{{ core()->getShopLogoUrl() }}"
                 class="h-8 w-auto max-w-[180px] object-contain"
-                alt="{{ config('app.name') }}"
+                alt="{{ app('Webkul\Shop\Helpers\Seo')->brand() }}"
             >
         </a>
 

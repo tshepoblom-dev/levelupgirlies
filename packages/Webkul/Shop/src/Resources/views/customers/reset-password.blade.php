@@ -29,11 +29,11 @@
             <a
                 href="{{ route('shop.home.index') }}"
                 class="m-[0_auto_20px_auto]"
-                aria-label="@lang('shop::app.customers.reset-password.bagisto')"
+                aria-label="{{ app('Webkul\Shop\Helpers\Seo')->brand() }}"
             >
                 <img
                     src="{{ core()->getShopLogoUrl() }}"
-                    alt="{{ config('app.name') }}"
+                    alt="{{ app('Webkul\Shop\Helpers\Seo')->brand() }}"
                     class="h-8 w-auto max-w-[180px] object-contain"
                 >
             </a>

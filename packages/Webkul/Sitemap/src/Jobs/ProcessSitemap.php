@@ -61,9 +61,12 @@ class ProcessSitemap implements ShouldQueue
         $this->sitemap->deleteFromStorage();
 
         /**
-         * Process the store URL.
+         * Process the store URLs.
          */
-        $this->processItems([Url::create('/')]);
+        $this->processItems([
+            Url::create('/'),
+            Url::create(route('shop.home.contact_us')),
+        ]);
 
         /**
          * Process the categories.
@@ -144,6 +147,18 @@ class ProcessSitemap implements ShouldQueue
     }
 
     /**
+     * Address of a generated file. Files in the root folder are served from the root of the store.
+     */
+    protected function publicUrl(string $path): string
+    {
+        $file = ltrim($path, '/');
+
+        return preg_match('/^sitemap(-\d+-\d+)?\.xml$/', $file)
+            ? route('shop.sitemap', $file)
+            : Storage::disk('public')->url($path);
+    }
+
+    /**
      * Generate sitemap index.
      */
     protected function generateSitemapIndex(): void
@@ -151,7 +166,7 @@ class ProcessSitemap implements ShouldQueue
         $sitemap = SitemapIndex::create();
 
         foreach ($this->generatedSitemaps as $generatedSitemap) {
-            $sitemap->add(Storage::disk('public')->url($generatedSitemap));
+            $sitemap->add($this->publicUrl($generatedSitemap));
         }
 
         $sitemap->writeToDisk('public', $this->sitemap->index_file_name);

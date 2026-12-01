@@ -1,5 +1,14 @@
+@php
+    $seoHelper = app('Webkul\Shop\Helpers\Seo');
+
+    $seo = [
+        'canonical'   => $seoHelper->canonical('contact-us'),
+        'description' => trans('shop::app.home.contact.meta-description', ['brand' => $seoHelper->brand()]),
+    ];
+@endphp
+
 <!-- Page Layout -->
-<x-shop::layouts>
+<x-shop::layouts :seo="$seo">
     <!-- Page Title -->
     <x-slot:title>
         @lang('shop::app.home.contact.title')
@@ -15,6 +24,21 @@
 			<p class="mt-4 text-xl text-zinc-500 max-sm:mt-1 max-sm:text-sm">
                 @lang('shop::app.home.contact.about')
             </p>
+
+            @if ($whatsAppNumbers = $seoHelper->whatsAppNumbers())
+                <p class="mt-4 flex flex-wrap gap-3 text-base text-zinc-600">
+                    @lang('shop::app.home.contact.whatsapp')
+
+                    @foreach ($whatsAppNumbers as $number)
+                        <a
+                            href="{{ $number['url'] }}"
+                            class="font-medium text-navyBlue"
+                            target="_blank"
+                            rel="noopener"
+                        >{{ $number['label'] }}</a>
+                    @endforeach
+                </p>
+            @endif
 
             <div class="mt-14 rounded max-sm:mt-8">
                 <!-- Contact Form -->

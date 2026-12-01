@@ -69,8 +69,8 @@ class LevelUpHomePageSeeder extends Seeder
 
             $slides = [
                 // The slide title is used as the image alt text, so it repeats the banner copy.
-                ['file' => 'hero-1.webp', 'title' => 'Curly wigs, 10 to 32 inches. Full frontal and 4×4 glueless styles. Shop curly wigs', 'link' => '/search?query=curly'],
-                ['file' => 'hero-2.webp', 'title' => 'Sleek straight wigs. Full frontal and 4×4 glueless, from 10 to 32 inches. Shop straight wigs', 'link' => '/search?query=straight'],
+                ['file' => 'hero-1.webp', 'title' => 'Curly wigs, 10 to 32 inches. Full frontal and 4×4 glueless styles. Shop curly wigs', 'link' => '/curly-wigs'],
+                ['file' => 'hero-2.webp', 'title' => 'Sleek straight wigs. Full frontal and 4×4 glueless, from 10 to 32 inches. Shop straight wigs', 'link' => '/straight-wigs'],
                 ['file' => 'hero-3.webp', 'title' => 'Bob wigs in colour: ginger, burgundy, chocolate and honey blonde. Shop bob wigs', 'link' => '/search?query=bob'],
             ];
 
@@ -87,6 +87,13 @@ class LevelUpHomePageSeeder extends Seeder
             }
 
             $this->translate($hero, $locales, ['images' => $images]);
+
+            /**
+             * Heading and introduction, see LevelUpHomeCopySeeder.
+             */
+            $introduction = $this->createSection($channel->id, $themeCode, 'static_content', LevelUpHomeCopySeeder::SECTION, $sortOrder++);
+
+            $this->translate($introduction, $locales, LevelUpHomeCopySeeder::introduction());
 
             /**
              * 2. Shop by category.
@@ -140,8 +147,8 @@ class LevelUpHomePageSeeder extends Seeder
 
             $this->translate($promos, $locales, [
                 'html' => '<div class="lug-promos container">'
-                    .'<a class="lug-promo" href="/search?query=glueless"><img src="" data-src="'.$promoA.'" class="lazy" width="900" height="600" alt="4×4 glueless wigs, straight or curly, 10 to 32 inches. Shop glueless"></a>'
-                    .'<a class="lug-promo" href="/search?query=frontal"><img src="" data-src="'.$promoB.'" class="lazy" width="900" height="600" alt="Full frontal wigs, curly or straight, 10 to 32 inches. Shop full frontal"></a>'
+                    .'<a class="lug-promo" href="/4x4-glue-less-wigs"><img src="" data-src="'.$promoA.'" class="lazy" width="900" height="600" alt="4×4 glueless wigs, straight or curly, 10 to 32 inches. Shop glueless"></a>'
+                    .'<a class="lug-promo" href="/full-frontal-wigs"><img src="" data-src="'.$promoB.'" class="lazy" width="900" height="600" alt="Full frontal wigs, curly or straight, 10 to 32 inches. Shop full frontal"></a>'
                     .'</div>',
                 'css' => '.lug-promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}'
                     .'.lug-promo{display:block;overflow:hidden;border-radius:12px;background:#FBF3F1}'

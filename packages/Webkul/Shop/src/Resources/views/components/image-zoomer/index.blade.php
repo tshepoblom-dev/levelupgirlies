@@ -72,6 +72,7 @@
                             <template v-if="attachment.type === 'image'">
                                 <!-- For Desktop -->
                                 <img
+                                    alt=""
                                     :src="attachment.url"
                                     class="max-h-full max-w-full transition-transform duration-300 ease-out max-md:hidden"
                                     :class="{
@@ -90,6 +91,7 @@
 
                                 <!-- For Mobile -->
                                 <img
+                                    alt=""
                                     :src="attachment.url"
                                     class="max-h-full max-w-full transition-transform duration-300 ease-out md:hidden"
                                     :class="{
@@ -112,6 +114,7 @@
                             :class="{
                                 '!border-navyBlue': currentIndex === index + 1,
                             }"
+                            alt=""
                             :src="attachment.url"
                             :key="index"
                             v-if="attachment.type === 'image'"

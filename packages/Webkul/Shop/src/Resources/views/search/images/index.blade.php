@@ -92,7 +92,7 @@
                  */
                 loadLibrary() {
                     this.$shop.loadDynamicScript(
-                        'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js', () => {
+                        'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js', () => {
                             this.$shop.loadDynamicScript(
                                 'https://cdn.jsdelivr.net/npm/tensorflow-models-mobilenet-patch@2.1.1/dist/mobilenet.min.js', () => {
                                     this.analyzeImage();

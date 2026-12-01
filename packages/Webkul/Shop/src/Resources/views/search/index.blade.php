@@ -3,19 +3,6 @@
     $title = $searchTitle ? trans('shop::app.search.title', ['query' => $searchTitle]) : trans('shop::app.search.results');
     $searchInstead = $suggestion ? $query : null;
 ?>
-<!-- SEO Meta Content -->
-@push('meta')
-    <meta
-        name="description"
-        content="{{ $title }}"
-    />
-
-    <meta
-        name="keywords"
-        content="{{ $title }}"
-    />
-@endPush
-
 <x-shop::layouts :has-feature="false">
     <!-- Page Title -->
     <x-slot:title>

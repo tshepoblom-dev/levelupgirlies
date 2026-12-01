@@ -24,12 +24,12 @@
             <a
                 href="{{ route('shop.home.index') }}"
                 class="flex max-h-[30px] items-center"
-                aria-label="@lang('shop::app.components.layouts.header.mobile.bagisto')"
+                aria-label="{{ app('Webkul\Shop\Helpers\Seo')->brand() }}"
             >
                 <img
                     class="block h-7 w-auto max-w-[150px] object-contain"
                     src="{{ core()->getShopLogoUrl() }}"
-                    alt="{{ config('app.name') }}"
+                    alt="{{ app('Webkul\Shop\Helpers\Seo')->brand() }}"
                 >
             </a>
 
@@ -247,7 +247,7 @@
                     <a href="{{ route('shop.home.index') }}">
                         <img
                             src="{{ core()->getShopLogoUrl() }}"
-                            alt="{{ config('app.name') }}"
+                            alt="{{ app('Webkul\Shop\Helpers\Seo')->brand() }}"
                             class="h-8 w-auto max-w-[180px] object-contain"
                         >
                     </a>
@@ -262,6 +262,7 @@
                             <img
                                 src="{{ auth()->user()?->image_url ??  bagisto_asset('images/user-placeholder.png') }}"
                                 class="h-[60px] w-[60px] rounded-full max-md:rounded-full"
+                                alt=""
                             >
                         </div>
 

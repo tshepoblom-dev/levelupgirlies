@@ -2,6 +2,7 @@
 
 use Diglactic\Breadcrumbs\Breadcrumbs;
 use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
+use Webkul\Product\Helpers\SEO;
 
 // Home
 Breadcrumbs::for('home', function (BreadcrumbTrail $trail) {
@@ -91,8 +92,13 @@ Breadcrumbs::for('compare', function (BreadcrumbTrail $trail) {
     $trail->push(trans('shop::app.compare.product-compare'), route('shop.compare.index'));
 });
 
-// Home > Product
+// Home > Category > Product
 Breadcrumbs::for('product', function (BreadcrumbTrail $trail, $entity) {
     $trail->parent('home');
+
+    foreach (app(SEO::class)->getCategoryTrail($entity) as $category) {
+        $trail->push($category->name, $category->url);
+    }
+
     $trail->push($entity->name ?? '', route('shop.product_or_category.index', $entity->url_key));
 });

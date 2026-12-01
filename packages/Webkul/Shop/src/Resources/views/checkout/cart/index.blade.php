@@ -26,11 +26,11 @@
                 <a
                     href="{{ route('shop.home.index') }}"
                     class="flex min-h-[30px]"
-                    aria-label="@lang('shop::app.checkout.cart.index.bagisto')"
+                    aria-label="{{ app('Webkul\Shop\Helpers\Seo')->brand() }}"
                 >
                     <img
                         src="{{ core()->getShopLogoUrl() }}"
-                        alt="{{ config('app.name') }}"
+                        alt="{{ app('Webkul\Shop\Helpers\Seo')->brand() }}"
                         class="h-8 w-auto max-w-[180px] object-contain"
                     >
                 </a>

@@ -2,19 +2,26 @@
     'hasHeader'  => true,
     'hasFeature' => true,
     'hasFooter'  => true,
+    'seo'        => [],
 ])
+
+@inject('seoHelper', 'Webkul\Shop\Helpers\Seo')
+
+@php
+    $pageTitle = $seoHelper->title((string) ($title ?? ''));
+@endphp
 
 <!DOCTYPE html>
 
 <html
-    lang="{{ app()->getLocale() }}"
+    lang="{{ $seoHelper->language() }}"
     dir="{{ core()->getCurrentLocale()->direction }}"
 >
     <head>
 
         {!! view_render_event('bagisto.shop.layout.head.before') !!}
 
-        <title>{{ $title ?? '' }}</title>
+        <title>{{ $pageTitle }}</title>
 
         <meta charset="UTF-8">
 
@@ -24,7 +31,7 @@
         >
         <meta
             http-equiv="content-language"
-            content="{{ app()->getLocale() }}"
+            content="{{ $seoHelper->language() }}"
         >
 
         <meta
@@ -39,10 +46,15 @@
             name="currency"
             content="{{ core()->getCurrentCurrency()->toJson() }}"
         >
-        <meta 
-            name="generator" 
-            content="Bagisto"
-        >
+        <x-shop::layouts.seo
+            :title="$pageTitle"
+            :description="$seo['description'] ?? ''"
+            :canonical="$seo['canonical'] ?? null"
+            :type="$seo['type'] ?? 'website'"
+            :image="$seo['image'] ?? null"
+            :image-alt="$seo['image_alt'] ?? null"
+            :index="$seo['index'] ?? true"
+        />
 
         @stack('meta')
 

@@ -2,6 +2,7 @@
     :has-header="false"
     :has-feature="false"
     :has-footer="false"
+    :seo="['index' => false]"
 >
     <!-- Page Title -->
     <x-slot:title>

@@ -1,9 +1,35 @@
 @props(['options'])
 
+@php
+    $firstImage = collect($options['images'] ?? [])->first();
+
+    $source = fn ($folder) => url(preg_replace('#^/?storage#', $folder, $firstImage['image']));
+@endphp
+
 <v-carousel :images="{{ json_encode($options['images'] ?? []) }}">
-    <div class="overflow-hidden">
-        <div class="shimmer aspect-[2.743/1] max-h-[460px] w-screen"></div>
-    </div>
+    @if ($firstImage)
+        <!-- Shown until the carousel is mounted, so the banner does not wait for scripts -->
+        <a
+            class="block max-h-[460px] w-screen overflow-hidden"
+            href="{{ ($firstImage['link'] ?? '') ?: route('shop.home.index') }}"
+        >
+            <img
+                class="aspect-[2.743/1] max-h-[460px] w-full max-w-full object-cover"
+                src="{{ $source('storage') }}"
+                srcset="{{ $source('storage') }} 1920w, {{ $source('cache/large') }} 1280w, {{ $source('cache/medium') }} 1024w, {{ $source('cache/small') }} 525w"
+                sizes="(max-width: 525px) 525px, (max-width: 1024px) 1024px, (max-width: 1600px) 1280px, 1920px"
+                alt="{{ $firstImage['title'] ?? '' }}"
+                fetchpriority="high"
+                decoding="sync"
+                width="1920"
+                height="700"
+            />
+        </a>
+    @else
+        <div class="overflow-hidden">
+            <div class="shimmer aspect-[2.743/1] max-h-[460px] w-screen"></div>
+        </div>
+    @endif
 </v-carousel>
 
 @pushOnce('scripts')

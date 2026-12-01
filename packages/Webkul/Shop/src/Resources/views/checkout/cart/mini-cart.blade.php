@@ -237,6 +237,7 @@
                             <img
                                 class="max-md:h-[100px] max-md:w-[100px]"
                                 src="{{ bagisto_asset('images/thank-you.png') }}"
+                                alt=""
                                 loading="lazy"
                                 decoding="async"
                             >

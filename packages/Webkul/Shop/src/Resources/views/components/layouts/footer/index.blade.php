@@ -6,6 +6,10 @@
 -->
 @inject('themeCustomizationRepository', 'Webkul\Theme\Repositories\ThemeCustomizationRepository')
 
+@inject('categoryRepository', 'Webkul\Category\Repositories\CategoryRepository')
+
+@inject('seoHelper', 'Webkul\Shop\Helpers\Seo')
+
 <!--
     This code needs to be refactored to reduce the amount of PHP in the Blade
     template as much as possible.
@@ -19,6 +23,19 @@
         'theme_code' => $channel->theme,
         'channel_id' => $channel->id,
     ]);
+
+    /**
+     * The menu is rendered in the browser, so these are the links search engines find first.
+     */
+    $footerCategories = $categoryRepository->getModel()
+        ->where('status', 1)
+        ->whereDescendantOf($channel->root_category_id)
+        ->defaultOrder()
+        ->get()
+        ->filter(fn ($category) => $category->isIndexable())
+        ->take(8);
+
+    $whatsAppNumbers = $seoHelper->whatsAppNumbers();
 @endphp
 
 <footer class="mt-10 bg-lightOrange max-sm:mt-7">
@@ -28,6 +45,21 @@
             class="flex flex-1 flex-wrap items-start gap-x-16 gap-y-6 max-1180:gap-x-8 max-1060:hidden"
             v-pre
         >
+            @if ($footerCategories->isNotEmpty())
+                <ul
+                    class="grid gap-3 text-sm"
+                    aria-label="@lang('shop::app.components.layouts.footer.shop')"
+                >
+                    @foreach ($footerCategories as $footerCategory)
+                        <li>
+                            <a href="{{ $footerCategory->url }}">
+                                {{ $footerCategory->name }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
             @if ($customization?->options)
                 @foreach ($customization->options as $footerLinkSection)
                     <ul class="grid gap-3 text-sm">
@@ -58,7 +90,26 @@
                 @lang('shop::app.components.layouts.footer.footer-content')
             </x-slot>
 
-            <x-slot:content class="flex justify-between !bg-transparent !p-4">
+            <x-slot:content class="flex flex-wrap justify-between gap-6 !bg-transparent !p-4">
+                @if ($footerCategories->isNotEmpty())
+                    <ul
+                        class="grid gap-5 text-sm"
+                        aria-label="@lang('shop::app.components.layouts.footer.shop')"
+                        v-pre
+                    >
+                        @foreach ($footerCategories as $footerCategory)
+                            <li>
+                                <a
+                                    href="{{ $footerCategory->url }}"
+                                    class="text-sm font-medium max-sm:text-xs"
+                                >
+                                    {{ $footerCategory->name }}
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+
                 @if ($customization?->options)
                     @foreach ($customization->options as $footerLinkSection)
                         <ul
@@ -138,7 +189,7 @@
     </div>
 
     <div class="bg-blush-100">
-        <div class="container flex justify-between !py-3 max-md:justify-center">
+        <div class="container flex flex-wrap justify-between gap-3 !py-3 max-md:justify-center">
         {!! view_render_event('bagisto.shop.layout.footer.footer_text.before') !!}
 
         <p class="text-sm text-zinc-600 max-md:text-center">
@@ -150,6 +201,21 @@
         </p>
 
         {!! view_render_event('bagisto.shop.layout.footer.footer_text.after') !!}
+
+        @if ($whatsAppNumbers)
+            <p class="flex flex-wrap gap-3 text-sm text-zinc-600">
+                @lang('shop::app.components.layouts.footer.whatsapp')
+
+                @foreach ($whatsAppNumbers as $number)
+                    <a
+                        href="{{ $number['url'] }}"
+                        class="font-medium text-navyBlue"
+                        target="_blank"
+                        rel="noopener"
+                    >{{ $number['label'] }}</a>
+                @endforeach
+            </p>
+        @endif
         </div>
     </div>
 </footer>

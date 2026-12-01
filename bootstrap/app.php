@@ -10,6 +10,8 @@ use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
 use Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance;
 use Webkul\Core\Http\Middleware\SecureHeaders;
 use Webkul\Installer\Http\Middleware\CanInstall;
+use Webkul\Shop\Http\Middleware\CanonicalHost;
+use Webkul\Shop\Http\Middleware\RobotsHeader;
 
 $app = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -34,6 +36,8 @@ $app = Application::configure(basePath: dirname(__DIR__))
         $middleware->remove(ConvertEmptyStringsToNull::class);
 
         $middleware->append(SecureHeaders::class);
+        $middleware->append(CanonicalHost::class);
+        $middleware->append(RobotsHeader::class);
         $middleware->append(CanInstall::class);
 
         /**

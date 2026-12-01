@@ -1,24 +1,28 @@
 @php
     $channel = core()->getCurrentChannel();
+
+    $seoHelper = app('Webkul\Shop\Helpers\Seo');
+
+    $seo = [
+        'canonical'   => $seoHelper->canonical(),
+        'description' => $seoHelper->description($channel->home_seo['meta_description'] ?? ''),
+    ];
 @endphp
 
-<!-- SEO Meta Content -->
-@push ('meta')
-    <meta
-        name="title"
-        content="{{ $channel->home_seo['meta_title'] ?? '' }}"
-    />
-
-    <meta
-        name="description"
-        content="{{ $channel->home_seo['meta_description'] ?? '' }}"
-    />
-
-    <meta
-        name="keywords"
-        content="{{ $channel->home_seo['meta_keywords'] ?? '' }}"
-    />
+@push('meta')
+    @foreach ($seoHelper->storeJsonLd() as $json)
+        <script type="application/ld+json">{!! $json !!}</script>
+    @endforeach
 @endPush
+
+@if (! empty($channel->home_seo['meta_keywords']))
+    @push ('meta')
+        <meta
+            name="keywords"
+            content="{{ $channel->home_seo['meta_keywords'] }}"
+        />
+    @endPush
+@endif
 
 @push('scripts')
     @if(! empty($categories))
@@ -28,7 +32,7 @@
     @endif
 @endpush
 
-<x-shop::layouts>
+<x-shop::layouts :seo="$seo">
     <!-- Page Title -->
     <x-slot:title>
         {{  $channel->home_seo['meta_title'] ?? '' }}

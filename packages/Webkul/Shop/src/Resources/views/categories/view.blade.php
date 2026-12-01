@@ -1,14 +1,23 @@
+@php
+    $seoHelper = app('Webkul\Shop\Helpers\Seo');
+
+    $seo = [
+        'canonical'   => $seoHelper->canonical($category->slug),
+        'description' => $seoHelper->description($category->meta_description, $category->description),
+        'image'       => $category->banner_url ?: $category->logo_url,
+        'image_alt'   => $category->name,
+        'index'       => $category->isIndexable(),
+    ];
+@endphp
+
 <!-- SEO Meta Content -->
 @push('meta')
-    <meta
-        name="description"
-        content="{{ trim($category->meta_description) != "" ? $category->meta_description : \Illuminate\Support\Str::limit(strip_tags($category->description), 120, '') }}"
-    />
-
-    <meta
-        name="keywords"
-        content="{{ $category->meta_keywords }}"
-    />
+    @if (trim($category->meta_keywords) != '')
+        <meta
+            name="keywords"
+            content="{{ $category->meta_keywords }}"
+        />
+    @endif
 
     @if (core()->getConfigData('catalog.rich_snippets.categories.enable'))
         <script type="application/ld+json">
@@ -17,7 +26,7 @@
     @endif
 @endPush
 
-<x-shop::layouts>
+<x-shop::layouts :seo="$seo">
     <!-- Page Title -->
     <x-slot:title>
         {{ trim($category->meta_title) != "" ? $category->meta_title : $category->name }}

@@ -3,6 +3,7 @@
 namespace Webkul\FPC\Listeners;
 
 use Spatie\ResponseCache\Facades\ResponseCache;
+use Webkul\Product\Helpers\LengthGroup;
 use Webkul\Product\Repositories\ProductBundleOptionProductRepository;
 use Webkul\Product\Repositories\ProductGroupedProductRepository;
 use Webkul\Product\Repositories\ProductRepository;
@@ -62,9 +63,26 @@ class Product
 
         foreach ($products as $product) {
             $urls[] = '/'.$product->url_key;
+
+            /**
+             * The other lengths of the style show the price and stock of this one. They are read
+             * afresh, because the shared helper remembers the lengths it found earlier in the request.
+             */
+            foreach ((new LengthGroup)->siblings($product) as $sibling) {
+                $urls[] = '/'.$sibling['url_key'];
+            }
+
+            /**
+             * A category is only indexed while there are products in it or below it.
+             */
+            foreach ($product->categories()->get() as $category) {
+                foreach ($category->ancestors()->get()->push($category) as $listing) {
+                    $urls[] = '/'.$listing->slug;
+                }
+            }
         }
 
-        return $urls;
+        return array_values(array_unique($urls));
     }
 
     /**

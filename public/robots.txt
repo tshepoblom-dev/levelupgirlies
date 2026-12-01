@@ -1,2 +1,6 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /checkout
+Disallow: /customer/
+
+Sitemap: https://levelupgirlies.co.za/sitemap.xml

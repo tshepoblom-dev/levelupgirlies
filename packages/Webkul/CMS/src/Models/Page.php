@@ -67,6 +67,19 @@ class Page extends TranslatableModel implements PageContract
     }
 
     /**
+     * Whether the page still has the text it was installed with, or no text at all.
+     */
+    public function isPlaceholder(): bool
+    {
+        $text = html_entity_decode(strip_tags((string) $this->html_content), ENT_QUOTES | ENT_HTML5);
+
+        $text = trim(preg_replace('/[\s\x{A0}]+/u', ' ', $text));
+
+        return ($text === '' && ! preg_match('/<(img|video|iframe)\b/i', (string) $this->html_content))
+            || preg_match('/^.{0,60} page content\.?$/iu', $text);
+    }
+
+    /**
      * Create a new factory instance for the model.
      */
     protected static function newFactory(): Factory
