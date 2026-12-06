@@ -86,6 +86,7 @@
             "Webkul\\Notification\\": "packages/Webkul/Notification/src",
             "Webkul\\Layup\\": "packages/Webkul/Layup/src",
             "Webkul\\PayFast\\": "packages/Webkul/PayFast/src",
+            "Webkul\\PayFlex\\": "packages/Webkul/PayFlex/src",
             "Webkul\\PayJustNow\\": "packages/Webkul/PayJustNow/src",
             "Webkul\\Paypal\\": "packages/Webkul/Paypal/src",
             "Webkul\\Payment\\": "packages/Webkul/Payment/src",

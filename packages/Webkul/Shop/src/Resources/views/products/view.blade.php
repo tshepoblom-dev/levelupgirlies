@@ -42,6 +42,20 @@
             $instalment = $price / 3;
         }
     }
+
+    /**
+     * PayFlex calculator widget, only when PayFlex can be used for this price.
+     */
+    $payflexWidget = null;
+
+    if (
+        $product->type === 'simple'
+        && ! $isSoldOut
+        && class_exists(\Webkul\PayFlex\Payment\PayFlex::class)
+    ) {
+        $payflexWidget = app(\Webkul\PayFlex\Payment\PayFlex::class)
+            ->productWidgetUrl((float) $product->getTypeInstance()->getMinimalPrice());
+    }
 @endphp
 
 @php
@@ -314,6 +328,15 @@
                                     </p>
                                 @endif
 
+                                @if ($payflexWidget)
+                                    {{-- Filled by loadPayflexWidget(): script tags can't be nested inside this x-template. --}}
+                                    <div
+                                        class="mt-1"
+                                        ref="payflexWidget"
+                                        data-src="{{ $payflexWidget }}"
+                                    ></div>
+                                @endif
+
                                 {!! view_render_event('bagisto.shop.products.price.after', ['product' => $product]) !!}
 
                                 {!! view_render_event('bagisto.shop.products.short_description.before', ['product' => $product]) !!}
@@ -502,6 +525,8 @@
                     this.observeBuyActions();
 
                     this.revealCurrentLength();
+
+                    this.loadPayflexWidget();
                 },
 
                 beforeUnmount() {
@@ -509,6 +534,23 @@
                 },
 
                 methods: {
+                    /**
+                     * The PayFlex widget renders itself straight after its own script element.
+                     */
+                    loadPayflexWidget() {
+                        const container = this.$refs.payflexWidget;
+
+                        if (! container || container.querySelector('script')) {
+                            return;
+                        }
+
+                        const script = document.createElement('script');
+
+                        script.src = container.dataset.src;
+
+                        container.appendChild(script);
+                    },
+
                     addToCart(params) {
                         const operation = this.is_buy_now ? 'buyNow' : 'addToCart';
 

@@ -36,6 +36,11 @@
             <directory suffix="Test.php">packages/Webkul/PayFast/tests/Feature</directory>
         </testsuite>
 
+        <!-- PayFlex package testsuites. -->
+        <testsuite name="PayFlex Feature Test">
+            <directory suffix="Test.php">packages/Webkul/PayFlex/tests/Feature</directory>
+        </testsuite>
+
         <!-- PayJustNow package testsuites. -->
         <testsuite name="PayJustNow Feature Test">
             <directory suffix="Test.php">packages/Webkul/PayJustNow/tests/Feature</directory>

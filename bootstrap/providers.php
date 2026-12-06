@@ -25,6 +25,7 @@ use Webkul\Notification\Providers\NotificationServiceProvider;
 use Webkul\Payment\Providers\PaymentServiceProvider;
 use Webkul\Layup\Providers\LayupServiceProvider;
 use Webkul\PayFast\Providers\PayFastServiceProvider;
+use Webkul\PayFlex\Providers\PayFlexServiceProvider;
 use Webkul\PayJustNow\Providers\PayJustNowServiceProvider;
 use Webkul\Paypal\Providers\PaypalServiceProvider;
 use Webkul\Product\Providers\ProductServiceProvider;
@@ -73,6 +74,7 @@ return [
     PaymentServiceProvider::class,
     LayupServiceProvider::class,
     PayFastServiceProvider::class,
+    PayFlexServiceProvider::class,
     PayJustNowServiceProvider::class,
     PaypalServiceProvider::class,
     ProductServiceProvider::class,
