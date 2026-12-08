@@ -146,6 +146,11 @@ return [
         'route' => 'admin.catalog.products.delete',
         'sort' => 4,
     ], [
+        'key' => 'catalog.bulk-edit',
+        'name' => 'admin::app.acl.bulk-edit',
+        'route' => 'admin.catalog.products.bulk_edit.index',
+        'sort' => 2,
+    ], [
         'key' => 'catalog.categories',
         'name' => 'admin::app.acl.categories',
         'route' => 'admin.catalog.categories.index',

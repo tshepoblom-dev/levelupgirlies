@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Webkul\Admin\Http\Controllers\Catalog\AttributeController;
 use Webkul\Admin\Http\Controllers\Catalog\AttributeFamilyController;
+use Webkul\Admin\Http\Controllers\Catalog\BulkEditController;
 use Webkul\Admin\Http\Controllers\Catalog\CategoryController;
 use Webkul\Admin\Http\Controllers\Catalog\Product\BundleController;
 use Webkul\Admin\Http\Controllers\Catalog\Product\ConfigurableController;
@@ -135,6 +136,21 @@ Route::prefix('catalog')->group(function () {
         });
 
         Route::get('search', 'search')->name('admin.catalog.products.search');
+
+        /**
+         * Bulk (spreadsheet-style) editor. Registered before the `{id}/{attribute_id}` catch-all.
+         */
+        Route::controller(BulkEditController::class)->prefix('bulk-edit')->group(function () {
+            Route::get('', 'index')->name('admin.catalog.products.bulk_edit.index');
+
+            Route::get('rows', 'rows')->name('admin.catalog.products.bulk_edit.rows');
+
+            Route::put('save', 'save')->name('admin.catalog.products.bulk_edit.save');
+
+            Route::post('match-images', 'matchImages')->name('admin.catalog.products.bulk_edit.match_images');
+
+            Route::post('{id}/images', 'images')->name('admin.catalog.products.bulk_edit.images');
+        });
 
         Route::get('{id}/{attribute_id}', 'download')->name('admin.catalog.products.file.download');
     });

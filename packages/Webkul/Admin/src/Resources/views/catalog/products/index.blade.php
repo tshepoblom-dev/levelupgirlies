@@ -12,6 +12,18 @@
             <!-- Export Modal -->
             <x-admin::datagrid.export :src="route('admin.catalog.products.index')" />
 
+            @if (
+                Route::has('admin.catalog.products.bulk_edit.index')
+                && bouncer()->hasPermission('catalog.bulk-edit')
+            )
+                <a
+                    href="{{ route('admin.catalog.products.bulk_edit.index') }}"
+                    class="secondary-button"
+                >
+                    @lang('admin::app.catalog.products.bulk-edit.open-btn')
+                </a>
+            @endif
+
             {!! view_render_event('bagisto.admin.catalog.products.create.before') !!}
 
             @if (bouncer()->hasPermission('catalog.products.create'))
