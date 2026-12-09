@@ -36,6 +36,13 @@
                         height="500"
                         ::alt="product.name"
                     />
+
+                    <!-- Product Video: plays silently over the picture while the card is on screen -->
+                    <v-product-card-video
+                        class="group-hover:scale-105"
+                        :src="product.video.url"
+                        v-if="product.video"
+                    ></v-product-card-video>
                 </a>
 
                 {!! view_render_event('bagisto.shop.components.products.card.image.after') !!}
@@ -218,6 +225,12 @@
                         height="300"
                         ::alt="product.name"
                     />
+
+                    <v-product-card-video
+                        class="group-hover:scale-105"
+                        :src="product.video.url"
+                        v-if="product.video"
+                    ></v-product-card-video>
                 </a>
 
                 {!! view_render_event('bagisto.shop.components.products.card.image.after') !!}
@@ -371,7 +384,154 @@
         </div>
     </script>
 
+    <script
+        type="text/x-template"
+        id="v-product-card-video-template"
+    >
+        <video
+            ref="video"
+            :style="{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                pointerEvents: 'none',
+                opacity: isPlaying ? 1 : 0,
+                transition: 'opacity .4s ease, transform .5s ease',
+            }"
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            preload="none"
+            aria-hidden="true"
+            tabindex="-1"
+            v-on:playing="isPlaying = true"
+            v-on:error="onError"
+            v-if="isEnabled"
+        ></video>
+    </script>
+
     <script type="module">
+        /**
+         * Silent, looping product video laid over the card picture. It loads
+         * only once the card scrolls into view, plays while at least half of
+         * it is visible and pauses otherwise. The picture stays visible until
+         * the video actually plays, and for visitors who prefer reduced motion
+         * or save data the video is never loaded.
+         */
+        app.component('v-product-card-video', {
+            template: '#v-product-card-video-template',
+
+            props: {
+                src: {
+                    type: String,
+                    required: true,
+                },
+            },
+
+            data() {
+                return {
+                    isEnabled: false,
+
+                    isPlaying: false,
+
+                    hasFailed: false,
+                };
+            },
+
+            watch: {
+                src() {
+                    const video = this.$refs.video;
+
+                    this.isPlaying = false;
+
+                    this.hasFailed = false;
+
+                    if (video?.getAttribute('src')) {
+                        video.pause();
+
+                        video.removeAttribute('src');
+
+                        video.load();
+                    }
+
+                    /* Observing again is a no-op unless an error disconnected it. */
+                    if (video) {
+                        this.observer?.observe(video);
+                    }
+                },
+            },
+
+            mounted() {
+                const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+                if (
+                    prefersReducedMotion
+                    || navigator.connection?.saveData
+                    || ! ('IntersectionObserver' in window)
+                ) {
+                    return;
+                }
+
+                this.isEnabled = true;
+
+                this.$nextTick(() => {
+                    const video = this.$refs.video;
+
+                    if (! video) {
+                        return;
+                    }
+
+                    /* Vue sets `muted` as a property only; autoplay on iOS needs it set before play(). */
+                    video.muted = true;
+
+                    video.defaultMuted = true;
+
+                    this.observer = new IntersectionObserver(entries => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+                                this.play();
+                            } else {
+                                video.pause();
+                            }
+                        });
+                    }, { threshold: [0, 0.5] });
+
+                    this.observer.observe(video);
+                });
+            },
+
+            beforeUnmount() {
+                this.observer?.disconnect();
+            },
+
+            methods: {
+                play() {
+                    const video = this.$refs.video;
+
+                    if (! video || this.hasFailed) {
+                        return;
+                    }
+
+                    if (! video.getAttribute('src')) {
+                        video.setAttribute('src', this.src);
+                    }
+
+                    video.play()?.catch(() => {});
+                },
+
+                onError() {
+                    this.hasFailed = true;
+
+                    this.isPlaying = false;
+
+                    this.observer?.disconnect();
+                },
+            },
+        });
+
         app.component('v-product-card', {
             template: '#v-product-card-template',
 

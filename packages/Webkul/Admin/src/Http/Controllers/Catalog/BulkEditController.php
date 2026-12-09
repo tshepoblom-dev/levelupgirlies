@@ -22,6 +22,7 @@ use Webkul\Product\Repositories\ProductAttributeValueRepository;
 use Webkul\Product\Repositories\ProductImageRepository;
 use Webkul\Product\Repositories\ProductInventoryRepository;
 use Webkul\Product\Repositories\ProductRepository;
+use Webkul\Product\Repositories\ProductVideoRepository;
 
 /**
  * Spreadsheet-style editor for many products at once.
@@ -97,6 +98,7 @@ class BulkEditController extends Controller
         protected ProductAttributeValueRepository $productAttributeValueRepository,
         protected ProductInventoryRepository $productInventoryRepository,
         protected ProductImageRepository $productImageRepository,
+        protected ProductVideoRepository $productVideoRepository,
         protected CategoryRepository $categoryRepository,
         protected InventorySourceRepository $inventorySourceRepository,
     ) {}
@@ -286,6 +288,56 @@ class BulkEditController extends Controller
         return new JsonResponse([
             'images' => $this->imagesFor($product->refresh()),
             'message' => trans('admin::app.catalog.products.bulk-edit.images.saved'),
+        ]);
+    }
+
+    /**
+     * Replace one product's video set.
+     *
+     * Same `order[]` tokens as images(): `e:<videoId>` keeps an existing
+     * video and `n:<key>` adds the uploaded file `files[<key>]`. Videos left
+     * out are deleted.
+     */
+    public function videos(Request $request, int $id): JsonResponse
+    {
+        $this->ensureBulkEditAllowed();
+
+        $product = $this->productRepository->findOrFail($id);
+
+        $maxSize = core()->getConfigData('catalog.products.attribute.file_attribute_upload_size') ?: '2048';
+
+        $request->validate([
+            'order' => ['nullable', 'array'],
+            'order.*' => ['string'],
+            'files' => ['nullable', 'array'],
+            'files.*' => ['file', 'mimetypes:video/mp4,video/webm,video/quicktime', 'max:'.$maxSize],
+        ], [
+            'files.*' => trans('admin::app.catalog.products.bulk-edit.images.videos-invalid', ['max' => $maxSize]),
+        ]);
+
+        $existingIds = $product->videos->pluck('id');
+
+        $files = [];
+
+        foreach ($request->input('order', []) as $token) {
+            [$kind, $key] = array_pad(explode(':', $token, 2), 2, null);
+
+            if ($kind === 'e' && $existingIds->contains((int) $key)) {
+                $files[(int) $key] = (int) $key;
+            } elseif ($kind === 'n' && ($file = $request->file('files.'.$key)) instanceof UploadedFile) {
+                $files['new_'.$key] = $file;
+            }
+        }
+
+        Event::dispatch('catalog.product.update.before', $product->id);
+
+        $this->productVideoRepository->upload(['videos' => ['files' => $files]], $product, 'videos');
+
+        Event::dispatch('catalog.product.update.after', $product->refresh());
+
+        return new JsonResponse([
+            'videos' => $this->videosFor($product),
+            'message' => trans('admin::app.catalog.products.bulk-edit.images.videos-saved'),
         ]);
     }
 
@@ -504,7 +556,8 @@ class BulkEditController extends Controller
                 && isset($rules[$code])
                 && in_array('nullable', $rules[$code], true)
             ) {
-                $rules[$code] = array_values(array_diff($rules[$code], ['nullable']));
+                /* Rule objects (Decimal) cannot be compared as strings, so no array_diff(). */
+                $rules[$code] = array_values(array_filter($rules[$code], fn ($rule) => $rule !== 'nullable'));
 
                 array_unshift($rules[$code], 'required');
             }
@@ -543,7 +596,8 @@ class BulkEditController extends Controller
     protected function familyAttributes($product): Collection
     {
         return $this->familyAttributes[$product->attribute_family_id]
-            ??= $product->attribute_family->custom_attributes->keyBy('code');
+            /* A base collection: Eloquent's only() would filter by model id, not by code. */
+            ??= $product->attribute_family->custom_attributes->keyBy('code')->toBase();
     }
 
     /**
@@ -563,7 +617,7 @@ class BulkEditController extends Controller
             ->keyBy('product_id');
 
         $products = $this->productRepository
-            ->with(['images', 'categories:id', 'inventories', 'attribute_family'])
+            ->with(['images', 'videos', 'categories:id', 'inventories', 'attribute_family'])
             ->findWhereIn('id', $ids)
             ->keyBy('id');
 
@@ -600,6 +654,7 @@ class BulkEditController extends Controller
                 'qty' => (int) $product->inventories->where('inventory_source_id', $sourceId)->sum('qty'),
                 'category_ids' => $product->categories->pluck('id')->values()->all(),
                 'images' => $this->imagesFor($product),
+                'videos' => $this->videosFor($product),
                 'locked' => $this->lockedFields($product),
                 'edit_url' => route('admin.catalog.products.edit', $product->id),
             ];
@@ -617,6 +672,17 @@ class BulkEditController extends Controller
             'id' => $image->id,
             'url' => Storage::url($image->path),
             'thumb' => url('cache/small/'.$image->path),
+        ])->values()->all();
+    }
+
+    /**
+     * Video payload for one product.
+     */
+    protected function videosFor($product): array
+    {
+        return $product->videos->map(fn ($video) => [
+            'id' => $video->id,
+            'url' => Storage::url($video->path),
         ])->values()->all();
     }
 

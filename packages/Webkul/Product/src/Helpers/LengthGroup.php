@@ -184,6 +184,7 @@ class LengthGroup
                 'attribute_family',
                 'attribute_values',
                 'images',
+                'videos',
                 'price_indices',
                 'inventory_indices',
             ])

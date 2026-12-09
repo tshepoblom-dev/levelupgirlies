@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Storage;
 use Webkul\Faker\Helpers\Product as ProductFaker;
 use Webkul\Product\Models\Product;
 use Webkul\Product\Models\ProductImage;
+use Webkul\Product\Models\ProductVideo;
 
 use function Pest\Laravel\get;
 use function Pest\Laravel\getJson;
@@ -20,6 +21,19 @@ function bulkEditImages(Product $product, int $count): array
     return collect(range(1, $count))->map(fn ($position) => ProductImage::create([
         'type' => 'images',
         'path' => 'product/'.$product->id.'/existing-'.$position.'.webp',
+        'product_id' => $product->id,
+        'position' => $position,
+    ])->id)->all();
+}
+
+/**
+ * Give a product stored videos without touching real files.
+ */
+function bulkEditVideos(Product $product, int $count): array
+{
+    return collect(range(1, $count))->map(fn ($position) => ProductVideo::create([
+        'type' => 'videos',
+        'path' => 'product/'.$product->id.'/existing-'.$position.'.mp4',
         'product_id' => $product->id,
         'position' => $position,
     ])->id)->all();
@@ -47,7 +61,7 @@ it('lists products as grid rows and filters by search', function () {
         ->assertJsonStructure(['data' => [[
             'id', 'type', 'sku', 'name', 'url_key', 'price', 'special_price', 'qty', 'status',
             'new', 'featured', 'visible_individually', 'short_description', 'description',
-            'meta_title', 'meta_description', 'weight', 'category_ids', 'images', 'locked', 'edit_url',
+            'meta_title', 'meta_description', 'weight', 'category_ids', 'images', 'videos', 'locked', 'edit_url',
         ]], 'meta' => ['current_page', 'last_page', 'per_page', 'total']]);
 });
 
@@ -250,4 +264,76 @@ it('blocks admins whose role lacks the bulk edit permission', function () {
     getJson(route('admin.catalog.products.bulk_edit.rows'))->assertUnauthorized();
 
     putJson(route('admin.catalog.products.bulk_edit.save'), ['rows' => [1 => ['name' => 'x']]])->assertUnauthorized();
+});
+
+it('lists the videos of a product in its grid row', function () {
+    $product = (new ProductFaker)->getSimpleProductFactory()->create();
+
+    [$videoId] = bulkEditVideos($product, 1);
+
+    $this->loginAsAdmin();
+
+    getJson(route('admin.catalog.products.bulk_edit.rows', ['search' => $product->sku]))
+        ->assertOk()
+        ->assertJsonCount(1, 'data.0.videos')
+        ->assertJsonPath('data.0.videos.0.id', $videoId);
+});
+
+it('reorders, deletes and uploads videos for one product', function () {
+    Storage::fake('public');
+
+    $product = (new ProductFaker)->getSimpleProductFactory()->create();
+
+    [$firstId, $secondId] = bulkEditVideos($product, 2);
+
+    $this->loginAsAdmin();
+
+    post(route('admin.catalog.products.bulk_edit.videos', $product->id), [
+        'order' => ['n:0', 'e:'.$secondId],
+        'files' => [0 => UploadedFile::fake()->create('clip.mp4', 100, 'video/mp4')],
+    ], ['Accept' => 'application/json'])
+        ->assertOk()
+        ->assertJsonCount(2, 'videos');
+
+    $videos = $product->refresh()->videos;
+
+    expect($videos->pluck('id')->contains($firstId))->toBeFalse()
+        ->and($videos->first()->position)->toBe(1)
+        ->and($videos->first()->type)->toBe('videos')
+        ->and($videos->last()->id)->toBe($secondId)
+        ->and($videos->last()->position)->toBe(2);
+
+    Storage::disk('public')->assertExists($videos->first()->path);
+});
+
+it('rejects files that are not videos', function () {
+    Storage::fake('public');
+
+    $product = (new ProductFaker)->getSimpleProductFactory()->create();
+
+    $this->loginAsAdmin();
+
+    postJson(route('admin.catalog.products.bulk_edit.videos', $product->id), [
+        'order' => ['n:0'],
+        'files' => [0 => UploadedFile::fake()->image('not-a-video.jpg')],
+    ])->assertUnprocessable();
+
+    expect($product->videos()->count())->toBe(0);
+});
+
+it('leaves videos alone when pictures are saved', function () {
+    Storage::fake('public');
+
+    $product = (new ProductFaker)->getSimpleProductFactory()->create();
+
+    bulkEditVideos($product, 1);
+
+    $this->loginAsAdmin();
+
+    post(route('admin.catalog.products.bulk_edit.images', $product->id), [
+        'order' => ['n:0'],
+        'files' => [0 => UploadedFile::fake()->image('new.jpg', 40, 40)],
+    ], ['Accept' => 'application/json'])->assertOk();
+
+    expect($product->videos()->count())->toBe(1);
 });

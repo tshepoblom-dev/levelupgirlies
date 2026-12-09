@@ -4,6 +4,7 @@ namespace Webkul\Shop\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
 use Webkul\Product\Helpers\LengthGroup;
 use Webkul\Product\Helpers\Review;
 
@@ -40,6 +41,7 @@ class ProductResource extends JsonResource
             'url_key' => $this->url_key,
             'base_image' => product_image()->getProductBaseImage($this),
             'images' => product_image()->getGalleryImages($this),
+            'video' => $this->cardVideo($this->resource),
             'is_new' => (bool) $this->new,
             'is_featured' => (bool) $this->featured,
             'on_sale' => (bool) $productTypeInstance->haveDiscount(),
@@ -94,6 +96,33 @@ class ProductResource extends JsonResource
             $data['base_image'] = product_image()->getProductBaseImage($withImage['product']);
         }
 
+        if ($this->videos->isEmpty()) {
+            $withVideo = $siblings->first(fn ($sibling) => $sibling['product']->videos->isNotEmpty());
+
+            if ($withVideo) {
+                $data['video'] = $this->cardVideo($withVideo['product']);
+            }
+        }
+
         return $data;
+    }
+
+    /**
+     * The product's first video, played silently on product cards.
+     *
+     * The file is not checked on disk (that would cost a storage call per
+     * card): if it is missing the card keeps showing the picture.
+     */
+    protected function cardVideo($product): ?array
+    {
+        $video = $product->videos->first();
+
+        if (! $video) {
+            return null;
+        }
+
+        return [
+            'url' => Storage::url($video->path),
+        ];
     }
 }

@@ -150,6 +150,8 @@ Route::prefix('catalog')->group(function () {
             Route::post('match-images', 'matchImages')->name('admin.catalog.products.bulk_edit.match_images');
 
             Route::post('{id}/images', 'images')->name('admin.catalog.products.bulk_edit.images');
+
+            Route::post('{id}/videos', 'videos')->name('admin.catalog.products.bulk_edit.videos');
         });
 
         Route::get('{id}/{attribute_id}', 'download')->name('admin.catalog.products.file.download');

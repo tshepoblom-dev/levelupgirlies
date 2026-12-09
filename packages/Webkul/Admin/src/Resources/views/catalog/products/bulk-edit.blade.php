@@ -41,6 +41,7 @@
             .bulk-grid .be-resize { position: absolute; top: 0; right: -3px; width: 6px; height: 100%; cursor: col-resize; z-index: 5; }
             .bulk-grid .be-resize:hover { background: #2563EB; }
             .be-thumb { width: 32px; height: 32px; object-fit: cover; border-radius: 4px; border: 1px solid rgb(229 231 235); background: #F9FAFB; }
+            .be-video-badge { display: inline-flex; align-items: center; gap: 2px; height: 20px; padding: 0 5px; border-radius: 10px; background: #111827; color: #fff; font-size: 11px; font-weight: 600; line-height: 1; }
             .be-drop-banner { position: fixed; inset: 0; z-index: 10050; pointer-events: none; border: 4px dashed #2563EB; background: rgba(37, 99, 235, .06); }
             @keyframes be-saved { 0% { background: #DCFCE7; } 100% { background: transparent; } }
         </style>
@@ -528,6 +529,15 @@
                                         >
                                             <span class="icon-image text-xl"></span>
                                         </span>
+
+                                        <span
+                                            class="be-video-badge"
+                                            v-if="row.videos?.length"
+                                            :title="t('images.video-count', { count: row.videos.length })"
+                                        >
+                                            <span class="icon-play text-sm"></span>
+                                            <span v-text="row.videos.length"></span>
+                                        </span>
                                     </div>
 
                                     <!-- Yes / no -->
@@ -724,6 +734,25 @@
                                 :uploaded-images="imageDrawer.uploaded"
                                 :errors="{}"
                             ></v-media-images>
+
+                            <div class="mt-6 border-t pt-4">
+                                <p class="text-base font-semibold text-gray-800 dark:text-white">
+                                    @lang('admin::app.catalog.products.bulk-edit.images.videos-title')
+                                </p>
+
+                                <p class="mb-3 text-xs font-medium text-gray-500 dark:text-gray-300">
+                                    @lang('admin::app.catalog.products.bulk-edit.images.videos-note', ['size' => core()->getConfigData('catalog.products.attribute.file_attribute_upload_size') ?: '2048'])
+                                </p>
+
+                                <v-media-videos
+                                    name="videos[files]"
+                                    ref="videoMedia"
+                                    :key="imageDrawer.key"
+                                    :allow-multiple="true"
+                                    :uploaded-videos="imageDrawer.videos"
+                                    :errors="{}"
+                                ></v-media-videos>
+                            </div>
                         </form>
                     </x-slot>
 
@@ -959,6 +988,8 @@
                 <!-- Loads the media component's scripts; never rendered. -->
                 <template v-if="false">
                     <x-admin::media.images name="bulk_edit_unused" />
+
+                    <x-admin::media.videos name="bulk_edit_unused_videos" />
                 </template>
             </div>
         </script>
@@ -1062,7 +1093,7 @@
                             categoryId: '',
                         },
 
-                        imageDrawer: { row: null, uploaded: [], key: 0, isSaving: false, initial: '' },
+                        imageDrawer: { row: null, uploaded: [], videos: [], key: 0, isSaving: false, initial: '', initialVideos: '' },
 
                         richDrawer: { row: null, key: 'description', value: '' },
 
@@ -2367,21 +2398,33 @@
                      | Pictures drawer
                      * ------------------------------------------------------- */
 
-                    openImages(row, files = []) {
+                    openImages(row, files = [], videoFiles = []) {
+                        const stamp = Date.now();
+
                         this.imageDrawer.row = row;
 
                         this.imageDrawer.uploaded = row.images
                             .map(image => ({ id: image.id, url: image.url }))
-                            .concat(files.map((file, index) => ({ id: 'drop_' + Date.now() + '_' + index, url: '', file })));
+                            .concat(files.map((file, index) => ({ id: 'drop_' + stamp + '_' + index, url: '', file })));
+
+                        this.imageDrawer.videos = (row.videos || [])
+                            .map(video => ({ id: video.id, url: video.url }))
+                            .concat(videoFiles.map((file, index) => ({ id: 'drop_v_' + stamp + '_' + index, url: '', file })));
 
                         this.imageDrawer.initial = row.images.map(image => 'e:' + image.id).join(',');
+
+                        this.imageDrawer.initialVideos = (row.videos || []).map(video => 'e:' + video.id).join(',');
 
                         this.imageDrawer.key++;
 
                         this.$refs.imageDrawer.open();
                     },
 
-                    collectImages() {
+                    /**
+                     * Read one media section of the drawer form (`images[files]`
+                     * or `videos[files]`) into order tokens and uploads.
+                     */
+                    collectMedia(prefix) {
                         const form = this.$refs.imageForm;
 
                         if (! form) {
@@ -2394,7 +2437,7 @@
 
                         let index = 0;
 
-                        form.querySelectorAll('input[name^="images[files]"]').forEach(input => {
+                        form.querySelectorAll('input[name^="' + prefix + '"]').forEach(input => {
                             if (input.type === 'hidden') {
                                 const match = input.name.match(/\[(\d+)\]$/);
 
@@ -2415,10 +2458,24 @@
                         return { data, tokens };
                     },
 
+                    collectImages() {
+                        return this.collectMedia('images[files]');
+                    },
+
+                    collectVideos() {
+                        return this.collectMedia('videos[files]');
+                    },
+
+                    videosDirty() {
+                        const collected = this.collectVideos();
+
+                        return !! collected && collected.tokens.join(',') !== this.imageDrawer.initialVideos;
+                    },
+
                     imagesDirty() {
                         const collected = this.collectImages();
 
-                        return !! collected && collected.tokens.join(',') !== this.imageDrawer.initial;
+                        return (!! collected && collected.tokens.join(',') !== this.imageDrawer.initial) || this.videosDirty();
                     },
 
                     imageDrawerNeighbour(step) {
@@ -2443,35 +2500,60 @@
                         this.select(this.rows.indexOf(next), this.active.c);
                     },
 
-                    saveImages() {
+                    async saveImages() {
                         const row = this.imageDrawer.row;
 
-                        const collected = this.collectImages();
+                        const images = this.collectImages();
 
-                        if (! row || ! collected) {
+                        const videos = this.collectVideos();
+
+                        if (! row || ! images || ! videos) {
                             return;
                         }
 
+                        const saveImages = images.tokens.join(',') !== this.imageDrawer.initial;
+
+                        const saveVideos = videos.tokens.join(',') !== this.imageDrawer.initialVideos;
+
                         this.imageDrawer.isSaving = true;
 
-                        this.$axios.post("{{ route('admin.catalog.products.bulk_edit.images', '__ID__') }}".replace('__ID__', row.id), collected.data)
-                            .then(response => {
+                        const messages = [];
+
+                        try {
+                            /* Nothing changed: still post pictures, as before, to confirm the save. */
+                            if (saveImages || ! saveVideos) {
+                                const response = await this.$axios.post("{{ route('admin.catalog.products.bulk_edit.images', '__ID__') }}".replace('__ID__', row.id), images.data);
+
                                 this.cache[row.id].images = response.data.images;
 
-                                this.flash('success', response.data.message);
+                                messages.push(response.data.message);
+                            }
 
-                                if (this.imageDrawer.row?.id === row.id) {
-                                    this.openImages(this.cache[row.id]);
-                                }
-                            })
-                            .catch(error => {
-                                const errors = error.response?.data?.errors;
+                            if (saveVideos) {
+                                const response = await this.$axios.post("{{ route('admin.catalog.products.bulk_edit.videos', '__ID__') }}".replace('__ID__', row.id), videos.data);
 
-                                this.flash('error', errors ? Object.values(errors).flat()[0] : (error.response?.data?.message || error.message));
-                            })
-                            .finally(() => {
-                                this.imageDrawer.isSaving = false;
-                            });
+                                this.cache[row.id].videos = response.data.videos;
+
+                                messages.push(response.data.message);
+                            }
+
+                            this.flash('success', messages.length > 1 ? this.lang.images['media-saved'] : messages[0]);
+
+                            if (this.imageDrawer.row?.id === row.id) {
+                                this.openImages(this.cache[row.id]);
+                            }
+                        } catch (error) {
+                            const errors = error.response?.data?.errors;
+
+                            this.flash('error', errors ? Object.values(errors).flat()[0] : (error.response?.data?.message || error.message));
+
+                            /* Pictures may already be stored: show what the server has. */
+                            if (messages.length && this.imageDrawer.row?.id === row.id) {
+                                this.imageDrawer.initial = this.cache[row.id].images.map(image => 'e:' + image.id).join(',');
+                            }
+                        } finally {
+                            this.imageDrawer.isSaving = false;
+                        }
                     },
 
                     onImageDrawerClose() {
@@ -2543,28 +2625,43 @@
 
                         const images = files.filter(file => /^image\//.test(file.type) || /\.(jpe?g|png|webp|bmp)$/i.test(file.name));
 
-                        if (! images.length) {
+                        const videos = files.filter(file => /^video\//.test(file.type) || /\.(mp4|webm|mov)$/i.test(file.name));
+
+                        if (! images.length && ! videos.length) {
                             this.flash('warning', this.lang.images['not-images']);
 
                             return;
                         }
 
-                        /* Drawer already open: add the photos to it. */
+                        /* Drawer already open: add the files to it. */
                         if (this.imageDrawer.row && this.$refs.media) {
+                            const stamp = Date.now();
+
                             images.forEach((file, index) => {
-                                this.$refs.media.images.push({ id: 'drop_' + Date.now() + '_' + index, url: '', file });
+                                this.$refs.media.images.push({ id: 'drop_' + stamp + '_' + index, url: '', file });
+                            });
+
+                            videos.forEach((file, index) => {
+                                this.$refs.videoMedia?.videos.push({ id: 'drop_v_' + stamp + '_' + index, url: '', file });
                             });
 
                             return;
                         }
 
                         if (rowId && this.cache[rowId]) {
-                            this.openImages(this.cache[rowId], images);
+                            this.openImages(this.cache[rowId], images, videos);
 
                             return;
                         }
 
-                        this.startMatch(images);
+                        /* Only photos are matched to products by file name. */
+                        if (videos.length) {
+                            this.flash('warning', this.lang.images['videos-need-row']);
+                        }
+
+                        if (images.length) {
+                            this.startMatch(images);
+                        }
                     },
 
                     startMatch(files) {
